@@ -110,6 +110,8 @@ class PeakDictionary:
                             "m76_ids": [e["id"] for e in m76s], "m76_names": [e["display"] for e in m76s],
                             "uncertain": bool(hy and hy["uncertain"]),
                             "representative": hy.get("representative") if hy else None,
+                            "alt_name": (m76s[0]["name"] if (not hy and m76s and m76s[0]["name"] != m76s[0]["display"])
+                                         else None),
                             "own_name": summit_name(m["name"]) or strip_decor(m["name"])}
         self.missing = {"hyakumeizan": [h["name"] for h in self.hy if h["no"] not in seen_hy],
                         "m76": [e["id"] for e in self.m76 if e["id"] not in seen_m76]}
@@ -144,11 +146,12 @@ def dedupe_labels(labels: list) -> list:
         n_best = sum(1 for i in ids if TIER_RANK.get(out[i]["tier"], 9) == best)
         for i in ids:
             x = out[i]
-            if TIER_RANK.get(x["tier"], 9) == best and n_best == 1:
-                own = x.get("own_name")
-                if own and own != name:
-                    x["display"] = f"{name}({own})"
-                continue
+            alt = x.get("alt_name")       # 76 座は MOUNTAINS の name(例: 黒岳(御坂山地))
             own = x.get("own_name")
-            x["display"] = f"{name}({own})" if own and own != name else f"{name}({int(round(x['ele_m']))}m)"
+            if alt and alt != name:
+                x["display"] = alt
+            elif own and own != name:
+                x["display"] = f"{name}({own})"
+            elif not (TIER_RANK.get(x["tier"], 9) == best and n_best == 1):
+                x["display"] = f"{name}({int(round(x['ele_m']))}m)"
     return out

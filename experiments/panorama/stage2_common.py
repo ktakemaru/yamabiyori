@@ -145,14 +145,22 @@ class Dem:
         py = np.minimum(((yf - ty) * 256).astype(np.int64), 255)
         out = np.full(xf.shape, np.nan)
         key = tx * 1_000_000 + ty
-        for k in np.unique(key):
-            x, y = int(k // 1_000_000), int(k % 1_000_000)
+        order = np.argsort(key, kind="stable")
+        ks = key[order]
+        cuts = np.flatnonzero(np.diff(ks)) + 1
+        starts = np.concatenate([[0], cuts])
+        ends = np.concatenate([cuts, [len(ks)]])
+        for s, e in zip(starts, ends):
+            if s == e:
+                continue
+            k = int(ks[s])
+            x, y = k // 1_000_000, k % 1_000_000
             t = self.tile(x, y) if fetch else (self.store.get_tile(x, y) if self.have(x, y) else None)
             if t is None:
                 continue
-            m = key == k
-            v = t[py[m], px[m]]
-            out[m] = np.where(np.isnan(v), 0.0, v)
+            sel = order[s:e]
+            v = t[py[sel], px[sel]]
+            out[sel] = np.where(np.isnan(v), 0.0, v)
         return out.reshape(shape)
 
     def point(self, lat: float, lon: float):
