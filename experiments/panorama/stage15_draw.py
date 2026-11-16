@@ -220,7 +220,12 @@ def layered_skyline(v, z11, z14):
 # ---------------------------------------------------------------------------
 # 図
 # ---------------------------------------------------------------------------
-def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max_names=None, rows_n=4):
+# スマホの幅 360px の画面で、ページの余白(左右 16px)と枠を除いた図の幅
+PHONE_CONTENT_PX = 360 - 2 * 16 - 2
+
+
+def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max_names=None, rows_n=4,
+                 fit_to_width=False):
     """1 枚の SVG。返り値: (svg 文字列, 確かめの数字)。"""
     W = (az1 - az0) * px_per_deg + 40
     sel = [s for s in sky if az0 - 1e-9 <= s["az"] <= az1 + 1e-9]
@@ -232,7 +237,12 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
     amin = max(min(far_min - 0.6, peak_min - 0.2), amax - 4.0)
     px_v = px_per_deg * v_exag
     label_h = 26 * rows_n + 16
-    H = label_h + (amax - amin) * px_v + 60
+    credit_lines = [f"{CREDIT}。{DRAFT_NOTE}。縦は横の {v_exag:g} 倍に強調。"]
+    if text_width(credit_lines[0], 10) > W - 24:     # 狭い図では 2 行に分ける
+        credit_lines = [f"{CREDIT}。", f"{DRAFT_NOTE}。縦は横の {v_exag:g} 倍に強調。"]
+        if az1 >= 299:                                 # 北西の案内も、目盛りと重ならないよう別の行に
+            credit_lines.insert(0, "→ 北西(315°)は右の外")
+    H = label_h + (amax - amin) * px_v + 60 + 13 * (len(credit_lines) - 1)
     top_sky = label_h + 8
 
     def X(az):
@@ -241,7 +251,7 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
     def Y(a):
         return top_sky + (amax - a) * px_v
 
-    bottom = H - 40
+    bottom = H - 40 - 13 * (len(credit_lines) - 1)
     parts = []
     colors = ["#2f4a5f", "#55718a", "#8aa2b8", "#bccbd8"]   # 手前ほど濃い(濃 → 薄 = 10km → 150km)
     if layered:
@@ -262,9 +272,14 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
         lab = DIR_TICKS.get(float(a))
         parts.append(f'<line x1="{x:.1f}" y1="{bottom:.1f}" x2="{x:.1f}" y2="{bottom + (8 if lab else 4):.1f}" class="tick"/>')
         if a % 10 == 0 or lab:
-            parts.append(f'<text x="{x:.1f}" y="{bottom + 20:.1f}" class="tickt" text-anchor="middle">'
-                         f'{html.escape(lab) + " " if lab else ""}{a}°</text>')
-    if az1 >= 299:
+            text = f'{html.escape(lab) + " " if lab else ""}{a}°'
+            anchor = "middle"
+            if a == int(az0):                      # 両端の目盛りの文字は枠の中に寄せる
+                anchor, x = "start", x - 2
+            elif a == int(az1):
+                anchor, x = "end", x + 2
+            parts.append(f'<text x="{x:.1f}" y="{bottom + 20:.1f}" class="tickt" text-anchor="{anchor}">{text}</text>')
+    if az1 >= 299 and not fit_to_width:
         parts.append(f'<text x="{X(az1) - 2:.1f}" y="{bottom + 34:.1f}" class="tickt" text-anchor="end">北西(315°)は右の外 →</text>')
     # 山の名前
     cand = [r for r in rows if az0 <= r["azimuth_deg"] <= az1 and r["visible"]]
@@ -286,14 +301,16 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
                      f'<text x="{p["text_x"]:.1f}" y="{p["text_y"]:.1f}" text-anchor="middle" class="nm {r["tier"]}" '
                      f'style="font-size:{p["font"]}px;font-weight:{WEIGHT[r["tier"]]}">{html.escape(r["display"])}</text>')
     hidden = [r for r in rows if az0 <= r["azimuth_deg"] <= az1 and not r["visible"]]
-    note_y = H - 6
-    parts.append(f'<text x="20" y="{note_y:.1f}" class="credit">{html.escape(CREDIT)}。{html.escape(DRAFT_NOTE)}。'
-                 f'縦は横の {v_exag:g} 倍に強調。</text>')
+    for i, line in enumerate(credit_lines):
+        y = H - 6 - 13 * (len(credit_lines) - 1 - i)
+        parts.append(f'<text x="12" y="{y:.1f}" class="credit">{html.escape(line)}</text>')
+    credit_over = [line for line in credit_lines if 12 + text_width(line, 10) > W]
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" '
            f'role="img" aria-label="{html.escape(title)}">' + "".join(parts) + "</svg>")
     # 確かめの数字: 枠の中に収まっているか・名前の重なり・文字の数
     boxes = [p["box"] for p in placed]
     out_of_frame = [p["text"] for p in placed if p["box"]["x0"] < 0 or p["box"]["x1"] > W or p["box"]["y0"] < 0 or p["box"]["y1"] > H]
+    out_of_frame += [f"出典の行: {line[:12]}…" for line in credit_over]
     peaks_out = [r["display"] for r in cand if not (0 <= X(r["azimuth_deg"]) <= W and 0 <= Y(r["summit_angle_deg"]) <= H)]
     sky_y = [Y(b) for s in sel for b in s["bands"] if b is not None]
     float_above = []
@@ -302,7 +319,12 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
         top = near["bands"][-1]
         if top is not None and r["summit_angle_deg"] - top > 0.02:
             float_above.append({"display": r["display"], "deg_above_skyline": round(r["summit_angle_deg"] - top, 3)})
-    check = {"title": title, "width": round(W), "height": round(H), "px_per_deg": px_per_deg, "v_exag": v_exag,
+    # 画面の幅に合わせて縮める図(案C)は、幅 360px のスマホで実際に見える文字の大きさ。横スクロールの図は等倍
+    scale = min(1.0, PHONE_CONTENT_PX / W) if fit_to_width else 1.0
+    eff = {t: round(FONT[t] * scale, 1) for t in FONT}
+    eff["目盛り・出典"] = [round(11 * scale, 1), round(10 * scale, 1)]
+    check = {"title": title, "width": round(W), "height": round(H), "px_per_deg": round(px_per_deg, 2), "v_exag": v_exag,
+             "fit_to_width": fit_to_width, "eff_font_px_at_360": eff,
              "n_names": len(placed), "n_chars": sum(len(p["text"]) for p in placed),
              "overlaps": count_overlaps(boxes), "labels_out_of_frame": out_of_frame, "peaks_out_of_frame": peaks_out,
              "skyline_y_range": [round(min(sky_y), 1), round(max(sky_y), 1)],
@@ -329,7 +351,7 @@ h1{font-size:20px;margin:8px 0 4px} h2{font-size:16px;margin:20px 0 6px}
 p{margin:4px 0;color:var(--mut);font-size:14px}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
 .scroll svg{display:block;max-width:none}
-.fit svg{width:100%;height:auto}
+.fit{max-width:600px} .fit svg{width:100%;height:auto}
 polygon.L0{fill:var(--L0)} polygon.L1{fill:var(--L1)} polygon.L2{fill:var(--L2)} polygon.L3{fill:var(--L3)}
 polygon.fill1{fill:var(--fill1);opacity:.35} polyline.ridge{fill:none;stroke:var(--ridge);stroke-width:1.4}
 line.tick{stroke:var(--mut);stroke-width:1} text.tickt{fill:var(--mut);font-size:11px}
@@ -391,8 +413,10 @@ def main():
     # 案C: 方角ごとの 4 枚(主役と準主役を中心に 5 座まで)
     bodies, chC = [], []
     for title, a0, a1 in PANELS_C:
-        svg, ch = render_panel(sky, rows, a0, a1, px_per_deg=26 if a1 - a0 > 30 else 32, v_exag=5, layered=True,
-                               title=f"案C {title}", max_names=5, rows_n=3)
+        # スマホの幅に合わせて作る: 横 360px に方位の幅を収め、縦は 1° が約 80px になるよう強調
+        ppd = 360.0 / (a1 - a0)
+        svg, ch = render_panel(sky, rows, a0, a1, px_per_deg=ppd, v_exag=max(1, round(80.0 / ppd)), layered=True,
+                               title=f"案C {title}", max_names=5, rows_n=3, fit_to_width=True)
         bodies.append(f'<h2>{html.escape(title)}(方位 {a0:.0f}〜{a1:.0f}°)</h2><div class="scroll fit">{svg}</div>')
         chC.append(ch)
     introC = ('<p>4 つの方角に分け、1 枚に 5 座まで(主役 → 準主役 → 脇役の順)に絞った。スマホで 1 枚ずつ見る想定。</p>'
