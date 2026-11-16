@@ -124,8 +124,8 @@ def write_index(summary):
                     f"<td>{big}</td><td>{mid}</td><td>{far}</td></tr>")
     body = ("<p>ヤマビヨリの 76 座の山頂から、計算で見える日本百名山と 76 座の数。山名を押すと全周の展望図を開く。"
             "「見える」は計算の条件を 3 通り変えてもどれでも見える山。境目の山は(+境目)の数。"
-            "自分自身(その山)は数えない。木は計算に入らない。</p>"
-            "<table><thead><tr><th>id</th><th>山</th><th>見える百名山</th><th>見える 76 座</th><th>いちばん遠くに見える百名山</th></tr></thead><tbody>"
+            "76 座のうち百名山にも入る 42 座は、百名山の列で数える。自分自身(その山)は数えない。木は計算に入らない。</p>"
+            "<table><thead><tr><th>id</th><th>山</th><th>見える百名山</th><th>見える 76 座(百名山を除く)</th><th>いちばん遠くに見える百名山</th></tr></thead><tbody>"
             + "".join(rows) + "</tbody></table>")
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(dw.page("76 座の山頂からの展望図(試作)", body, [], len(dw.DEFAULT_BANDS)))
