@@ -32,6 +32,9 @@ PRIMARY_METHOD = "frac_5pct"
 AZ_RANGE = (180.0, 300.0)
 AZ_STEP = 0.1
 SKY_MAX_M = 150000.0
+# 図の輪郭を取る刻み。見え方の計算(visibility.FINE_NEAR_STEPS: 20km より先は 500m)より細かくする:
+# 500m だと 20〜30km 先の山の頂のマスを飛ばし、輪郭が頂より低く描かれたため
+SKY_STEPS = ((3000.0, 10.0), (30000.0, 100.0), (70000.0, 200.0), (float("inf"), 300.0))
 BANDS = [(10000.0, "10km まで"), (30000.0, "30km まで"), (70000.0, "70km まで"), (SKY_MAX_M, "その先(150km まで)")]
 TIER_RANK = {"主役": 0, "準主役": 1, "脇役": 2}
 FONT = {"主役": 18, "準主役": 14, "脇役": 11}
@@ -187,7 +190,7 @@ def layered_skyline(v, z11, z14):
     """方位ごと(0.1°)に、距離の層ごとの見上げ角の最大(層は手前からの累積)。手元のタイルだけ。"""
     obs = c.vp(v, PRIMARY_HEIGHT)
     obs_m = obs["ele_m"] + g.EYE_HEIGHT_M
-    dists = g.sample_distances(SKY_MAX_M, vis.FINE_NEAR_STEPS, 30.0)
+    dists = g.sample_distances(SKY_MAX_M, SKY_STEPS, 30.0)
     n = int(round((AZ_RANGE[1] - AZ_RANGE[0]) / AZ_STEP))
     out = []
     missing = 0
@@ -223,7 +226,10 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
     sel = [s for s in sky if az0 - 1e-9 <= s["az"] <= az1 + 1e-9]
     allang = [b for s in sel for b in s["bands"] if b is not None]
     amax = max(allang)
-    amin = max(min(allang), amax - 4.0)
+    # 縦の範囲: いちばん遠い層の輪郭の最低点の少し下まで(名前を出す山の頂は必ず入れる)。手前の層はそこで切る
+    far_min = min(s["bands"][-1] for s in sel if s["bands"][-1] is not None)
+    peak_min = min([r["summit_angle_deg"] for r in rows if az0 <= r["azimuth_deg"] <= az1 and r["visible"]] or [far_min])
+    amin = max(min(far_min - 0.6, peak_min - 0.2), amax - 4.0)
     px_v = px_per_deg * v_exag
     label_h = 26 * rows_n + 16
     H = label_h + (amax - amin) * px_v + 60
@@ -290,11 +296,18 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
     out_of_frame = [p["text"] for p in placed if p["box"]["x0"] < 0 or p["box"]["x1"] > W or p["box"]["y0"] < 0 or p["box"]["y1"] > H]
     peaks_out = [r["display"] for r in cand if not (0 <= X(r["azimuth_deg"]) <= W and 0 <= Y(r["summit_angle_deg"]) <= H)]
     sky_y = [Y(b) for s in sel for b in s["bands"] if b is not None]
+    float_above = []
+    for r in cand:
+        near = min(sel, key=lambda s: abs(s["az"] - r["azimuth_deg"]))
+        top = near["bands"][-1]
+        if top is not None and r["summit_angle_deg"] - top > 0.02:
+            float_above.append({"display": r["display"], "deg_above_skyline": round(r["summit_angle_deg"] - top, 3)})
     check = {"title": title, "width": round(W), "height": round(H), "px_per_deg": px_per_deg, "v_exag": v_exag,
              "n_names": len(placed), "n_chars": sum(len(p["text"]) for p in placed),
              "overlaps": count_overlaps(boxes), "labels_out_of_frame": out_of_frame, "peaks_out_of_frame": peaks_out,
              "skyline_y_range": [round(min(sky_y), 1), round(max(sky_y), 1)],
              "skyline_clipped_points": sum(1 for y in sky_y if y < top_sky - 4),
+             "peaks_above_skyline": float_above,
              "dropped": [{"display": d["text"], "tier": d["tier"], "reason": d["reason"]} for d in dropped] + over_limit,
              "hidden_not_drawn": [r["display"] for r in hidden],
              "shrunk": [{"display": p["text"], "font": p["font"], "tier": p["tier"]} for p in placed if p["font"] != FONT[p["tier"]]]}
