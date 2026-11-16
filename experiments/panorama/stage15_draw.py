@@ -332,7 +332,12 @@ def render_panel(sky, rows, az0, az1, *, px_per_deg, v_exag, layered, title, max
              "peaks_above_skyline": float_above,
              "dropped": [{"display": d["text"], "tier": d["tier"], "reason": d["reason"]} for d in dropped] + over_limit,
              "hidden_not_drawn": [r["display"] for r in hidden],
-             "shrunk": [{"display": p["text"], "font": p["font"], "tier": p["tier"]} for p in placed if p["font"] != FONT[p["tier"]]]}
+             "shrunk": [{"display": p["text"], "font": p["font"], "tier": p["tier"]} for p in placed if p["font"] != FONT[p["tier"]]],
+             # 名前と頂の位置(SVG の座標)。名前と頂の対応を数える(stage15_draw_b.py)ため。図そのものは変えない
+             "label_geom": [{"display": p["text"], "tier": p["tier"], "box": {k: round(v_, 2) for k, v_ in p["box"].items()},
+                             "lead_from": [round(p["text_x"], 2), round(p["box"]["y1"] + 1, 2)],
+                             "peak": [round(X(p["row_ref"]["azimuth_deg"]), 2), round(Y(p["row_ref"]["summit_angle_deg"]), 2)],
+                             "dot_r": 2.6 if p["tier"] == "主役" else 1.8} for p in placed]}
     return svg, check
 
 

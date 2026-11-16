@@ -7,6 +7,7 @@
   結果は `docs/panorama-stage1-report.md`。
 - 段階1.5: 「見えるか」「どれだけ見えるか」の測り方の直し、材料に無い山の補い(国土地理院の地名検索)、登山地図の展望図との答え合わせ、
   展望図の試作(見た目の案 A・B・C)と案内文の下書き。結果は `docs/panorama-stage1.5-report.md`。
+- 段階1.5 の続き: 案B を土台に、縦の強調を 1.5・2・3 倍にした版と見比べのページ、名前と頂の対応の確かめ。結果は `docs/panorama-stage1.5-draft-b-note.md`。
 
 ## ファイル
 | ファイル | 中身 |
@@ -20,9 +21,11 @@
 | `stage15_part2.py` | 第2部: 地名検索で山を補う・登山地図の展望図との答え合わせ・写真の答え合わせのやり直し・3 段階の候補ごとの数(`tiers_table.json`) |
 | `provisional_names.json` | **仮**の格(主役・準主役)と呼び名。山名だけで座標は無い。脇役は手元の地図の表から実行時に読む |
 | `stage15_draw.py` | 第3部: 展望図の試作 `draft_A/B/C.html`(1 つのファイルで完結)と、確かめの数字 `draft_check.json` |
+| `stage15_draw_b.py` | 案B の縦の強調だけを変えた版 `draft_B_x15/x20/x30.html` と見比べの `draft_B_compare.html`、名前と頂の対応の数字と右端(北西)の輪郭の地形 `draft_B_exag_check.json`(通信しない) |
 | `stage15_guide.py` | 第3部: 案内文の下書き(`out/` の `guide_spec.json`)を、計算の表と主張ごとに突き合わせる |
 | `../../tests/test_panorama_geometry.py`・`test_panorama_stage1.py` | 段階1のテスト |
 | `../../tests/test_panorama_visibility.py` | 見えている高さのテスト(平地の円すい・手前の山・2 つの頂・火口) |
+| `../../tests/test_panorama_draw_b.py` | 名前と頂の対応の数え方(線の交差・点の重なりなど)のテスト |
 | `../../tests/test_panorama_stage15.py` | 地名検索の部品(偽の通信)・名前の重なり・案内文の突き合わせのテスト |
 
 ## 動かし方(リポジトリのルートで)
@@ -32,7 +35,8 @@
 ./venv/Scripts/python.exe -X utf8 experiments/panorama/stage15_part2.py --data-dir C:/temp/daibosatsu
 ./venv/Scripts/python.exe -X utf8 experiments/panorama/stage15_draw.py --data-dir C:/temp/daibosatsu
 ./venv/Scripts/python.exe -X utf8 experiments/panorama/stage15_guide.py
-./venv/Scripts/python.exe -X utf8 -m unittest tests.test_panorama_visibility tests.test_panorama_stage15
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage15_draw_b.py --data-dir C:/temp/daibosatsu
+./venv/Scripts/python.exe -X utf8 -m unittest tests.test_panorama_visibility tests.test_panorama_stage15 tests.test_panorama_draw_b
 ```
 - `--data-dir` に `peakfinder_labels.json`(撮影地点・ラベル)・GPX・写真・登山地図の展望図の表(`map_labels_raiiwa_west.json`)を置く。
   **利用者の記録と、市販の地図から書き取った表なので、リポジトリに入れない。** 撮影地点の座標・時刻・地図の山名の一覧はコードに書かず、実行時にここから読む。
@@ -68,3 +72,4 @@
 - 見えている高さが ±0.1° ほどの山は、刻みや足もとの扱いで結論が変わる(段階1.5 の報告書 2.4・2.6)。
 - 地名検索の名前の点は山頂ではない。500m 以内の最高マスを山頂とするやり方は、近くて平たい山でずれることがある。
 - 試作の図は、ブラウザで開いて見ていない(SVG の数字で確かめただけ)。
+- 案B は層を距離で分けるので、同じ層の奥にもっと高い地形がある山は、頂が同じ色の面に埋もれて形が描かれない(身延山など 4 座。倍率によらない)。
