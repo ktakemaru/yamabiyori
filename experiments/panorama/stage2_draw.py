@@ -138,13 +138,13 @@ def layout(items, width, row_ys, *, gap=3.0):
                 while k <= MAX_SHIFT[it["tier"]]:
                     shifts += [k, -k]
                     k += 6.0
-                for r, y in enumerate(row_ys):
-                    for sh in shifts:
+                # 横にずらすより先に、上の段へ積む(引き出し線が寝ないように)。ずらす量を少しずつ増やす
+                for sh in shifts:
+                    for r, y in enumerate(row_ys):
                         cx = it["x"] + sh
                         x0 = min(max(cx - w / 2, 2.0), width - 2.0 - w)
                         box = {"x0": x0, "x1": x0 + w, "y0": y - font, "y1": y + 3}
-                        if all(not d15.boxes_overlap(box, p["box"], gap) for p in placed) and \
-                                (not strict or clean(box, x0 + w / 2, it)):
+                        if all(not d15.boxes_overlap(box, p["box"], gap) for p in placed) and                                 (not strict or clean(box, x0 + w / 2, it)):
                             placed.append({**it, "row": r, "font": font, "box": box, "text_x": x0 + w / 2, "text_y": y,
                                            "shift": round(x0 + w / 2 - it["x"], 1), "strict": strict})
                             done = True
@@ -198,6 +198,9 @@ def render(sky, peaks, *, az0, az1, px_per_deg, v_exag, title, bands=DEFAULT_BAN
         if res is None or (len(unplaced), loose) < (len(res[3]), res[5]):
             res = (rows_n, label_h, placed, unplaced, dropped, loose)
         if not unplaced and loose == 0:
+            break
+        # 大・中が全部入ってから、段を 3 つ足しても線の交わりが減らなければ打ち切る(名前の多い図で時間がかかるため)
+        if not res[3] and rows_n - res[0] >= 3:
             break
     rows_n, label_h, placed, unplaced, dropped, _ = res
     top_sky = label_h + 8

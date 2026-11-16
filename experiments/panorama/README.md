@@ -8,6 +8,9 @@
 - 段階1.5: 「見えるか」「どれだけ見えるか」の測り方の直し、材料に無い山の補い(国土地理院の地名検索)、登山地図の展望図との答え合わせ、
   展望図の試作(見た目の案 A・B・C)と案内文の下書き。結果は `docs/panorama-stage1.5-report.md`。
 - 段階1.5 の続き: 案B を土台に、縦の強調を 1.5・2・3 倍にした版と見比べのページ、名前と頂の対応の確かめ。結果は `docs/panorama-stage1.5-draft-b-note.md`。
+- 段階2: 山名辞書の最初の版(日本百名山・76 座の印、呼び名、似た名前の組)、雷岩の図と案内文の本番の形
+  (百名山と 76 座は見えていれば必ず名前を出す。縦 1.5 倍が標準)、同じ仕組みを 76 座の山頂に広げた全周の図と一覧。
+  結果は `docs/panorama-stage2-report.md`。
 
 ## ファイル
 | ファイル | 中身 |
@@ -27,6 +30,25 @@
 | `../../tests/test_panorama_visibility.py` | 見えている高さのテスト(平地の円すい・手前の山・2 つの頂・火口) |
 | `../../tests/test_panorama_draw_b.py` | 名前と頂の対応の数え方(線の交差・点の重なりなど)のテスト |
 | `../../tests/test_panorama_stage15.py` | 地名検索の部品(偽の通信)・名前の重なり・案内文の突き合わせのテスト |
+
+### 段階2 のファイル
+| ファイル | 中身 |
+|---|---|
+| `dictionary/hyakumeizan.json` | 日本百名山 100 座。材料(1003 山)の山を、山名・標高・都道府県で指す(座標は入れない)。代表の峰・不確かの印・対応の根拠 |
+| `dictionary/mountains76.json` | 76 座の id と、1003 山との対応(段階1 の対応。m050 だけ名前で照合し直した)・図に使う名前 |
+| `dictionary/similar_names.json` | 同じ名前・ほとんど同じ名前の山の組(百名山か 76 座を含む組だけ)と、見分けの手がかり(標高・都道府県) |
+| `stage2_dictionary_build.py` | 上の 3 つを作り、材料と照らす(百名山の一覧の表はこのファイルにある)。通信しない |
+| `peak_dictionary.py` | 辞書を読み、材料の山に格(大=百名山・中=76 座)と呼び名を当てる。同じ呼び名の重なりを直す |
+| `stage2_common.py` | 段階2 の標高タイル(ズームごとに上限 1500 枚・1 枚ごとに 1 秒以上あける・台帳 `cache/panorama/stage2_tile_ledger.json`)、まとめて引く標高、地名検索の上限 |
+| `stage2_fetch_tiles.py` | 標高タイルを前もって取る(雷岩 → 5 座 → 残りの山。z11 は 200km・z14 は 3km 以内) |
+| `stage2_view.py` | 「見えるか」を numpy でまとめて計算する(3 条件・距離の 5%・鞍部(深さ 200m)・場所として扱う) |
+| `stage2_place.py` | 1 つの展望地の表・小の山の選び方(案1・案2)・名前を出す山の点の高さと稜線・足もとの地形 |
+| `stage2_draw.py` | 遠近を重ねた図(層を 8 つに細かく、大・中は削らない置き方、埋もれる山の稜線) |
+| `stage2_raiiwa.py` | 第2部: 雷岩の図(1.5 倍・2 倍・全周・小の案2・稜線の確かめ用)と案内文・突き合わせ |
+| `stage2_summits.py` | 第3部: 76 座の山頂の全周の図・見える山の表・一覧(`--viewer gsi1003` は 1003 山の点を視点にした比べ) |
+| `stage2_symmetry.py` | 第3部: 計算どうしのつじつま(見える・見えないの対称性、雷岩と大菩薩嶺、富士山) |
+| `stage2_raster.py` | 書き出した SVG を Pillow で PNG に描き直す(目で確かめるため。ブラウザの描画とは違う) |
+| `../../tests/test_panorama_dictionary.py`・`test_panorama_stage2.py` | 辞書(材料が無い環境では照合のテストを skip)と、区分・名前の置き方・小の選び方などのテスト |
 
 ## 動かし方(リポジトリのルートで)
 ```
@@ -49,6 +71,19 @@
 - 第3部は第2部の出力(`map_check.json`・`supplement_materials.json`)を読む。案内文の文そのもの(`guide_spec.json`)は `out/` に置く(地図の山名を含むため commit しない)。
 - 所要: タイルが手元にあれば、第1部 約3分、第2部 約1分、第3部 約1分。
 
+段階2(通信は `stage2_fetch_tiles.py` だけ。ほかは手元のタイルで計算する):
+```
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage2_dictionary_build.py
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage2_fetch_tiles.py --data-dir C:/temp/daibosatsu
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage2_raiiwa.py --data-dir C:/temp/daibosatsu
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage2_summits.py
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage2_symmetry.py
+./venv/Scripts/python.exe -X utf8 -m unittest tests.test_panorama_dictionary tests.test_panorama_stage2
+```
+- 出力は `out/panorama/daibosatsu/stage2/`(雷岩)と `out/panorama/summits/`(76 座。`index.html` が一覧)。
+- 台帳 `cache/panorama/stage2_tile_ledger.json` が無ければ、段階2 を始める前の枚数を書いて置く(`stage2_common.TileLedger` の案内のとおり)。
+- 所要(タイルが手元にあれば): 雷岩 約1分、76 座 約1時間(名前の多い山は 1 座数分)、つじつまの確かめ 数分。
+
 ## 計算の中身
 - 方位・距離: WGS84 の Vincenty(逆問題は `geometry.py`、順問題は `mountain_terrain.vincenty_direct`)。
 - 見上げ角: `mountain_terrain.apparent_elevation_angle_deg`(地球の丸み+屈折、k=0.13)。目の高さ 1.6m。
@@ -64,6 +99,13 @@
 - 標高: 国土地理院 標高タイル(`cyberjapandata.gsi.go.jp`)。
 - 利用条件(国土地理院コンテンツ利用規約)の確認は利用者の承認待ち。
 
+段階2 で決めたこと(利用者の決定。指示書 `docs/panorama-stage2-instructions.md` 0 章):
+- 見える = 3 条件(段階1.5 の T3 のそろえた条件)のどれでも 0.05° 以上、かつ「距離の 5%」と「鞍部(遊び 20m・深さ 200m)」で
+  見える/隠れるが割れない。隠れる = 3 条件のどれでも 0 以下(割れない)。ほかはきわどい。標高タイルが欠けた線は「判定できない」。
+- 展望地は「場所」: 代表点 + 半径 25m の円の上の 8 点。どれか 1 点で見えれば見える。
+- 格: 大=日本百名山、中=76 座(百名山を除く)、小=名前の無い区間を埋める山(案1。案2 は比べ用)。辞書に手で書かない。
+- まとめて計算するときの位置は、視点と山頂を結ぶ大円の上の割合で出す(段階1.5 は Vincenty)。雷岩の 425 座で、区分は段階1.5 と同じ。
+
 ## 分かっている限界
 - 木は計算に入らない(地面の標高だけ)。
 - 足もとがさえぎる方位は、立つ位置が 15m ずれるだけで変わる(雷岩の東 15m では西〜西南西がさえぎられる)。z14 でも岩の形は分からない。
@@ -73,3 +115,7 @@
 - 地名検索の名前の点は山頂ではない。500m 以内の最高マスを山頂とするやり方は、近くて平たい山でずれることがある。
 - 試作の図は、ブラウザで開いて見ていない(SVG の数字で確かめただけ)。
 - 案B は層を距離で分けるので、同じ層の奥にもっと高い地形がある山は、頂が同じ色の面に埋もれて形が描かれない(身延山など 4 座。倍率によらない)。
+  段階2 で層を 8 つに細かくし、埋もれる山にはその山の稜線を描いた。
+- 76 座の山頂の図は、視点を MOUNTAINS の座標にしている。座標が山頂から離れている山(赤岳は 1003 山の山頂から約 300m・視点の標高が約 270m 低い)では、
+  見える山が大きく減る(段階2 の報告書)。
+- 木は計算に入らない。大菩薩嶺の山頂のように樹林で展望の無い山頂でも、計算では見えると出る。

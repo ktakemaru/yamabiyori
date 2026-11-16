@@ -138,8 +138,8 @@ def make_guide(rows, figpeaks_by_id):
                     dd = h["az"] - ref["az"]
                     side = "右" if dd > 0 else "左"
                     depth = "奥" if h["dist_km"] > ref["dist_km"] else "手前"
-                    txt += f"は{R}の{abs(dd):.0f}°{side}の{depth}にあるが"
-                    claims += [["right_of" if dd > 0 else "left_of", H, R], ["az_diff", H, R, round(dd), 0.6],
+                    txt += f"は{R}の{abs(dd):.1f}°{side}の{depth}にあるが"
+                    claims += [["right_of" if dd > 0 else "left_of", H, R], ["az_diff", H, R, round(dd, 1), 0.06],
                                ["farther" if depth == "奥" else "nearer", H, R]]
                 else:
                     txt += "はこの方角にあるが"
