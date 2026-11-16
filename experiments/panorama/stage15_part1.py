@@ -82,17 +82,7 @@ def main():
     for k, v in vps.items():
         v["where"] = c.describe_offset(v, base)
 
-    def near_fn_z14(lat, lon):
-        return z14(lat, lon)
-
-    CONFIGS = {   # (遠くの標高, 近くの標高, 刻み, 視点の近くを取らない m)
-        "z11_stage1steps_skip100": dict(elev_fn=z11, near_fn=None, steps=vis.STAGE1_STEPS, near_skip_m=100.0),
-        "z11_uniform100_skip100": dict(elev_fn=z11, near_fn=None, steps=vis.UNIFORM_100_STEPS, near_skip_m=100.0),
-        "z14near_fine_skip100": dict(elev_fn=z11, near_fn=near_fn_z14, near_max_m=c.NEAR_MAX_M,
-                                     steps=vis.FINE_NEAR_STEPS, near_skip_m=100.0),
-        "z14near_fine_skip30": dict(elev_fn=z11, near_fn=near_fn_z14, near_max_m=c.NEAR_MAX_M,
-                                    steps=vis.FINE_NEAR_STEPS, near_skip_m=30.0),
-    }
+    CONFIGS = c.make_configs(z11, z14)   # (遠くの標高, 近くの標高, 刻み, 視点の近くを取らない m)
 
     def evaluate(v, which, target, cfg):
         prof = vis.ray_profile(c.vp(v, which), target, **CONFIGS[cfg])
@@ -110,6 +100,8 @@ def main():
         for cfg in CONFIGS:
             for which in HEIGHTS:
                 if cfg.startswith("z11_uniform") and which != "photo":
+                    continue
+                if cfg == "z14near_u100_skip30" and which != "z14":
                     continue
                 prof, res = evaluate(base, which, m, cfg)
                 if "azimuth_deg" not in row:
@@ -223,46 +215,66 @@ def main():
         photo_rows[v["name"]] = res_rows
 
     # ---- 雷岩の足もと(300m 以内)が方位ごとに作る見上げ角(z14) ----
-    near_block = {}
-    for which in ("z14", "gps", "photo"):
-        nb = vis.near_block_by_azimuth(c.vp(base, which), z14, az_step=1.0, max_m=300.0, step_m=5.0, start_m=10.0)
-        near_block[which] = nb
-    # 300m より先(〜150km)の稜線の見上げ角(手元のタイルだけ。取れない標本は数える)
-    far_sky = []
-    zf = c.CappedDem(budget, 11, allow_fetch=False)
+    zf = c.CappedDem(budget, 11, allow_fetch=False)   # 遠くの稜線は手元のタイルだけ
     zf.store._mem = z11.store._mem
-    for az in range(360):
-        obs = c.vp(base, "z14")
-        best, missing = None, 0
-        for d in g.sample_distances(150000.0, vis.FINE_NEAR_STEPS, 300.0):
-            la, lo = mt.vincenty_direct(obs["lat"], obs["lon"], float(az), d)
-            h = z14(la, lo) if d <= c.NEAR_MAX_M else zf(la, lo)
-            if h is None:
-                missing += 1
-                continue
-            ang = mt.apparent_elevation_angle_deg(obs["ele_m"] + g.EYE_HEIGHT_M, h, d, mt.REFRACTION_K)
-            if best is None or ang > best[2]:
-                best = (d, h, ang)
-        far_sky.append({"azimuth_deg": az, "angle_deg": c.rnd(best[2], 3) if best else None,
-                        "at_km": c.rnd(best[0] / 1000, 2) if best else None, "missing": missing})
-    open_az = []
-    for nb, fs in zip(near_block["z14"], far_sky):
-        open_az.append(fs["angle_deg"] is not None and nb["angle_deg"] < fs["angle_deg"])
 
     def ranges(flags):
-        out, start = [], None
+        out_, start_ = [], None
         for i, f in enumerate(flags + [False]):
-            if f and start is None:
-                start = i
-            if not f and start is not None:
-                out.append([start, i - 1])
-                start = None
-        if len(out) >= 2 and out[0][0] == 0 and out[-1][1] == 359:
-            out[0] = [out[-1][0], out[0][1] + 360]
-            out.pop()
-        return out
-    open_ranges = ranges(open_az)
-    say(f"雷岩の開けている方位(足もと 300m の見上げ角 < 300m より先の稜線の見上げ角、z14 の視点標高): {open_ranges}")
+            if f and start_ is None:
+                start_ = i
+            if not f and start_ is not None:
+                out_.append([start_, i - 1])
+                start_ = None
+        if len(out_) >= 2 and out_[0][0] == 0 and out_[-1][1] == 359:
+            out_[0] = [out_[-1][0], out_[0][1] + 360]
+            out_.pop()
+        return out_
+
+    def far_skyline(obs):
+        sky = []
+        for az in range(360):
+            best, missing = None, 0
+            for d in g.sample_distances(150000.0, vis.FINE_NEAR_STEPS, 300.0):
+                la, lo = mt.vincenty_direct(obs["lat"], obs["lon"], float(az), d)
+                h = z14(la, lo) if d <= c.NEAR_MAX_M else zf(la, lo)
+                if h is None:
+                    missing += 1
+                    continue
+                ang = mt.apparent_elevation_angle_deg(obs["ele_m"] + g.EYE_HEIGHT_M, h, d, mt.REFRACTION_K)
+                if best is None or ang > best[2]:
+                    best = (d, h, ang)
+            sky.append({"azimuth_deg": az, "angle_deg": c.rnd(best[2], 3) if best else None,
+                        "at_km": c.rnd(best[0] / 1000, 2) if best else None, "missing": missing})
+        return sky
+
+    def blocked_flags(nb, sky):
+        return [fs["angle_deg"] is not None and x["angle_deg"] >= fs["angle_deg"] for x, fs in zip(nb, sky)]
+
+    def blocked(nb, sky):
+        return ranges(blocked_flags(nb, sky))
+
+    near_block = {}
+    for which in ("z14", "gps", "photo"):
+        near_block[which] = vis.near_block_by_azimuth(c.vp(base, which), z14, az_step=1.0, max_m=300.0,
+                                                      step_m=5.0, start_m=10.0)
+    far_sky = far_skyline(c.vp(base, "z14"))
+    blocked_ranges = blocked(near_block["z14"], far_sky)
+    open_ranges = ranges([not f for f in blocked_flags(near_block["z14"], far_sky)])
+    say(f"雷岩の足もとがさえぎる方位(足もと 300m の見上げ角 ≥ 300m より先の稜線、z14 の視点標高): {blocked_ranges}")
+    # 雷岩の周り 15m の 4 点(北・東・南・西)。それぞれ自分のマスの z14 の標高に立つ
+    near_points = {}
+    for nm, az_off in (("北", 0.0), ("東", 90.0), ("南", 180.0), ("西", 270.0)):
+        la, lo = mt.vincenty_direct(base["lat"], base["lon"], az_off, 15.0)
+        pt = {"lat": la, "lon": lo, "ele_m": z14(la, lo)}
+        nb = vis.near_block_by_azimuth(pt, z14, az_step=1.0, max_m=300.0, step_m=5.0, start_m=10.0)
+        sky = far_skyline(pt)
+        near_points[f"雷岩の{nm} 15m"] = {"ele_z14": pt["ele_m"], "blocked_ranges": blocked(nb, sky),
+                                       "near_angle_east_30_150": [c.rnd(min(x["angle_deg"] for x in nb[30:151]), 2),
+                                                                  c.rnd(max(x["angle_deg"] for x in nb[30:151]), 2)],
+                                       "near_angle_west_180_300": [c.rnd(min(x["angle_deg"] for x in nb[180:301]), 2),
+                                                                   c.rnd(max(x["angle_deg"] for x in nb[180:301]), 2)]}
+        say(f"  雷岩の{nm} 15m(z14 {pt['ele_m']:.1f}m): さえぎる方位 {near_points[f'雷岩の{nm} 15m']['blocked_ranges']}")
 
     # ---- 3 段階の候補(主な測り方ごと) ----
     labeled = set()
@@ -271,38 +283,40 @@ def main():
             continue
         chk = json.load(open(os.path.join(c.STAGE1_OUT, f"check_{v['stage1_key']}.json"), encoding="utf-8"))
         labeled |= {x["match"]["id"] for x in chk["rows"] if x.get("match")}
-    VARIANTS = [BASE, "z11_uniform100_skip100|photo", "z14near_fine_skip30|z14"]
+    ZC = "z14near_fine_skip30|z14"
+    T3_SETS = {
+        "T3_mixed": [BASE, "z11_uniform100_skip100|photo", ZC],        # 段階1の条件(写真の表示値)が 2 つ混ざる
+        "T3_consistent": [ZC, "z14near_fine_skip100|z14", "z14near_u100_skip30|z14"],   # 視点の標高をそろえた 3 条件
+    }
+    VARIANTS = T3_SETS["T3_mixed"]
     tiers = {}
     for mm in ("saddle_20m", "saddle_d200", "fixed_3km", "frac_5pct"):
         t = {}
-        for tn, thr in TIER_CANDIDATES.items():
+        cands_ = {f"T1_0.05deg|{BASE}": ([BASE], 0.05), f"T2_0.10deg|{BASE}": ([BASE], 0.10),
+                  f"T1_0.05deg|{ZC}": ([ZC], 0.05), f"T2_0.10deg|{ZC}": ([ZC], 0.10)}
+        for tn, keys in T3_SETS.items():
+            cands_[f"{tn}_0.05deg"] = (keys, 0.05)
+            cands_[f"{tn}_0.10deg"] = (keys, 0.10)
+        for tn, (keys, thr) in cands_.items():
             cnt = {"見える": 0, "きわどい": 0, "隠れる": 0, "判定できない": 0}
             lab_cnt = dict(cnt)
             for row in rows:
-                cl = vis.classify(vh(row, BASE, mm), thr)
+                vals = [vh(row, k2, mm) for k2 in keys]
+                if any(x is None for x in vals):
+                    cl = "判定できない"
+                elif all(x <= 0 for x in vals):
+                    cl = "隠れる"
+                elif all(x >= thr for x in vals):
+                    cl = "見える"
+                else:
+                    cl = "きわどい"
+                row.setdefault("tiers", {}).setdefault(mm, {})[tn] = cl
                 cnt[cl] += 1
                 if row["id"] in labeled:
                     lab_cnt[cl] += 1
             t[tn] = {"all": cnt, "photo_labeled": lab_cnt}
-        # T3: 3 つの計算の条件(刻み・細かい足もと)で、どれでも 0.05° 以上なら見える、どれでも 0 以下なら隠れる、ほかはきわどい
-        cnt = {"見える": 0, "きわどい": 0, "隠れる": 0, "判定できない": 0}
-        lab_cnt = dict(cnt)
-        for row in rows:
-            vals = [vh(row, k2, mm) for k2 in VARIANTS]
-            if any(x is None for x in vals):
-                cl = "判定できない"
-            elif all(x <= 0 for x in vals):
-                cl = "隠れる"
-            elif all(x >= 0.05 for x in vals):
-                cl = "見える"
-            else:
-                cl = "きわどい"
-            row.setdefault("tier_T3", {})[mm] = cl
-            cnt[cl] += 1
-            if row["id"] in labeled:
-                lab_cnt[cl] += 1
-        t["T3_robust"] = {"all": cnt, "photo_labeled": lab_cnt}
         tiers[mm] = t
+    say("3 段階の候補(距離の 5%): " + "; ".join(f"{k} {v['all']}" for k, v in tiers["frac_5pct"].items()))
 
     out = {
         "note": "段階1.5 第1部。見えている高さ = 山頂の見上げ角 − ほかの山(外した範囲より手前)の見上げ角の最大。"
@@ -310,7 +324,7 @@ def main():
         "params": {"eye_m": g.EYE_HEIGHT_M, "k": mt.REFRACTION_K, "methods": vis.METHODS,
                    "configs": {k: {kk: (str(vv) if callable(vv) else vv) for kk, vv in v.items()} for k, v in CONFIGS.items()},
                    "tail_m": vis.TAIL_M, "tail_step_m": vis.TAIL_STEP_M, "summit_search_m": vis.SUMMIT_SEARCH_M,
-                   "tier_candidates": TIER_CANDIDATES, "T3_variants": VARIANTS},
+                   "tier_candidates": TIER_CANDIDATES, "T3_sets": T3_SETS},
         "viewpoints": {k: {"name": v["name"], "where": v["where"], "ele_photo": v["ele_photo"], "ele_gps": v["ele_gps"],
                            "ele_z11": v["ele_z11"], "ele_z14": v["ele_z14"], "z14_cells": v["z14_cells"],
                            "z11_cells": v["z11_cells"]} for k, v in vps.items()},
@@ -320,6 +334,7 @@ def main():
         "footing_stage1_changed": footing,
         "photo_viewpoints_labeled": photo_rows,
         "near_block_raiiwa": near_block, "far_skyline_raiiwa": far_sky, "open_ranges_raiiwa": open_ranges,
+        "blocked_ranges_raiiwa": blocked_ranges, "near_points_15m": near_points, "photo_labeled_ids": sorted(labeled),
         "tiers": tiers,
         "raiiwa_targets": rows,
         "tiles": budget.report(),

@@ -78,7 +78,8 @@ def describe_offset(v: dict, base: dict) -> str:
     if d < 30:
         return "雷岩"
     names = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"]
-    return f"雷岩の{names[int(((az + 22.5) % 360) // 45)]} 約{round(d, -1) if d < 1000 else round(d / 1000, 1)}{'m' if d < 1000 else 'km'}"
+    dist = f"{int(round(d / 5.0) * 5)}m" if d < 1000 else f"{round(d / 1000, 1)}km"   # 段階1の呼び方(約35m など)に合わせて 5m 単位
+    return f"雷岩の{names[int(((az + 22.5) % 360) // 45)]} 約{dist}"
 
 
 # ---------------------------------------------------------------------------
@@ -89,6 +90,10 @@ class TileBudget:
 
     def __init__(self, limit: int = TILE_LIMIT, ledger: str = LEDGER):
         self.limit = limit
+        if not os.path.exists(ledger):
+            raise SystemExit(
+                f"タイルの台帳 {ledger} がありません。段階1.5 を始める前の枚数を書いて置いてください。例: "
+                '  {"baseline_files": {"11": <terrain_cache/dem_z11 の .npy の数>, "14": <dem_z14 の数>}}')
         with open(ledger, encoding="utf-8") as fh:
             self.baseline = {int(k): v for k, v in json.load(fh)["baseline_files"].items()}
         self.stores = {}
@@ -251,4 +256,6 @@ def make_configs(z11, z14) -> dict:
                                      steps=vis.FINE_NEAR_STEPS, near_skip_m=100.0),
         "z14near_fine_skip30": dict(elev_fn=z11, near_fn=z14, near_max_m=NEAR_MAX_M,
                                     steps=vis.FINE_NEAR_STEPS, near_skip_m=30.0),
+        "z14near_u100_skip30": dict(elev_fn=z11, near_fn=z14, near_max_m=NEAR_MAX_M,
+                                    steps=((NEAR_MAX_M, 10.0), (float("inf"), 100.0)), near_skip_m=30.0),
     }

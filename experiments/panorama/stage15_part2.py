@@ -495,6 +495,35 @@ def main():
     c.dump({"note": "写真の答え合わせを補った座標でやり直したもの。", "recheck": recheck}, "photo_recheck.json")
     c.dump({"materials_added": [{k: (sorted(v) if isinstance(v, set) else v) for k, v in m.items()} for m in sup_mats]},
            "supplement_materials.json")
+    # ---- 3 段階の候補ごとに、写真のラベルの山・地図の山がどこに入るか(第1部の visibility.json から) ----
+    vpath = os.path.join(c.OUT_DIR, "visibility.json")
+    if os.path.exists(vpath):
+        with open(vpath, encoding="utf-8") as fh:
+            v1 = json.load(fh)
+        lab_ids = set(v1.get("photo_labeled_ids", []))
+        tt = {}
+        for row in v1["raiiwa_targets"]:
+            for mm, cands_ in row.get("tiers", {}).items():
+                for tn, cl in cands_.items():
+                    e = tt.setdefault(mm, {}).setdefault(tn, {
+                        "all": {}, "photo_labeled": {}, "map": {}, "map_not_visible": [], "photo_not_visible": []})
+                    e["all"][cl] = e["all"].get(cl, 0) + 1
+                    if row["id"] in lab_ids:
+                        e["photo_labeled"][cl] = e["photo_labeled"].get(cl, 0) + 1
+                        if cl != "見える":
+                            e["photo_not_visible"].append(f"{row['name']}({cl})")
+                    if row["id"] in map_ids:
+                        e["map"][cl] = e["map"].get(cl, 0) + 1
+                        if cl != "見える":
+                            e["map_not_visible"].append(f"{row['name']}({cl})")
+        n_map_in_rows = len(map_ids & {r["id"] for r in v1["raiiwa_targets"]})
+        c.dump({"note": "3 段階の候補ごとの数(雷岩から 200km 以内の材料の山)。地図は 1003山にある分だけ"
+                        f"({n_map_in_rows} の点)。写真は写真A〜D のラベルで対応が付いた山({len(lab_ids)} 座)。",
+                "n_map_points": n_map_in_rows, "n_photo": len(lab_ids), "tiers": tt}, "tiers_table.json")
+        f5 = tt.get("frac_5pct", {})
+        for tn, e in f5.items():
+            say(f"  [距離の5%] {tn}: 全体 {e['all']} 写真 {e['photo_labeled']} {e['photo_not_visible']} "
+                f"地図 {e['map']} {e['map_not_visible']}")
     say(f"タイル: {budget.report()}。所要 {time.time() - t0:.0f} 秒")
     c.dump({"log": log, "tiles": budget.report(), "search_calls_total": searcher.calls}, "part2_log.json")
 
