@@ -232,11 +232,16 @@ def main():
         title = f"展望図の試作 案B 遠近を重ねた図(縦の強調 {ex:g} 倍)"
         with open(os.path.join(c.OUT_DIR, f"draft_B_{tag}.html"), "w", encoding="utf-8") as fh:
             fh.write(d.page(title, introB, [f'<div class="scroll">{svg}</div>']))
-        compare.append(f'<h2>縦の強調 {ex:g} 倍(高さ {ch["height"]}px)</h2><div class="scroll">{svg}</div>')
-    introC = ('<p>案B の縦の強調の倍率だけを変えた 3 つを、上から 1.5 倍・2 倍・3 倍の順に並べた。'
-              '色・層の分け方・名前の大きさは案B(4 倍、draft_B.html)と同じ。横にスクロールできます。</p>' + d.legend_html(True))
+        # 3 つを 1 つの横スクロールの中に入れ、同じ方位を同時に見比べられるようにする。倍率の札は左に貼り付けて、スクロールしても見える
+        compare.append(f'<div class="cmp-row"><div class="cmp-tag">縦の強調 {ex:g} 倍(高さ {ch["height"]}px)</div>{svg}</div>')
+    introC = ('<style>.cmp-row{width:max-content;border-top:1px solid var(--line);padding-top:4px}.cmp-row:first-child{border-top:0}'
+              '.cmp-tag{position:sticky;left:0;display:inline-block;padding:2px 10px;margin:4px 0 0 4px;font-size:15px;'
+              'font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:6px}</style>'
+              '<p>案B の縦の強調の倍率だけを変えた 3 つを、上から 1.5 倍・2 倍・3 倍の順に並べた。'
+              '色・層の分け方・名前の大きさは案B(4 倍、draft_B.html)と同じ。'
+              '3 つは一緒に横にスクロールするので、同じ方位を上下で見比べられます。</p>' + d.legend_html(True))
     with open(os.path.join(c.OUT_DIR, "draft_B_compare.html"), "w", encoding="utf-8") as fh:
-        fh.write(d.page("展望図の試作 案B 縦の強調の比べ", introC, compare))
+        fh.write(d.page("展望図の試作 案B 縦の強調の比べ", introC, [f'<div class="scroll">{"".join(compare)}</div>']))
     # 右端(北西)の輪郭
     az_list = [round(286.0 + 0.5 * i, 1) for i in range(29)]
     edge, summits = edge_terrain(v, z11, z14, materials + sup, az_list, amin)
