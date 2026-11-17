@@ -84,6 +84,24 @@
 - 台帳 `cache/panorama/stage2_tile_ledger.json` が無ければ、段階2 を始める前の枚数を書いて置く(`stage2_common.TileLedger` の案内のとおり)。
 - 所要(タイルが手元にあれば): 雷岩 約1分、76 座 約1時間(名前の多い山は 1 座数分)、つじつまの確かめ 数分。
 
+段階2.1(OSM の展望地を数える。通信は Overpass に 1 回だけ。結果は `docs/panorama-osm-viewpoints-report.md`)と
+段階2.5(視点の直し・展望地の図・足もとの描き方・呼び名。結果は `docs/panorama-stage2.5-report.md`):
+```
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage21_osm_viewpoints.py [--offline]
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage25_summits.py --plan-tiles [--fetch]
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage25_summits.py [--ids m003,m008] [--skip-done]
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage25_checks.py
+./venv/Scripts/python.exe -X utf8 -m unittest tests.test_panorama_osm_viewpoints tests.test_panorama_viewpoints tests.test_panorama_stage25
+```
+| ファイル | 中身 |
+|---|---|
+| `stage21_osm_viewpoints.py` | 76 座の中心(1003 山の点、無ければ MOUNTAINS)から 150・300・500・1000m 以内の OSM 展望地を数える。応答は `cache/panorama/osm/`(commit しない) |
+| `viewpoints.py` | 段階2.5 第1部: 山ごとの視点(山頂の点、300m 以内・−50m 以上・名前優先・近い順の OSM 展望地。30m 以内は山頂と同じ扱い) |
+| `stage25_draw.py` | 第2部: 3km 以内の双線形補間、足もと/その先に分けた輪郭、足もとの壁の幅、図の上端と「上は省略」 |
+| `stage25_names.py` | 第3部: 図に出す呼び名(76 座は MOUNTAINS の name、76 座でない百名山は 1003 山の山名。例外と段階2 のままにする条件) |
+| `stage25_summits.py` | 第4部: 図の作り直し(`out/panorama/summits_v2/`)。標高タイルは台帳 `cache/panorama/stage25_tile_ledger.json`(z14 1500・z11 300 枚まで) |
+| `stage25_checks.py` | 確かめ(段階2 の比べ用との一致、足もとの壁、対称性、富士山、大菩薩嶺、呼び名の表 `out/panorama/dictionary_names.md`) |
+
 ## 計算の中身
 - 方位・距離: WGS84 の Vincenty(逆問題は `geometry.py`、順問題は `mountain_terrain.vincenty_direct`)。
 - 見上げ角: `mountain_terrain.apparent_elevation_angle_deg`(地球の丸み+屈折、k=0.13)。目の高さ 1.6m。
