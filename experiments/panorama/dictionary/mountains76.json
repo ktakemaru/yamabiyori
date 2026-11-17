@@ -25,7 +25,7 @@
     "pref": "長野県 山梨県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 301.8m)",
+   "note": "段階1 の対応(ずれ 0.4m)",
    "hyakumeizan_no": 64
   },
   {
@@ -103,7 +103,7 @@
     "pref": "長野県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 337.2m)",
+   "note": "段階1 の対応(ずれ 0.4m)",
    "hyakumeizan_no": 74
   },
   {
@@ -265,7 +265,7 @@
     "pref": "神奈川県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 861.4m)",
+   "note": "段階1 の対応(ずれ 0.3m)",
    "hyakumeizan_no": null
   },
   {
@@ -335,7 +335,7 @@
     "pref": "埼玉県 東京都"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 684.6m)",
+   "note": "段階1 の対応(ずれ 0.4m)",
    "hyakumeizan_no": 66
   },
   {
@@ -453,16 +453,20 @@
     "pref": "長野県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 590.9m)",
+   "note": "段階1 の対応(ずれ 0.5m)",
    "hyakumeizan_no": 56
   },
   {
    "id": "m039",
    "name": "唐松岳",
    "display": "唐松岳",
-   "material": null,
-   "match": "mountains_only",
-   "note": "1003 山に対応が無い。MOUNTAINS の座標と標高を使う",
+   "material": {
+    "name": "唐松岳",
+    "ele_m": 2696,
+    "pref": "富山県 長野県"
+   },
+   "match": "stage1_pair_named",
+   "note": "段階1 の対応(ずれ 0.6m)",
    "hyakumeizan_no": null
   },
   {
@@ -514,7 +518,7 @@
     "pref": "長野県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 939.1m)",
+   "note": "段階1 の対応(ずれ 0.4m)",
    "hyakumeizan_no": 62
   },
   {
@@ -614,7 +618,7 @@
     "pref": "山梨県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 1544.3m)",
+   "note": "段階1 の対応(ずれ 0.6m)",
    "hyakumeizan_no": 69
   },
   {
@@ -627,7 +631,7 @@
     "pref": "群馬県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 731.3m)",
+   "note": "段階1 の対応(ずれ 0.3m)",
    "hyakumeizan_no": 40
   },
   {
@@ -640,7 +644,7 @@
     "pref": "群馬県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 1276.1m)",
+   "note": "段階1 の対応(ずれ 0.3m)",
    "hyakumeizan_no": null
   },
   {
@@ -731,7 +735,7 @@
     "pref": "栃木県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 443.9m)",
+   "note": "段階1 の対応(ずれ 0.4m)",
    "hyakumeizan_no": 36
   },
   {
@@ -835,7 +839,7 @@
     "pref": "新潟県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 315.3m)",
+   "note": "段階1 の対応(ずれ 0.3m)",
    "hyakumeizan_no": 33
   },
   {
@@ -900,7 +904,7 @@
     "pref": "福島県"
    },
    "match": "stage1_pair_named",
-   "note": "段階1 の対応(ずれ 514.1m)",
+   "note": "段階1 の対応(ずれ 0.3m)",
    "hyakumeizan_no": 21
   },
   {
