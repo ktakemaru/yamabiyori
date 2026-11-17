@@ -101,6 +101,7 @@
 | `stage25_names.py` | 第3部: 図に出す呼び名(76 座は MOUNTAINS の name、76 座でない百名山は 1003 山の山名。例外と段階2 のままにする条件) |
 | `stage25_summits.py` | 第4部: 図の作り直し(`out/panorama/summits_v2/`)。標高タイルは台帳 `cache/panorama/stage25_tile_ledger.json`(z14 1500・z11 300 枚まで) |
 | `stage25_checks.py` | 確かめ(段階2 の比べ用との一致、足もとの壁、対称性、富士山、大菩薩嶺、呼び名の表 `out/panorama/dictionary_names.md`) |
+| `audit_mountain_coordinates.py` | 76 座の座標の点検(1003 山の同じ名前の点・いちばん近い点・座標の地点の標高・OSM の natural=peak、Open-Meteo の格子が変わるか)。`--offline` で通信なし。出力 `out/panorama/audit/`、結果は `docs/mountains-coordinate-audit-report.md`。MOUNTAINS は変えない |
 
 ## 計算の中身
 - 方位・距離: WGS84 の Vincenty(逆問題は `geometry.py`、順問題は `mountain_terrain.vincenty_direct`)。
