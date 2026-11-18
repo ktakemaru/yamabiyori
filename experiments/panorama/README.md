@@ -103,6 +103,23 @@
 | `stage25_checks.py` | 確かめ(段階2 の比べ用との一致、足もとの壁、対称性、富士山、大菩薩嶺、呼び名の表 `out/panorama/dictionary_names.md`) |
 | `audit_mountain_coordinates.py` | 76 座の座標の点検(1003 山の同じ名前の点・いちばん近い点・座標の地点の標高・OSM の natural=peak、Open-Meteo の格子が変わるか)。`--offline` で通信なし。出力 `out/panorama/audit/`、結果は `docs/mountains-coordinate-audit-report.md`。MOUNTAINS は変えない |
 
+段階3(描き方と名前の手直し・天気の重ね合わせ。結果は `docs/panorama-stage3-report.md`):
+```
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage2_dictionary_build.py          # main の座標で山名辞書を作り直す
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage3_summits.py --plan-tiles [--fetch]
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage3_summits.py [--ids m003,m008] [--skip-done] [--no-compare]
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage3_weather_run.py --estimate [--tomorrow]
+./venv/Scripts/python.exe -X utf8 experiments/panorama/stage3_weather_run.py [--verify-file <検証の JSON>] [--tomorrow]
+./venv/Scripts/python.exe -X utf8 -m unittest tests.test_panorama_stage3 tests.test_panorama_stage3_weather
+```
+| ファイル | 中身 |
+|---|---|
+| `stage3_draw.py` | 3km より先も z11 の補間で描く(`DrawElev3`)、埋もれた山の稜線を輪郭と同じ標本で取る(`ridge_line_v3`)、3〜10km だけの輪郭と跳びの数え方 |
+| `stage3_names.py` | 図に出す名前の表(m055 → 御嶽山)、括弧は同じ図に同じ名前が 2 つ以上のときだけ |
+| `stage3_summits.py` | 図の作り直し(`out/panorama/summits_v3/`)と段階2.5 の描き方との前後の比べ。標高タイルは台帳 `cache/panorama/stage3_tile_ledger.json`(z14 300・z11 100 枚まで) |
+| `stage3_weather.py` | 天気の判定(3 通りの線)・空の背景・雲海・モデルの合わせ方・facts.md と表の照合。通信は本体の `get_with_retry`、保存は `cache/panorama/weather/`(本体の `cache/` には書かない) |
+| `stage3_weather_run.py` | 検証日(雷岩、`--verify-file` の JSON から日付と時刻を読む)と明日の 6 つの視点の図・表・facts.md(`out/panorama/weather/`) |
+
 ## 計算の中身
 - 方位・距離: WGS84 の Vincenty(逆問題は `geometry.py`、順問題は `mountain_terrain.vincenty_direct`)。
 - 見上げ角: `mountain_terrain.apparent_elevation_angle_deg`(地球の丸み+屈折、k=0.13)。目の高さ 1.6m。
