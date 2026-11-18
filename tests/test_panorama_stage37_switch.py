@@ -151,6 +151,15 @@ class TestSwitch(unittest.TestCase):
         self.assertEqual(pos["terrain"], pos["h06"])
         self.assertEqual(pos["terrain"], pos["h08"])
 
+    def test_sea_band_between_every_pair_of_layers(self):
+        # 区切り D の雲海の帯は、D より遠い層の多角形の後・D より近い層の多角形の前(7 つの区切り = 8 つの層の間すべて)
+        v = self.visible_svg("h08")
+        polys = [m.start() for m in re.finditer(r"<polygon ", v)]
+        seas = [m.start() for m in re.finditer(r'class="cloud-band cloud-sea"', v)]
+        self.assertEqual(len(polys), len(cl.SEA_BOUNDARIES_M) + 1)
+        for a, b in zip(polys, polys[1:]):
+            self.assertTrue(any(a < s < b for s in seas), (a, b))
+
     def test_name_opacity_follows_cloud(self):
         m = re.search(r'<g class="wx wxn" data-st="h08"[^>]*>(.*?)</g>', self.svg, re.S)
         self.assertIn(f"opacity:{cl.name_opacity(61.0):.3f}", m.group(1))
