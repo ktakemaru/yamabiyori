@@ -397,8 +397,8 @@ def _sky_runs(scene, sky, X, Y, top_sky, bottom, px):
 def _sea_pats(seed_key, bi, period, scale=1.0):
     k = cl.ARC_W_SCALE * scale
     return {"up": cl.ArcPattern(c6.seed_of("sea-up", seed_key, bi), cl.UP_ARC_PX, cl.UP_ARC_H, period, scale=k),
-            "thin": cl.ArcPattern(c6.seed_of("sea-thin", seed_key, bi), cl.THIN_ARC_PX, cl.UP_ARC_H, period, scale=k,
-                                  dip_ratio=0.45),
+            # 雲海のうすい雲は、弧を下げない(高さの幅が大きく、下げた所が櫛のような長方形に見えたため)
+            "thin": cl.ArcPattern(c6.seed_of("sea-thin", seed_key, bi), cl.THIN_ARC_PX, cl.UP_ARC_H, period, scale=k),
             "shadow": cl.ArcPattern(c6.seed_of("sea-sh", seed_key, bi), cl.UP_ARC_PX, cl.UP_ARC_H, period, scale=k)}
 
 
