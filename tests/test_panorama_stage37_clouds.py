@@ -126,6 +126,11 @@ class TestSeaGeometry(unittest.TestCase):
         g, _ = self.geom(20000.0)
         self.assertEqual(cl.lower_edge(g), [(g["x1"], 900.0), (g["x0"], 900.0)])
 
+    def test_ends_fade_out(self):
+        g, _ = self.geom(20000.0)
+        self.assertEqual(g["stops"][0][1:], (0.0, 0.0, 0.0))
+        self.assertEqual(g["stops"][-1][1:], (0.0, 0.0, 0.0))
+
     def test_shadow_only_in_lower_part(self):
         for g in (self.geom(20000.0)[0], self.upper_geom()):
             for x, ys in g["shadow_upper"]:
@@ -188,7 +193,9 @@ class TestRidgeHiding(unittest.TestCase):
         pts = [(x_of_az(a), 700.0) for a in range(96, 145)]     # 帯の中(上の縁 400 より下)
         vis = cl.visible_ridge_runs(pts, [fn])
         xs = [x for run_ in vis for x, _ in run_]
-        self.assertTrue(all(x > x_of_az(118) for x in xs))       # 雲量 100% の所(不透明度 0.95)は消える
+        # 雲量 100% の所(不透明度 0.95)は消える。帯の端の 5° は濃さが 0 まで下がるので残ってよい
+        self.assertFalse([x for x in xs if x_of_az(101) <= x <= x_of_az(118)])
+        self.assertTrue(any(x < x_of_az(98) for x in xs))
         self.assertTrue(any(x > x_of_az(135) for x in xs))       # 雲量 0%(不透明度 0.15)の所は残る
         above = [(x_of_az(a), 300.0) for a in range(100, 140)]   # 帯より上
         self.assertEqual(cl.visible_ridge_runs(above, [fn]), [above])

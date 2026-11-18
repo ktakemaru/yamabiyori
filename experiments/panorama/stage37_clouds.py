@@ -237,6 +237,7 @@ def _interp(cols, full, a, key, step=10.0):
 def sea_band_geometry(run, y_of_alt, x_of_az, px_per_deg, y_bottom, pats, step=10.0, scale=1.0) -> dict:
     """run: sea_runs の 1 つ。y_of_alt(高さ) → 画素の y(その区切りの距離での見上げ角)。pats: {"up","thin","shadow"} の ArcPattern。
     上の縁の弧の頂は、雲の上面の見上げ角にちょうど届く(弧は上面から下へ垂れる形。上面より高い山頂は帯より上)。
+    両端(全周でないとき)は形でつぼめず、端から格子の半分(5°)で濃さを 0 まで下げる。
     返り値: {"upper","thin_upper","shadow_upper": [(x,y)], "x0","x1","stops","a0","a1"}。"""
     cols = run["cols"]
     full = run["full"]
@@ -252,7 +253,7 @@ def sea_band_geometry(run, y_of_alt, x_of_az, px_per_deg, y_bottom, pats, step=1
     def at(x):
         a = a_of_x(x)
         cc = _interp(cols, full, a, "c", step)
-        tf = c6.taper(a, a0, a1, full, SEA_TAPER_DEG)
+        tf = 1.0      # 端は形でつぼめず、濃さを 0 まで下げる(下の _stops。形でつぼめると図の下端まで縦の壁になるため)
         y_top = y_of_alt(_interp(cols, full, a, "top", step))
         has_thin = _interp(cols, full, a, "_has_thin", step) > 0
         y_thin = y_of_alt(_interp(cols, full, a, "top", step) + _interp(cols, full, a, "_thin_add", step)) if has_thin else None
@@ -286,6 +287,8 @@ def sea_band_geometry(run, y_of_alt, x_of_az, px_per_deg, y_bottom, pats, step=1
             yt = y_bottom - (y_bottom - yt) * tf
             thin_up.append((round(x, 1), round(min(yt, y_bottom), 1)))
     stops = _stops(cols, full, a0, a1, step)
+    if not full:
+        stops = [(0.0, 0.0, 0.0, 0.0)] + stops + [(1.0, 0.0, 0.0, 0.0)]
     return {"upper": upper, "thin_upper": thin_up or None, "shadow_upper": shadow_up, "x0": x0, "x1": x1,
             "y_bottom": y_bottom, "stops": stops, "a0": a0, "a1": a1, "kind": "sea"}
 
