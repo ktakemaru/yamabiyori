@@ -120,14 +120,24 @@ PHONE_STATES = (("open", ""), ("h10", "#st=h10"), ("west", "#az=270"), ("terrain
 
 
 def phone_page(page_path, shots_dir, w=390, h=844):
+    """headless のブラウザは窓の幅を 504px より狭くできない(試して分かった)ので、幅 w の iframe の中でページを開き、
+    画像の左上 w × h を切り出す(iframe の中の幅は w になる)。"""
+    from PIL import Image
     os.makedirs(shots_dir, exist_ok=True)
     base = os.path.splitext(os.path.basename(page_path))[0]
+    src = "file:///" + os.path.abspath(page_path).replace("\\", "/")
     res = {}
     for nm, frag in PHONE_STATES:
+        host = os.path.join(shots_dir, f"{base}_phone_{nm}_host.html")
+        with open(host, "w", encoding="utf-8") as fh:
+            fh.write(f'<!doctype html><html><body style="margin:0;background:#888"><iframe src="{src}{frag}" width="{w}" '
+                     f'height="{h}" style="border:0;display:block"></iframe></body></html>')
         png = os.path.join(shots_dir, f"{base}_phone_{nm}.png")
         if os.path.exists(png):
             os.remove(png)
-        res[nm] = r7._shoot_url(page_path, frag, png, w, h)
+        res[nm] = r7._shoot_url(host, "", png, 600, h)
+        if res[nm] == "ok":
+            Image.open(png).crop((0, 0, w, h)).save(png)
     return res
 
 

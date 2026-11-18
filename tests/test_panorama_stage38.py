@@ -165,3 +165,57 @@ class TestEdgeCounter(unittest.TestCase):
             g[50:200, 20 + 24 * (15 + k): 20 + 24 * (16 + k)] = 0.8 * (1 - k / 15)
         e = ed.count_edges(g, 0, 200, n_deg=30)
         self.assertEqual([x["az"] for x in e], [5, 10, 15])  # 15° の所は帯の左の端(縦の切れ目)
+
+
+class TestPhonePage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        import stage38_run as r8
+        cls.r8 = r8
+        states = [(r8.TERRAIN, "地形だけ", None), ("h08", "8 時", "D T08:00")]
+        svg, ch, stats, banners = r8.render38(fake_parts(), {"h08": fake_scene(80.0, 61.0)}, states, "h08", "題", seed_key="T")
+        cls.dir = tempfile.mkdtemp()
+        p = os.path.join(cls.dir, "x.html")
+        r8.write_page38(p, "題", states, "h08", {"h08": "・8 時", r8.TERRAIN: "・地形だけ"}, "<p>説明</p>", svg,
+                        "<p>凡例</p>", "", {}, banners, 250.0, "開いたときの方角: 西")
+        cls.html = open(p, encoding="utf-8").read()
+
+    def test_bars_are_sticky_and_outside_the_scrolling_figure(self):
+        h = self.html
+        i_sticky, i_fig = h.index('<div class="sticky">'), h.index('<div class="scroll" id="fig"')
+        self.assertLess(i_sticky, i_fig)
+        sticky = h[i_sticky:i_fig]
+        self.assertIn('class="stbar"', sticky)
+        self.assertIn('class="dirbar"', sticky)
+        self.assertIn("視点の状態:", sticky)
+        self.assertIn("眼下に雲海の見込み", sticky)
+        self.assertIn(".sticky{position:sticky;top:0", h)
+        self.assertRegex(h, r"\.dirbar button\{min-height:4\dpx")
+        self.assertRegex(h, r"\.stbar button\{min-height:4\dpx")
+
+    def test_direction_buttons_and_open_direction(self):
+        h = self.html
+        for name, az in (("北", "360"), ("東", "90"), ("南", "180"), ("西", "270")):
+            self.assertIn(f'data-az="{az}">{name}</button>', h)
+        self.assertIn('data-open-az="250"', h)
+        self.assertIn("開いたときの方角: 西", h)
+        self.assertIn("details", h)
+
+    def test_no_external_loads(self):
+        self.assertNotRegex(self.html, r'(src|href)="(https?:)?//')
+        self.assertNotIn("@import", self.html)
+
+    def test_open_direction_counts_hyakumeizan_with_wrap_and_fuji(self):
+        r8 = self.r8
+        pk = [{"az": a, "label": f"山{k}", "tier": "大"} for k, a in enumerate((355.0, 2.0, 5.0, 100.0, 104.0))]
+        pk += [{"az": 200.0, "label": "小山", "tier": "小"}, {"az": 201.0, "label": "小山2", "tier": "小"}]
+        az, n, f = r8.open_direction(pk, 15.0)
+        self.assertEqual(n, 3)                                  # 355・2・5 は北をまたいで 1 つの範囲
+        self.assertTrue(az >= 355.0 or az <= 5.0)
+        pk2 = [{"az": 10.0, "label": "甲", "tier": "大"}, {"az": 200.0, "label": "富士山", "tier": "大"}]
+        az, n, f = r8.open_direction(pk2, 10.0)
+        self.assertEqual((n, f), (1, True))
+        self.assertTrue(195.0 <= az <= 205.0)
+        self.assertEqual(r8.dir_name(250.0), "西")
+        self.assertEqual(r8.dir_name(359.0), "北")
