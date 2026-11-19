@@ -176,6 +176,10 @@ def summarize(results):
 def check_folder(folder, names=None, sizes=SIZES, actions=ACTIONS):
     sd = os.path.join(folder, "_check")
     res = {}
+    old = os.path.join(sd, "check.json")
+    if os.path.exists(old):
+        with open(old, encoding="utf-8") as fh:
+            res = json.load(fh)
     for fn in sorted(os.listdir(folder)):
         if not fn.endswith(".html") or fn.startswith("_") or fn == "index.html":
             continue
@@ -185,4 +189,4 @@ def check_folder(folder, names=None, sizes=SIZES, actions=ACTIONS):
         res[key] = check_page(os.path.join(folder, fn), sd, sizes, actions)
         print(key, json.dumps(summarize(res[key]), ensure_ascii=False), flush=True)
     c2.dump(res, os.path.join(sd, "check.json"))
-    return {k: summarize(v) for k, v in res.items()}
+    return {k: summarize(v) for k, v in res.items() if not names or k in [n.lower() for n in names]}
