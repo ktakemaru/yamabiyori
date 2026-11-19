@@ -96,7 +96,7 @@ def main():
     ap.add_argument("--saved", default=None)
     ap.add_argument("--keys", default=None)
     ap.add_argument("--out", default=None)
-    ap.add_argument("--clouds", default="38", choices=("38", "39"))
+    ap.add_argument("--clouds", default="39", choices=("38", "39"))
     ap.add_argument("--check", default=None)
     args = ap.parse_args()
     if args.saved:

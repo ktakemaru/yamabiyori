@@ -1,6 +1,8 @@
 """展望図の実証 段階3.9 のテスト(第1部: せまい画面の名前の置き直し・開いたときの方角・ページ)。通信しない。
 山・方位・図の地形はどれも作った値。"""
 import json
+
+import numpy as np
 import os
 import re
 import sys
@@ -168,3 +170,99 @@ class TestPage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------
+# 第2部(4・5 章)
+# ---------------------------------------------------------------------------
+class TestClumps(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import stage39_clouds as c9
+        cls.c9 = c9
+
+    def test_group_within_4_degrees(self):
+        px = 24.0
+        specs = [{"x": 20 + a * px} for a in (100.0, 103.9, 107.7, 120.0)]
+        g = self.c9.group_neighbors(specs, px)
+        self.assertEqual([len(x) for x in g], [3, 1])
+        g2 = self.c9.group_neighbors([{"x": 20 + a * px} for a in (100.0, 104.2)], px)
+        self.assertEqual([len(x) for x in g2], [1, 1])
+
+    def test_shape_depends_only_on_seed(self):
+        a = self.c9.clump_shape39(123, 60.0, 30.0)
+        self.assertEqual(a, self.c9.clump_shape39(123, 60.0, 30.0))
+        self.assertNotEqual(a, self.c9.clump_shape39(124, 60.0, 30.0))
+
+    def test_merged_cloud_is_one_group_without_outline(self):
+        mem = [{"x": 100.0 + 40 * k, "y": 80.0, "c": 30.0 + 20 * k, "w": 50.0, "h": 25.0, "seed": 7 + k, "key": f"m{k}",
+                "tt": f"山{k}"} for k in range(3)]
+        svg, info = self.c9.merged_clump_svg(mem, "T")
+        self.assertEqual(svg.count('class="cloud-clump cloud-clump-merged"'), 1)
+        self.assertNotIn("stroke", svg)
+        self.assertEqual(svg.count("<stop "), 3)          # 濃さは山ごとの雲量を方位に沿ってつなぐ
+
+    def test_render_seed_has_no_time(self):
+        """同じ予報を 2 つの時刻に入れると、山のかたまりの丸は同じ位置・大きさ(種に時刻が入らない)。"""
+        import stage37_run as r7
+        from test_panorama_stage37_switch import fake_parts, fake_scene, levels
+        sc = fake_scene(0.0, 70.0)
+        for row in sc["rows"]:
+            row["levels"] = levels({700: 70.0, 650: 60.0})
+        states = [(r7.TERRAIN, "地形だけ", None), ("h08", "8 時", "2026-01-01T08:00"), ("h10", "10 時", "2026-01-01T10:00")]
+        svg, ch, stats, _ = self.c9.render39(fake_parts(), {"h08": sc, "h10": sc}, states, "h08", "題", seed_key="T")
+        self.assertGreater(stats["h08"]["clumps"] + stats["h08"]["thin_clumps"], 0)
+
+        def circles(st):
+            g = "".join(re.findall(r'<clipPath id="cc%sc\d+">(.*?)</clipPath>' % st, svg, re.S))
+            return sorted(re.findall(r'<circle cx="[\d.]+" cy="[\d.]+" r="[\d.]+"/>', g))
+        self.assertTrue(circles("h08"))
+        self.assertEqual(circles("h08"), circles("h10"))
+
+    def test_off_equals_stage38(self):
+        import stage37_run as r7
+        import stage38_run as r8
+        from test_panorama_stage37_switch import fake_parts, fake_scene
+        states = [(r7.TERRAIN, "地形だけ", None), ("h08", "8 時", "2026-01-01T08:00")]
+        a = r8.render38(fake_parts(), {"h08": fake_scene(80.0, 61.0)}, states, "h08", "題", seed_key="T")[0]
+        b = self.c9.render39(fake_parts(), {"h08": fake_scene(80.0, 61.0)}, states, "h08", "題", seed_key="T",
+                             opts={"clumps": False, "bands": False})[0]
+        self.assertEqual(a, b)
+
+
+def flat_band(y, alpha, x0=20.0, x1=20.0 + 360 * 24.0):
+    return {"kind": "sea", "upper": [(x0, y), (x1, y)], "x0": x0, "x1": x1, "y_bottom": 400.0,
+            "stops": [(0.0, alpha, 0.0, alpha), (1.0, alpha, 0.0, alpha)], "a0": 0.0, "a1": 360.0, "thin_upper": None}
+
+
+class TestBands(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import stage39_clouds as c9
+        cls.c9 = c9
+
+    def X(self, a):
+        return 20.0 + a * 24.0
+
+    def test_alpha_cap(self):
+        bands = [{"bi": 1, "geom": flat_band(200.0, 0.7), "wrap": []}, {"bi": 3, "geom": flat_band(120.0, 0.7), "wrap": []}]
+        fac, n_m, n_c = self.c9.band_factors(bands, self.X, 24.0, 360 * 24.0)
+        self.assertEqual(n_m, 0)
+        self.assertEqual(n_c, 360)
+        for a in range(360):
+            tot = 1 - (1 - 0.7 * fac[0, a]) * (1 - 0.7 * fac[1, a])
+            self.assertLessEqual(tot, self.c9.BAND_ALPHA_CAP + 1e-6)
+        self.assertTrue(np.allclose(fac[0], 1.0))           # 手前の帯はそのまま、奥から薄める
+
+    def test_merge_close_tops(self):
+        bands = [{"bi": 1, "geom": flat_band(120.0, 0.3), "wrap": []}, {"bi": 3, "geom": flat_band(124.0, 0.5), "wrap": []}]
+        fac, n_m, _ = self.c9.band_factors(bands, self.X, 24.0, 360 * 24.0)
+        self.assertEqual(n_m, 360)
+        self.assertTrue(np.allclose(fac[0], 0.0))           # うすいほうを 0 に
+        self.assertTrue(np.allclose(fac[1], 1.0))
+
+    def test_apply_factor_scales_stops(self):
+        g = flat_band(120.0, 0.6)
+        f = np.full(360, 0.5)
+        g2 = self.c9.apply_factor(g, f, self.X, 24.0, 360 * 24.0)
+        self.assertTrue(all(abs(s[1] - 0.3) < 1e-6 and abs(s[3] - 0.3) < 1e-6 for s in g2["stops"]))
