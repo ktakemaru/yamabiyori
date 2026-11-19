@@ -219,3 +219,85 @@ class TestPhonePage(unittest.TestCase):
         self.assertTrue(195.0 <= az <= 205.0)
         self.assertEqual(r8.dir_name(250.0), "西")
         self.assertEqual(r8.dir_name(359.0), "北")
+
+
+def fake_hourly(c, alt_shift=0.0, elev=500.0, model="MSM"):
+    """全部の面の雲量 c・高さは標準大気 + alt_shift の 1 時刻の hourly(merge35 の形)。"""
+    import mountain_weather_core as core
+    import stage35_fetch as f
+    h = {"time": ["D T08:00"], "_model": [model], "_grid_elevation_m": elev}
+    for var in f.CLOUD_VARS:
+        h[var] = [c]
+    for hp in core.LEVEL_STACK_HPA:
+        h[core.level_var("cloudcover", hp)] = [c]
+        h[core.level_var(core.GPH_KIND, hp)] = [core.pressure_level_altitude_m(hp) + alt_shift]
+    return h
+
+
+class TestGridInterp(unittest.TestCase):
+    def grid(self, vals):
+        import stage38_grid as g8
+        lats, lons = [35.0, 35.25], [138.0, 138.25]
+        return g8.Grid("D", lats, lons, loader=lambda la, lo: vals.get((la, lo)))
+
+    def test_four_point_bilinear(self):
+        import mountain_weather_core as core
+        vals = {(35.0, 138.0): fake_hourly(0.0, 0.0, 0.0), (35.25, 138.0): fake_hourly(40.0, 40.0, 400.0),
+                (35.0, 138.25): fake_hourly(80.0, 80.0, 800.0), (35.25, 138.25): fake_hourly(100.0, 100.0, 1200.0)}
+        g = self.grid(vals)
+        out = g.interp(35.125, 138.125)
+        self.assertAlmostEqual(out["cloudcover"][0], 55.0)
+        self.assertAlmostEqual(out["_grid_elevation_m"], 600.0)
+        z = out[core.level_var(core.GPH_KIND, 700)][0]
+        self.assertAlmostEqual(z, core.pressure_level_altitude_m(700) + 55.0)     # 気圧面の高さも補間
+        corner = g.interp(35.0, 138.0)
+        self.assertAlmostEqual(corner["cloudcover"][0], 0.0)
+
+    def test_missing_corner_reweights(self):
+        vals = {(35.0, 138.0): fake_hourly(20.0), (35.25, 138.0): None, (35.0, 138.25): fake_hourly(60.0), (35.25, 138.25): None}
+        g = self.grid(vals)
+        out = g.interp(35.125, 138.125)
+        self.assertAlmostEqual(out["cloudcover"][0], 40.0)
+        self.assertIsNone(self.grid({}).interp(35.1, 138.1))
+
+    def test_box_and_nodes(self):
+        import stage38_grid as g8
+        box = g8.grid_box([{"lat": 35.0, "lon": 138.0}, {"lat": 36.0, "lon": 139.0}], 100.0)
+        self.assertAlmostEqual(box[0], 35.0 - 100.0 / 111.0)
+        lats, lons = g8.grid_nodes(box, 0.25)
+        self.assertLessEqual(lats[0], box[0])
+        self.assertGreaterEqual(lats[-1], box[1])
+        self.assertAlmostEqual(lats[1] - lats[0], 0.25)
+        self.assertTrue(all(abs(x / 0.25 - round(x / 0.25)) < 1e-6 for x in lats + lons))
+
+
+class TestLineOfSight(unittest.TestCase):
+    def test_altitude_includes_earth_curvature(self):
+        import mountain_terrain as mt
+        import stage38_grid as g8
+        self.assertAlmostEqual(g8.los_altitude_curved(2000.0, 3000.0, 0.0, 100.0), 2000.0)
+        self.assertAlmostEqual(g8.los_altitude_curved(2000.0, 3000.0, 100.0, 100.0), 3000.0)
+        mid = g8.los_altitude_curved(2000.0, 3000.0, 50.0, 100.0)
+        drop = (1 - mt.REFRACTION_K) * 50000.0 * 50000.0 / (2 * mt.EARTH_RADIUS_M)
+        self.assertAlmostEqual(mid, 2500.0 - drop)
+        self.assertGreater(drop, 100.0)
+
+    def test_path_cloud_every_10km_before_the_summit(self):
+        import stage38_grid as g8
+        fc_clear, fc_cloud = fake_hourly(0.0), fake_hourly(70.0)
+        res = g8.path_cloud_los(2000.0, 2500.0, 35.0, lambda x: fc_cloud if x == 20.0 else fc_clear, lambda fc: 0)
+        self.assertEqual([u[0] for u in res["used"]], [10.0, 20.0, 30.0])
+        self.assertAlmostEqual(res["max"], 70.0)
+        res = g8.path_cloud_los(2000.0, 2500.0, 8.0, lambda x: fc_cloud, lambda fc: 0)
+        self.assertIsNone(res["max"])                        # 10km より近い山は途中の点なし
+
+    def test_polar_sampler_interpolates_azimuth_and_distance(self):
+        import stage38_grid as g8
+        gfc = {}
+        for d in (20.0, 50.0, 100.0):
+            for k in range(36):
+                gfc[(d, k * 10.0)] = (fake_hourly(10.0 if k == 1 else 50.0), 0)
+        s = g8.polar_sampler(gfc, fake_hourly(0.0), 15.0)
+        self.assertAlmostEqual(s(20.0)["cloudcover"][0], 30.0)        # 10° と 20° の真ん中
+        self.assertAlmostEqual(s(10.0)["cloudcover"][0], 15.0)        # 視点(0)と 20km の真ん中
+        self.assertAlmostEqual(s(150.0)["cloudcover"][0], 30.0)       # 100km より遠い所は 100km の値
