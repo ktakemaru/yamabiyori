@@ -463,6 +463,7 @@ claude --plugin-dir .
 | `skills/yamabiyori/references/weather_map_reading.md` | 天気図読解の手引き(概況説明用) |
 | `skills/yamabiyori/references/report_style.md` / `recommend_guide.md` | HTMLレポートの作り方(手順・必須要素)と、山・山域をすすめるときの指針 |
 | `scripts/render_report.py` / `report_baseline.py` / `fetch_synoptic.py` | HTMLレポートの生成(数値JSON+解説 → 自己完結HTML)と、気象庁の天気図・ひまわり画像の取得。`--json-out` は診断・探索モード共通 |
+| `scripts/candidate_check.py` | おすすめの候補の山を、診断モードの `--json-out` から対象日 1 日分まとめて読む(確信度・降水確率・雨と判定された時間・降水量。通信しない) |
 | `.claude-plugin/plugin.json`, `marketplace.json` | Claude Codeプラグインのマニフェストとプライベートマーケットプレイス定義 |
 | `CHANGELOG.md` | 仕様・スコア式の変更履歴(日付・内容・理由) |
 | `cache/`, `screenshots/`, `maps/` | 実行時に自動生成(Open-Meteoレスポンス・展望図の予報と部品、天気図・衛星画像、ルート地図PNG)。gitignore済み |
