@@ -267,3 +267,60 @@ PS> Write-Output out/大山(伊勢原).txt
 | 5(全体21) | (a) 決まった言い方を入れる | `skills/yamabiyori/references/recommend_guide.md` の 5 と `report_style.md`「判断の目安」に1行ずつ足した。列名は変えていない |
 
 バイト数(作業コピー、CRLF のまま): AGENTS.md 20,446 → 20,613、recommend_guide.md 5,865 → 6,573、report_style.md 23,608 → 23,867。
+
+## 14. 返事の反映2(2026-11-29)
+
+本人が「明日のおすすめを教えて」を試した会話(Claude Code の記録 `455c17b7-…jsonl`、2026-11-29 06:15〜06:20 JST)で見つかった 2 点。
+
+### 14-1. 途中の文が出た
+
+- 出た文: 3 座の診断と、その表の読み出しのあと、「3 座の診断が終わりました。確信度と降水確率を確かめています。」(06:20:11)。
+- 誘った所: `recommend_guide.md` では確信度の確かめが 7 の「HTML で出すとき」の箇条の中にしか無く(「確信度は、おすすめの全候補で確かめてから書く」)、チャットの答えでは予定に入っていない作業だった。読む JSON の項目名も書かれていなかったので、会話は項目を探す手順を別に始め、その切れ目で文を書いた。
+- 直したこと:
+  - `recommend_guide.md` の冒頭に「答えを出すまでに書いてよい文は、最初の予告の 1 行だけ。探索 → 候補の診断 → 候補の確かめは続けて実行し、コマンドの間に文を書かない」と、この文を悪い例として足した。
+  - 確かめを 8「候補の確かめ(チャットの答えでも HTML でも)」として本筋の手順にし、診断と確かめを 1 つのコマンドで続けて実行する例を書いた。7 の確信度の行は「8 で確かめた値を書く」にした。
+  - `AGENTS.md` 決まり 2 に、おすすめのときの悪い例(この文)を 1 行足した。決まり 1〜4 の正本(ビヨリコンシェルの `docs/wait-notice.md` §7)は変えていない。
+
+### 14-2. 失敗したコマンド
+
+記録の tool_use `Bnm7zF`(06:20:13 JST、Bash):
+
+```
+cd /c/yamabiyori/out; grep -n "信頼\|確信\|confidence\|ばらつき\|ENS" "detail_御岳山.txt" | head; ./venv/Scripts/python.exe -X utf8 -c "
+import json,glob
+for f in ['detail_天上山(カチカチ山).json','detail_御岳山.json','detail_棒ノ折山(棒ノ嶺).json']:
+  d=json.load(open(f,encoding='utf-8')); print(f, list(d.keys()))
+"
+```
+
+出力(is_error):
+
+```
+Exit code 127
+200:=== 御岳山(929m) ECMWFアンサンブル確信度(2日先以降、稜線帯(日の出+1h〜12時)、51メンバー) ===
+203:日付              予報    確信度  雲量/降水/気温内訳  
+/usr/bin/bash: line 1: ./venv/Scripts/python.exe: No such file or directory
+```
+
+- 原因: `cd /c/yamabiyori/out` のあとに、リポジトリの直下からの道 `./venv/Scripts/python.exe` を使った(`out/venv/…` を探した)。JSON の項目名・引用符の問題ではない(第 3 部 7 の 11/28 の KeyError とは別件)。
+- その奥の原因: 手順書に、確信度・降水確率が診断の `--json-out` のどこにあるかが無く、会話は手書きの `python -c` で項目を探していた。確信度は `confidence[]`(`date`・`confidence`・`cloud`・`precip`・`temp`)で **2 日先から**しか無く(`CONFIDENCE_MIN_DAYS_OUT = 2`)、「明日のおすすめ」の対象日には値が無い。降水確率は `hourly.rows[].precip` で、値は文字列(欠けると `-`)なので、手で最大を取ると型の誤りになりやすい。
+- 再現(通信なし): `cd /c/yamabiyori/out; ./venv/Scripts/python.exe -X utf8 -c "print(1)"` → `/usr/bin/bash: line 1: ./venv/Scripts/python.exe: No such file or directory`、終了コード 127。
+- 直したこと:
+  - 小さな道具 `scripts/candidate_check.py` を足した(標準ライブラリのみ、通信しない、読むだけ)。`--date YYYY-MM-DD` と診断の `--json-out` のファイル(複数、`*` 可)を渡すと、山ごとに対象日のスコア・危険信号・予報(MSM/ECMWF)・雨と判定された時間・降水量・降水確率(06〜16 時の最大と 30% 以上の時間)・確信度を出す。確信度が無い日は「この日の分はありません(確信度は 2 日先から。最初の日は …)」、`recommend_guide.md` 5 の条件に当たる日は「降水確率だけが高い日」と出す。ファイルが無い・診断の JSON でないときは `[NG]` と終了コード 2。
+  - `recommend_guide.md` 8 に、リポジトリの直下で実行し `cd out` しない、診断の JSON を `python -c` で自分で読まない、明日の確信度は無いと書く、を足した。
+  - 保存済みの昨夜の 3 座(`out/detail_天上山(カチカチ山).json` ほか)で、Git Bash と PowerShell の両方から動くことを確かめた(11/30 は 3 座とも降水確率 最大 0%・確信度なし。昨夜の答えの「明日の分はありません」と一致)。
+
+### 14-3. 変えていないもの・テスト
+
+- スコア・予報の数字・選び方・予告の時間・hooks・`--json-out` の中身は変えていない。道具は `--json-out` の値を写すだけ(降水確率の最大と時間帯をまとめるだけ)。
+- 足したテスト: `tests/test_candidate_check.py`(4 件。明日は確信度なし・降水確率だけが高い日・`-` の読み飛ばしと時間帯のまとめ / 2 日先の確信度と ECMWF の日の言い方 / 日付が無い・確信度が取れなかった / 複数ファイル・`*`・同じファイルは 1 回・`[NG]`)。既存のテストは書き換えていない。
+- 全テスト(`./venv/Scripts/python.exe -X utf8 -m unittest`)の最後: `Ran 264 tests in 48.214s` / `OK (skipped=1)`。
+- バイト数(作業コピー、CRLF のまま): AGENTS.md 20,613 → 20,920、recommend_guide.md 6,573 → 8,497、README.md 51,151 → 51,878(表に 1 行)。新しいファイル: `scripts/candidate_check.py` 6,222、`tests/test_candidate_check.py` 4,827。
+- 実通信: 0 回(診断は実行していない。昨夜の保存を読んだだけ)。
+
+### 14-4. 仮に決めたこと
+
+1. 道具の置き場所と名前は `scripts/candidate_check.py`(ほかの道具と同じ所)。
+2. 「30% 以上の時間」の 30% と 0.5mm は `recommend_guide.md` 5 の値をそのまま定数にした(道具の `PROB_HIGH`・`WET_MM_LIMIT`)。5 の値を変えるときは両方を直す。
+3. 降水確率は診断の時間ごとの表と同じ 06〜16 時だけを見る(`--json-out` の `hourly.rows` がこの範囲)。
+4. 第4部への申し送り: ほかのビヨリでも、正本の決まり 2 に「おすすめのように作業が何段かあるときも、間に文を書かない」と悪い例を足すかは、コンシェルの §7 で決めるのがよい。
