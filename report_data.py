@@ -9,6 +9,17 @@ import os
 
 SCHEMA = "yamabiyori-report-data/1"
 
+# アクセスの表示(2026-11-29)。MOUNTAINS の access の "ロープウェイ/ゴンドラ" は、ケーブルカーで上がる山も含む区分
+# (2026-11-28、高尾山・大山に「ロープウェイ等あり」と答えた)。データは乗り物の種類を区別していないので、表示だけを言い換える。
+# MOUNTAINS の値と --json-out の access は変えない(ビヨリコンシェルが読むため)。言い方を変えるときはここだけ直す。
+ACCESS_LABELS = {"ロープウェイ/ゴンドラ": "ケーブルカー・ロープウェイ等あり"}
+
+
+def access_label(value):
+    """画面・HTML に出すアクセスの言い方(ACCESS_LABELS に無い値はそのまま)。"""
+    return ACCESS_LABELS.get(value, value)
+
+
 # 行 dict のうち JSON に残すキー(探索モード・診断モードで共通の名前)。
 ROW_KEYS = (
     "score", "ridge_wind_ms", "cape", "cloud_pct", "cloud_pct_raw", "ridge_visibility",

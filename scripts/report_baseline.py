@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
-from report_data import hazard_severity, rank_key, shown_score, tie_note  # noqa: E402  同点の並び・同点の数は探索モードと同じ関数で決める
+from report_data import access_label, hazard_severity, rank_key, shown_score, tie_note  # noqa: E402  同点の並び・同点の数は探索モードと同じ関数で決める
 
 DATE_RE = re.compile(r"^\d{4}-(\d\d)-(\d\d)\((.)\)$")
 NAME_RE = re.compile(r"^(.*)\((\d+)m\)$")
@@ -372,7 +372,7 @@ def diagnosis_spec(data, cm, syn):
     has_analysis = bool([a for a in (cm.get("synoptic") or {}).get("analysis", []) if a.get("text")])
     return {
         "mode": "diagnosis", "eyebrow": "ヤマビヨリ · 診断モード", "title": cm.get("title") or m["name"],
-        "sub": cm.get("sub") or [f"**{m['elevation_m']}m**", m.get("region", ""), m.get("access", ""), f"{m['lat']}, {m['lon']}"],
+        "sub": cm.get("sub") or [f"**{m['elevation_m']}m**", m.get("region", ""), access_label(m.get("access", "")), f"{m['lat']}, {m['lon']}"],
         "blocks": blocks,
         "footer": footer(data, attributions, has_analysis, cm.get("footer_extra"), "diagnosis",
                          msm_only=bool(cm.get("dates")) and all(d.get("model") == "MSM" for d in days)),
@@ -490,7 +490,7 @@ def rank_cells(r, mark=None):
     if mark == "avoid":
         cell["tag"] = "避ける"
     return {
-        "rank": r["rank"], "name": cell, "region": r["region"], "access": r["access"],
+        "rank": r["rank"], "name": cell, "region": r["region"], "access": access_label(r["access"]),
         "score": r["score"], "hazard": hazard_cell(r),
         "wind": num(r["ridge_wind_ms"], " m/s"), "cape": num(r["cape"], digits=0), "cloud": r["cells"]["cloud"],
         "vis": num(r["ridge_visibility"], " m", thousands=True), "wet": r["cells"]["wet"],
@@ -584,7 +584,7 @@ def legend_text(marks, layout):
 
 def pick_table_section(data, sel, names, sec_id, title, note):
     """名前を指定した山の、日ごとの数値表(探索の数値データから自動で組み立てる。手で写さない)。"""
-    access = {r["mountain"]: r["access"] for d in data["days"] for r in d["rows"]}
+    access = {r["mountain"]: access_label(r["access"]) for d in data["days"] for r in d["rows"]}
     cols = [
         {"key": "name", "label": "山", "kind": "strong"}, {"key": "access", "label": "アクセス", "kind": "nowrap"},
         {"key": "place", "label": "順位", "kind": "nowrap"},
@@ -603,7 +603,7 @@ def pick_table_section(data, sel, names, sec_id, title, note):
             r = by_row.get(m)
             place = place_text(d, m, data["min_score"])
             if r:
-                trows.append({"name": {"text": name, "sub": elev}, "access": r["access"], "place": place, "score": r["score"],
+                trows.append({"name": {"text": name, "sub": elev}, "access": access_label(r["access"]), "place": place, "score": r["score"],
                               "hazard": hazard_cell(r), "wind": num(r["ridge_wind_ms"], " m/s"),
                               "chill": num(r["chill"], "℃"), "wet": r["cells"]["wet"],
                               "mm": num(r["day_total_precip_mm"], " mm")})
@@ -633,7 +633,7 @@ def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT,
     # 山 → "pick"(おすすめ)・"avoid"(避ける)。ランキングの印と、上位の外の行に使う(両方に書かれた山はおすすめ)
     marks = {find_mountain(data, n): "avoid" for n in cm.get("avoid") or []}
     marks.update({find_mountain(data, n): "pick" for n in cm.get("picks") or []})
-    access = {r["mountain"]: r["access"] for d in data["days"] for r in d["rows"]}
+    access = {r["mountain"]: access_label(r["access"]) for d in data["days"] for r in d["rows"]}
     now_images, fc_images, attributions, failed_text = synoptic_images(syn)
     blocks = []
     if cm.get("overview"):

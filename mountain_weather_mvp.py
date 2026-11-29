@@ -32,7 +32,7 @@ from datetime import date, datetime, timedelta
 
 import mountain_terrain as terrain
 from cli_output import run_with_output_file
-from report_data import hazard_class, rank_key, row_to_json, tie_note, write_report_json
+from report_data import access_label, hazard_class, rank_key, row_to_json, tie_note, write_report_json
 
 import mountain_weather_core as core
 import time_estimates
@@ -602,7 +602,7 @@ def print_ranking_table(rows):
     # high score can no longer be trusted to mean "no storm/gust risk", so
     # the warning has to be impossible to skim past.
     header = (
-        pad("順位", 5) + pad("山", 26) + pad("アクセス", 24) + pad("危険信号(雷/強風/低体温症)", 34)
+        pad("順位", 5) + pad("山", 26) + pad("アクセス", 34) + pad("危険信号(雷/強風/低体温症)", 34)
         + pad("スコア", 8) + pad("稜線風速m/s", 12)
         + pad("雷リスクCAPE", 14) + pad("雲量%(較正/生)", 14) + pad("視程m(稜線)", 10)
         + pad("雨天割合%(活動時間)", 30) + pad("体感温度℃(稜線)", 16)
@@ -612,7 +612,7 @@ def print_ranking_table(rows):
     for i, r in enumerate(rows, start=1):
         wet_cell = wet_fraction_cell(r)
         row = (
-            pad(str(i), 5) + pad(r["mountain"], 26) + pad(r["access"], 24)
+            pad(str(i), 5) + pad(r["mountain"], 26) + pad(access_label(r["access"]), 34)
             + pad(hazard_warning_cell(r), 34)
             + pad(str(r["score"]), 8) + pad(fmt(r["ridge_wind_ms"]), 12)
             + pad(fmt(r["cape"], 0), 14) + pad(cloud_cell(r), 14)

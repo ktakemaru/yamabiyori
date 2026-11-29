@@ -37,7 +37,7 @@ import mountain_terrain as terrain
 import sun_times
 import time_estimates
 from cli_output import run_with_output_file
-from report_data import row_to_json, write_report_json
+from report_data import access_label, row_to_json, write_report_json
 
 from mountain_weather_core import (
     MOUNTAINS, mountain_by_id, pad,
@@ -866,12 +866,12 @@ def prompt_target_date() -> str:
 # ---------------------------------------------------------------------------
 def print_mountain_list():
     print("\n=== 山を選んでください ===\n")
-    header = pad("No", 4) + pad("山", 26) + pad("アクセス", 24) + pad("地域", 10)
+    header = pad("No", 4) + pad("山", 26) + pad("アクセス", 34) + pad("地域", 10)
     print(header)
     for i, m in enumerate(MOUNTAINS, start=1):
         row = (
             pad(str(i), 4) + pad(f'{m["name"]}({m["elevation_m"]}m)', 26)
-            + pad(m["access"], 24) + pad(m["region"], 10)
+            + pad(access_label(m["access"]), 34) + pad(m["region"], 10)
         )
         print(row)
 
@@ -1040,7 +1040,7 @@ def print_sun_times(mtn: dict, sun_days: list):
 
 
 def print_hourly_table(mtn: dict, rows: list):
-    print(f"\n=== {mtn['name']}({mtn['elevation_m']}m) / {mtn['access']} / {mtn['region']} ===")
+    print(f"\n=== {mtn['name']}({mtn['elevation_m']}m) / {access_label(mtn['access'])} / {mtn['region']} ===")
     summit_label = f"山頂{mtn['elevation_m']}m"
     print(f"(日の出{EARLY_START_OFFSET_HOURS:+.0f}h〜日の入りまで1時間ごと。"
           f"総雲量・低層雲・中層雲・高層雲は地上から見上げた空全体の雲量(地上付近の雲だけではなく、山頂より高い雲も含む)。"

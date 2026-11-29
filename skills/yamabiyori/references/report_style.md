@@ -30,9 +30,10 @@
 (写し間違い・列の抜けが起きない。解説を何も書かなくても、数値部分が揃った基本ページになる)。
 
 1. **数値**: `--json-out` を付けて実行する(画面・`--out` のテキスト出力は従来どおり)。
-   - 診断: `mountain_weather_detail.py --mountain <山> --out out/<山>.txt --json-out out/<山>.json`
+   - 診断: `mountain_weather_detail.py --mountain "<山>" --out "out/<山>.txt" --json-out "out/<山>.json"`
+   - **山の名前とファイル名は `"` で囲む**(`大山(伊勢原)` のように括弧の入る山がある。囲まないと Git Bash も PowerShell も構文エラーで止まる。2026-11-29 に確かめた)。下の手順のコマンドも同じ。
    - 探索: `mountain_weather_mvp.py <従来の引数> --out out/explore.txt --json-out out/explore.json`
-2. **天気図・衛星画像**: `scripts/fetch_synoptic.py --mountain <山> --out out/synoptic.json`(1診断につき1回。気象庁サイトへの節度あるアクセス)。
+2. **天気図・衛星画像**: `scripts/fetch_synoptic.py --mountain "<山>" --out out/synoptic.json`(1診断につき1回。気象庁サイトへの節度あるアクセス)。
    実況・+24h・+48h の天気図とひまわり画像が `out/images/` に保存される。探索モードは `--lat 36 --lon 138 --tile-span 5`(本州全体)。
 3. **読み取り**: 保存された画像を実際に開いて見る。`references/weather_map_reading.md` に従い、次の3点を書く
    (a)どの高気圧・低気圧・前線の影響下か (b)衛星で見える実際の雲(山頂にかかっているか) (c)点予報の数値がその現況と整合しているか(+中期的な懸念)。
@@ -75,16 +76,16 @@
    - **日没・日の出に触れるときは時刻を書く**(例: 「日没 16:26」。`sun_times` の値を写す。ページの先頭の数値にも「日の出/日没」が出る)。平らな地平線での目安で、山や尾根で隠れる分は含まない。
 5. **変換**:
    ```powershell
-   ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/<山>.json --synoptic out/synoptic.json --commentary out/commentary.json --out out/<山>.html
+   ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data "out/<山>.json" --synoptic out/synoptic.json --commentary out/commentary.json --out "out/<山>.html"
    ```
    - `--embed-images` で画像も埋め込み、HTML 1ファイルで完結(artifact 公開向け)。
    - 探索モードは既定で日別タブ7日・日ごと上位15座(`dates` を指定したときは、その日だけ)。`--days 0` で全日、`--top 0` で全座(列は常に全部載る)。
    - 解説・天気図が無いときは、その旨がページ上に表示される(黙って抜けない)。`fetch_synoptic.py` の `failed` はそのままページに出る。
    - **必須要素が足りないとエラーで止まる**(メッセージに従う)。
-   - **展望図を入れるとき(任意)**: 展望図を頼まれたときだけ、手順1を `--panorama` 付きで実行する(`mountain_weather_detail.py --mountain <山> --out … --json-out … --panorama`)。図は翌日のもの。レポートの日付が翌日でないときは `--panorama-date YYYY-MM-DD` を足す(ファイル名は `<ID>_<日付>.html`・展望地は `<ID>v_<日付>.html`)。「展望地の図: なし(理由)」の行が出たら(`--json-out` では `panorama.viewpoint`)、答えと解説に理由を 1 行書く。
+   - **展望図を入れるとき(任意)**: 展望図を頼まれたときだけ、手順1を `--panorama` 付きで実行する(`mountain_weather_detail.py --mountain "<山>" --out … --json-out … --panorama`)。図は翌日のもの。レポートの日付が翌日でないときは `--panorama-date YYYY-MM-DD` を足す(ファイル名は `<ID>_<日付>.html`・展望地は `<ID>v_<日付>.html`)。「展望地の図: なし(理由)」の行が出たら(`--json-out` では `panorama.viewpoint`)、答えと解説に理由を 1 行書く。
      出力の最後の「展望図: パス」の行が展望図の HTML(山頂の図。展望地がある山は、名前の後ろに `v` の付く展望地の図がもう1行)。その HTML を変換に渡す:
      ```powershell
-     ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/<山>.json --synoptic out/synoptic.json --commentary out/commentary.json --embed-images --panorama-html out/panorama/<ID>.html --panorama-viewpoint-html out/panorama/<ID>v.html --out out/<山>.html
+     ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data "out/<山>.json" --synoptic out/synoptic.json --commentary out/commentary.json --embed-images --panorama-html out/panorama/<ID>.html --panorama-viewpoint-html out/panorama/<ID>v.html --out "out/<山>.html"
      ```
      - **載せる図は1枚だけ**。展望地の図(`--panorama-viewpoint-html`)を渡したときはそれを、無ければ山頂の図(`--panorama-html`)を載せる(両方渡してもエラーにならず、展望地の図だけが載る。展望地の図だけを渡してもよい)。
      - **総評のすぐあと**に展望の節ができる(総評のすぐあとに「注意」があれば、その注意のあと。総評が無いときは、先頭の要約のあと)。見出しは視点の名前入り(例「雷岩(展望地)からの展望」、山頂の図は「山頂からの展望」。名前は展望図の「視点: …」から取る)。注記に予報の日と視点の状態(時刻ごとに違えば「6時 …/8・10・12時 …」)が出る。
@@ -169,4 +170,5 @@
 - スコア色: 80以上=safe、40以上=caution、未満=warning。
 - 危険信号(雷/強風/低体温症)は**スコアに含めない別枠**として `badge` 列に出す。
 - MSM範囲外(約3日より先)は ECMWF のみで粗い見積もりであることを、`note` か表の注記で書く。
+- `scripts/candidate_check.py` が「降水確率だけが高い日」と出した日(境の値は同じファイルの `PROB_HIGH`・`WET_MM_LIMIT` だけ)は、解説で `recommend_guide.md` 5 の決まった言い方を使う(降水確率は ECMWF・地上、雨の判定と降水量は MSM)。
 - 「点予報の数値を置き換えるものではない」旨(天気図・衛星画像は目視の定性的な補足)をフッターに入れる。
