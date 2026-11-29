@@ -324,3 +324,8 @@ Exit code 127
 2. 「30% 以上の時間」の 30% と 0.5mm は `recommend_guide.md` 5 の値をそのまま定数にした(道具の `PROB_HIGH`・`WET_MM_LIMIT`)。5 の値を変えるときは両方を直す。
 3. 降水確率は診断の時間ごとの表と同じ 06〜16 時だけを見る(`--json-out` の `hourly.rows` がこの範囲)。
 4. 第4部への申し送り: ほかのビヨリでも、正本の決まり 2 に「おすすめのように作業が何段かあるときも、間に文を書かない」と悪い例を足すかは、コンシェルの §7 で決めるのがよい。
+
+## 15. 返事の反映3(2026-11-29)
+
+- 決めてほしいこと 46(全体の番号)「確かめの道具の 30% と 0.5mm を1か所にまとめる」: まとめた。正本は `scripts/candidate_check.py` の `PROB_HIGH`・`WET_MM_LIMIT`。`recommend_guide.md` の 5(降水確率だけが高いとき)と 8、`report_style.md`「判断の目安」は値を書かず、道具が「降水確率だけが高い日」と出した日、という書き方にした。手順書に値が戻らないことを `tests/test_candidate_check.py` の `TestThresholdsSingleSource` で確かめる。
+- 47(悪い例を4本共通の正本に足す): コンシェルの `docs/wait-notice.md` §7 に足した(コンシェルのブランチ)。

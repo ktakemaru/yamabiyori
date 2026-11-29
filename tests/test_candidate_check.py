@@ -90,6 +90,18 @@ class TestCandidateCheck(unittest.TestCase):
         self.assertIn("[NG] ファイルがありません", out.getvalue())
         self.assertIn("[NG] 診断モードの --json-out ではありません", out.getvalue())
 
+class TestThresholdsSingleSource(unittest.TestCase):
+    """「降水確率だけが高い日」の境の値は candidate_check.py の 1 か所だけ(本人の決定 2026-11-29)。手順書は値を書かずに名前で指す。"""
+
+    def test_guides_point_to_the_constants_without_values(self):
+        ref = os.path.join(ROOT, "skills", "yamabiyori", "references")
+        for name in ("recommend_guide.md", "report_style.md"):
+            with open(os.path.join(ref, name), encoding="utf-8") as f:
+                text = f.read()
+            self.assertIn("PROB_HIGH", text, name)
+            self.assertNotIn(f"{cc.PROB_HIGH}% 以上", text, name)
+            self.assertNotIn(f"{cc.WET_MM_LIMIT}mm 未満", text, name)
+
 
 if __name__ == "__main__":
     unittest.main()

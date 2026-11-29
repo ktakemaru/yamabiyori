@@ -16,8 +16,9 @@ import json
 import os
 import sys
 
-PROB_HIGH = 30          # recommend_guide.md 5「降水確率だけが高いとき」の 30%
-WET_MM_LIMIT = 0.5      # 同じく 0.5mm 未満
+# 「降水確率だけが高い日」の境の値。ここが正本の1か所(recommend_guide.md 5・report_style.md は値を書かずにここを指す。本人の決定 2026-11-29)
+PROB_HIGH = 30          # その日の降水確率の最大がこれ以上(%)
+WET_MM_LIMIT = 0.5      # かつ活動時間の降水量がこれ未満(mm)
 
 
 def _num(text):
