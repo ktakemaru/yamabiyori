@@ -2,7 +2,7 @@
 
 ![ヤマビヨリ](assets/yamabiyori_banner.png)
 
-[![version](https://img.shields.io/badge/version-1.10.2-2c7fb8)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.11.0-2c7fb8)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](requirements.txt)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-codeとの連携)
@@ -164,6 +164,7 @@ Open-Meteoの降水確率は山では当たりにくい。そこでMSM範囲内�
 </details>
 
 このほか雲海・快晴チャンス(日の出前後に稜線が晴れて下層に雲がある時刻)、MSM範囲内の日は気象庁天気図・ひまわり画像つきの概況説明を出す。
+日の出・日没の時刻も出す(平らな地平線での目安。`--json-out` では `sun_times`、HTMLレポートでは先頭の数値)。
 
 #### 天気入りの展望図(`--panorama`)
 
@@ -423,7 +424,7 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 ./venv/Scripts/python.exe -X utf8 -m unittest
 ```
 
-Claude Code・Codex から使うときは、30 秒以上かかる作業の前に、何をするかと時間の目安が 1 行で先に伝えられる
+Claude Code・Codex から使うときは、30 秒以上かかる作業の前に、何をするかと時間の目安が 1 行で先に伝えられ、許可を待たずにそのまま実行される
 (目安の表と出どころは [AGENTS.md](AGENTS.md) の「長い作業の前に伝える」。測っていない作業は「まだ測っていません」と言う)。
 
 探索モードの主な調整パラメータ(`mountain_weather_mvp.py` 冒頭): `REGION_FILTER`(空=全地域)、`TOP_N_PER_DAY`、`MIN_SCORE_THRESHOLD`(既定70点。v1.5.0で80から変更)。
@@ -474,6 +475,7 @@ claude --plugin-dir .
 
 詳細は [CHANGELOG.md](CHANGELOG.md)。
 
+- **v1.11.0 (2026-11-29)** — 診断モードに日の出・日没の時刻を足した(画面・`--json-out` の `sun_times`・HTMLレポート)。展望図の日付を `--panorama-date` で指定できるようにし、展望地の図を作らなかったときは理由を1行出すようにした。おすすめの候補の確信度・降水確率をまとめて読む `scripts/candidate_check.py` を足した。乗り物のある山の表示を「ケーブルカー・ロープウェイ等あり」にした。長い作業は時間の目安を伝えて許可を待たずに実行する決まりにし、所要時間の目安を直した。スコア・危険信号の判定・予報の数字は変更なし。
 - **v1.10.2 (2026-11-24)** — 長い作業の前に時間の目安を1行で伝える決まりを書き、展望図の時間を手元の保存の状態から見積もる `--panorama-estimate` を足した(標高タイルの取得中は進み具合も出る)。探索モードの同点の並びを、危険信号の軽い順 → 稜線の風が弱い順に決めた。レポートでおすすめの山が日ごとのランキングにも必ず出るようにし(★ の印・順位の列)、ランキングを2つの表に分ける `--ranking-layout split` を足した(既定は1つの表)。地形の列の風向が実行ごとに変わることがあった不具合を直した。スコア・危険信号の判定・予報の数字は変更なし。
 - **v1.10.1 (2026-11-22)** — 診断のレポート(`scripts/render_report.py`)に展望図を1枚入れられるようにした(`--panorama-html`・`--panorama-viewpoint-html`。iframe を使わずページに直接入れる)。展望図の HTML を約半分の大きさに軽くした(図の見た目は同じ)。引数を付けないときのレポート・スコアは変更なし。
 - **v1.10.0 (2026-11-20)** — 診断モードに `--panorama` を足し、山頂から見た翌日の雲を重ねた展望図(HTML)を作れるようにした(76 座だけ。初回は標高タイルの取得に約 14 分)。山に変わらない ID(`m001`〜)を付けた。Open-Meteo の利用上限(429)を種類で分けて扱い、探索モードの通信の間隔を調整するようにした。14 座の座標を国土地理院の山頂の点に直した(この 14 座は同じ日でも v1.9.2 と点数が変わることがある)。
