@@ -318,12 +318,14 @@ def window_scores_by_day(forecast: dict) -> dict:
       "activity" window -- pm no longer carries precip fields.)
     - day_peak: the single highest summit wind speed (km/h) and the hour
       it occurred at, over the wider AM-start..sunset+grace span (not just the
-      ridge window). ridge_wind_ms above is an 8-11 average and can smooth
+      ridge window). ridge_wind_ms above is the ridge-dwell window's average
+      (roughly sunrise+1h..12:00, see MAIN_TIME_END_HOUR) and can smooth
       away a real gust that happens outside that window -- e.g. a pre-dawn
       squall a 4am early-starter would actually walk into. This doesn't
       feed mountain_climb_score (the ridge-window design is intentional,
-      see wind_penalty's docstring); main() uses it only to flag
-      WIND_PEAK_WARNING_MS+ gusts sitting outside the scored window.
+      see wind_penalty's docstring); main() passes it to mountain_hazards()
+      as the wind input -- the 行動時間帯のピーク (activity-span peak) that
+      the strong-wind hazard is built from.
     - day_total_precip_mm (2026-09 addition): the full calendar day's
       (00:00-23:59 local) summed precipitation, unconditionally -- NOT
       windowed to AM/PM/ridge like everything else here. am's precip_mm
@@ -529,7 +531,8 @@ def hazard_warning_cell(r) -> str:
     speed/hour, and wet-adjusted wind-chill -- so the level isn't just a
     bare label. '-' when none are active. This supersedes the old wind-only
     "⚠HH時n.nm/s" out-of-window flag: that only caught gusts outside the
-    8-11 ridge window (since inside it, wind fed the score); now that wind
+    ridge window (then fixed 8-11; now roughly sunrise+1h..12:00), since
+    inside it wind fed the score at the time; now that wind
     isn't in the score at all, the peak gust for the whole day is what
     mountain_hazards() itself is built from, so a single cell already
     covers both cases."""
@@ -755,8 +758,8 @@ def run_ranking(args, regions, pool) -> int:
                 )
                 # Thunder/wind/cold no longer feed the score (see
                 # SCORE_WEIGHTS' comment) -- surfaced instead as an explicit
-                # hazard level. Wind uses the day's PEAK gust (not the 8-11
-                # ridge average), since a threshold hazard like a gust is
+                # hazard level. Wind uses the day's PEAK gust (not the ridge-dwell
+                # window's average, roughly sunrise+1h..12:00), since a threshold hazard like a gust is
                 # missed by an average and previously needed a separate
                 # "outside the window" flag (wind_warning) to catch it; using
                 # the peak here supersedes that older, narrower check

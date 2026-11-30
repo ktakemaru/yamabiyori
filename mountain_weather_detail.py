@@ -378,9 +378,9 @@ def compute_day_scores(forecast: dict, wind_speed_var: str, summit_m: float, tem
     ...}}. day_peak_wind_ms is the highest wind speed (at wind_speed_var's
     pressure level) anywhere in that day's sunrise+EARLY_START_OFFSET_HOURS..
     sunset span -- the same span print_hourly_table() displays -- not just
-    the scored 8-11 ridge window. hazards (mountain_hazards()'s return value,
-    2026-09) judges wind on this day-wide peak rather than the 8-11 ridge
-    average, since a gust is a threshold hazard an average can smooth away --
+    the ridge-dwell window (roughly sunrise+1h..12:00). hazards
+    (mountain_hazards()'s return value, 2026-09) judges wind on this day-wide
+    peak (the 行動時間帯のピーク) rather than the ridge-window average, since a gust is a threshold hazard an average can smooth away --
     this replaced an earlier ridge-window-only "wind_warning" flag that only
     caught gusts outside the window (a peak inside it used to already be
     reflected in ridge_wind_ms/the score; now that wind isn't scored at all,
@@ -580,7 +580,7 @@ def compute_day_scores(forecast: dict, wind_speed_var: str, summit_m: float, tem
         # Thunder/wind no longer feed the score (see SCORE_WEIGHTS' comment
         # in core.py) -- surfaced instead as an explicit hazard level. Wind
         # uses the day's PEAK gust (day_peak_wind_ms, whole active span), not
-        # the 8-11 ridge average, since a gust is a threshold hazard an
+        # the ridge-dwell (sunrise+1h..12:00) average, since a gust is a threshold hazard an
         # average can miss -- this supersedes the old ridge-window-only
         # wind_warning flag (a peak inside the ridge window now shows up
         # here too, not just ones outside it).
@@ -2287,7 +2287,7 @@ ENSEMBLE_MODEL = "ecmwf_ifs025"
 ENSEMBLE_MEMBER_COUNT = 50  # + the unperturbed control run = 51 total (see banner comment)
 # How many of the nearest forecast days to skip before trusting a day as
 # "ECMWF-only" -- jma_msm's ~39h reach covers today (day 0) and can still
-# reach into tomorrow morning (day 1)'s ridge window (8-11h) depending on
+# reach into tomorrow morning (day 1)'s ridge window (roughly sunrise+1h..12h) depending on
 # what time fetch_forecast() runs, and this module has no cheap way to
 # tell, after fetch_forecast()'s merge, which hours actually came from MSM
 # vs. the ECMWF fallback (the merge just keeps whichever was non-null).
