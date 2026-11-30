@@ -416,3 +416,39 @@ class TestTerrainMajorityWind(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf-8", "replace"))
             got.append(proc.stdout.decode("utf-8").strip())
         self.assertEqual(got, [str(terrain.COMPASS_16.index("西"))] * 4)
+
+
+class ActivityPeakWording(unittest.TestCase):
+    """2026-12-01: 強風の危険信号のもとの風速は「行動時間帯のピーク」と呼ぶ(「日中ピーク」をやめた)。
+    稜線帯の古い説明「8-11」は、歴史の記録(「当時は」と書いた所)のほかに残さない。値・定数・`--json-out` の項目は変えない。"""
+
+    def _read(self, rel):
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_readme_uses_activity_peak(self):
+        t = self._read("README.md")
+        self.assertNotIn("日中ピーク", t)
+        self.assertIn("稜線の強風(行動時間帯のピーク: 日の出の1時間前〜日没の30分後", t)
+        self.assertIn("| 強風 | 山頂風速の行動時間帯のピーク | ○ |", t)
+        self.assertIn("風は総合スコアに入らない", t)
+        self.assertIn("強風の危険信号は、行動時間帯のピークの風速から作る", t)
+        self.assertIn("同点のときの並びには稜線風速を使う", t)      # 2026-12-01 返事 1 ウ: 点数ではないが並びには効く
+        self.assertIn("`report_data.py` の `rank_key`", t)
+
+    def test_no_old_ridge_window_explanation(self):
+        for rel in ("skills/yamabiyori/SKILL.md", "README.md", "AGENTS.md"):
+            t = self._read(rel)
+            self.assertNotIn("日中ピーク", t, rel)
+            self.assertNotIn("稜線帯(8-11時)", t, rel)
+        for rel in ("mountain_weather_mvp.py", "mountain_weather_detail.py"):
+            t = self._read(rel)
+            for old in ("8-11 average", "8-11 ridge", "ridge window (8-11h)"):
+                self.assertNotIn(old, t, rel)
+
+    def test_json_field_names_unchanged(self):
+        for rel in ("report_data.py", "mountain_weather_mvp.py"):
+            t = self._read(rel)
+            self.assertIn('"day_peak_wind_ms"', t, rel)
+            self.assertIn('"day_peak_wind_hour"', t, rel)
+
