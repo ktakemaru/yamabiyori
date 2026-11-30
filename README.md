@@ -2,7 +2,7 @@
 
 ![ヤマビヨリ](assets/yamabiyori_banner.png)
 
-[![version](https://img.shields.io/badge/version-1.11.0-2c7fb8)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.11.1-2c7fb8)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](requirements.txt)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-codeとの連携)
@@ -477,6 +477,7 @@ claude --plugin-dir .
 
 詳細は [CHANGELOG.md](CHANGELOG.md)。
 
+- **v1.11.1 (2026-12-01)** — 「日中ピーク(の風速)」の表示を「行動時間帯のピーク」に言い換え、稜線帯の古い説明を今の定数に合わせた。README のスコアの節に、風は総合スコアに入らないが同点のときの並びには稜線風速を使う、と書いた。スコア・危険信号の判定・予報の数字・`--json-out` の項目は変更なし。
 - **v1.11.0 (2026-11-29)** — 診断モードに日の出・日没の時刻を足した(画面・`--json-out` の `sun_times`・HTMLレポート)。展望図の日付を `--panorama-date` で指定できるようにし、展望地の図を作らなかったときは理由を1行出すようにした。おすすめの候補の確信度・降水確率をまとめて読む `scripts/candidate_check.py` を足した。乗り物のある山の表示を「ケーブルカー・ロープウェイ等あり」にした。長い作業は時間の目安を伝えて許可を待たずに実行する決まりにし、所要時間の目安を直した。スコア・危険信号の判定・予報の数字は変更なし。
 - **v1.10.2 (2026-11-24)** — 長い作業の前に時間の目安を1行で伝える決まりを書き、展望図の時間を手元の保存の状態から見積もる `--panorama-estimate` を足した(標高タイルの取得中は進み具合も出る)。探索モードの同点の並びを、危険信号の軽い順 → 稜線の風が弱い順に決めた。レポートでおすすめの山が日ごとのランキングにも必ず出るようにし(★ の印・順位の列)、ランキングを2つの表に分ける `--ranking-layout split` を足した(既定は1つの表)。地形の列の風向が実行ごとに変わることがあった不具合を直した。スコア・危険信号の判定・予報の数字は変更なし。
 - **v1.10.1 (2026-11-22)** — 診断のレポート(`scripts/render_report.py`)に展望図を1枚入れられるようにした(`--panorama-html`・`--panorama-viewpoint-html`。iframe を使わずページに直接入れる)。展望図の HTML を約半分の大きさに軽くした(図の見た目は同じ)。引数を付けないときのレポート・スコアは変更なし。
