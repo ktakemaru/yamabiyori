@@ -433,6 +433,8 @@ class ActivityPeakWording(unittest.TestCase):
         self.assertIn("| 強風 | 山頂風速の行動時間帯のピーク | ○ |", t)
         self.assertIn("風は総合スコアに入らない", t)
         self.assertIn("強風の危険信号は、行動時間帯のピークの風速から作る", t)
+        self.assertIn("同点のときの並びには稜線風速を使う", t)      # 2026-12-01 返事 1 ウ: 点数ではないが並びには効く
+        self.assertIn("`report_data.py` の `rank_key`", t)
 
     def test_no_old_ridge_window_explanation(self):
         for rel in ("skills/yamabiyori/SKILL.md", "README.md", "AGENTS.md"):
