@@ -189,6 +189,44 @@ def weather_scenes(parts, forced_rows, ctx, day, summit_names=None):
             "summit": summit, "summit_lines": lines, "calls": weather.CTX.calls, "sea_removed": removed}
 
 
+LOS_FRACS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)   # 視線に沿って取る点(視点から山までの距離の割合。仮)
+LOS_HAZY_PCT = 30.0      # 視線の途中の雲量の最大がこれ以上なら「かすむ」(仮)
+LOS_HIDDEN_PCT = 70.0    # これ以上なら「隠れる」(仮)
+LEVEL_GAP_M = 1000.0     # 雲量の段のあいだがこれより広い所は「段のあいだ(分からない)」として印を付ける(仮)
+
+
+def los_class(cmax):
+    if cmax is None:
+        return "分からない"
+    return "隠れる" if cmax >= LOS_HIDDEN_PCT else "かすむ" if cmax >= LOS_HAZY_PCT else "見える"
+
+
+def los_clouds(viewer_hourly, mtn_hourly, idx_v, idx_m, viewer_m, target_m, fracs=LOS_FRACS):
+    """視点から山の一点(高さ target_m)への視線の途中の雲。視線の点の高さは距離で按分(weather.los_altitude と同じ。
+    地球の丸みは入れない)。その高さの雲量を、視点の地点と山の地点の値(気圧面の線形補間)から、距離の割合で按分して求める。
+    返り値: {"points": [(割合, 高さ m, 視点の値, 山の値, 按分した値, 段のあいだか)], "max", "class"}。"""
+    from panorama import weather as w
+    pv = [z for z, _ in (__import__("mountain_weather_core").level_profile(viewer_hourly, "cloudcover", idx_v) or [])]
+    pm = [z for z, _ in (__import__("mountain_weather_core").level_profile(mtn_hourly, "cloudcover", idx_m) or [])]
+
+    def in_gap(levels, alt):
+        for z0, z1 in zip(levels, levels[1:]):
+            if z0 <= alt <= z1:
+                return z1 - z0 > LEVEL_GAP_M
+        return False
+    pts = []
+    for f in fracs:
+        alt = viewer_m + (target_m - viewer_m) * f
+        cv = w.cloud_at_altitude(viewer_hourly, idx_v, alt)
+        cm = w.cloud_at_altitude(mtn_hourly, idx_m, alt)
+        c = None if cv is None or cm is None else (1.0 - f) * float(cv) + f * float(cm)
+        pts.append((f, round(alt), None if cv is None else round(float(cv), 1), None if cm is None else round(float(cm), 1),
+                    None if c is None else round(c, 1), in_gap(pv, alt) or in_gap(pm, alt)))
+    vals = [p[4] for p in pts if p[4] is not None]
+    cmax = max(vals) if vals else None
+    return {"points": pts, "max": cmax, "class": los_class(cmax)}
+
+
 def skyline_max_info(parts):
     """輪郭のいちばん高い所の方位と見上げる角度、その方位(±2°)で輪郭を作っている山(見える山のうち、見上げる角度が輪郭に近い順)。"""
     sky = parts["sky"]
