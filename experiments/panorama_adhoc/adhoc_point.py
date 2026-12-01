@@ -11,6 +11,8 @@
 - 視点の高さ: 図は標高タイルの値(+ 目の高さ)を使う。渡した標高は報告に並べて出すだけ。
 - 開いたときの方角(2026-12-01 利用者の決定): 辞書の山が見えればその方角、無ければ 45° の幅で輪郭の平均がいちばん高い方角。
   45° の幅で輪郭の平均がいちばん低い方角は、開く向きには使わず「いちばん開けている方角」として図の枠の中に 1 行出す。
+- 縦の強調(案 A、--v-exag auto): 開く方角 ±45° の輪郭のいちばん高い所が 8° 以上なら 1.0 倍・「広く」で開く、未満なら 1.5 倍
+  (2026-12-02 利用者の決定で、全方位から開く方角 ±45° に変えた。一時的な地点の図だけ。76 座は変えない)。
 - --date を付けると、その日の 6・8・10・12 時の天気を重ねる(76 座と同じ予報の取り方)。視点が谷底なので雲海の帯は出さない。
   辞書の山(武甲山)は予報の地点に入れ、山頂の高さの雲量を図(名前の横の「雲 NN%」と、山にかかる雲)と枠の中の 1 行に出す。
 """
@@ -37,6 +39,7 @@ HOURS = (6, 8, 10, 12)
 DEFAULT_HOUR = 8
 OPEN_ORDER = ("named_local", "skyline_window_high")
 STEEP_DEG = 8.0      # 案 A(2026-12-01 利用者の決定): 輪郭のいちばん高い所がこれ以上なら 1.0 倍・「広く」で開く(保存済みの 76 座 9 座は最大 5.5°)
+STEEP_HALF_DEG = 45.0  # 案 A の「いちばん高い所」を測る範囲: 開く方角 ±45°(2026-12-02 利用者の決定。それまでは全方位)
 WINDOW_DEG = 45.0     # 「標準」の幅(draw.open_dirs の "45" と同じ)
 
 
@@ -110,6 +113,16 @@ def figure_parts_adhoc(v, ctx, forced, must_names=()):
 def _window_mean(az, val, center, width):
     d = np.abs(((az - center) + 180.0) % 360.0 - 180.0)
     return float(np.mean(val[d <= width / 2.0]))
+
+
+def steep_max(sky_az, sky_top, center_az, half=STEEP_HALF_DEG):
+    """案 A の判定に使う輪郭のいちばん高い所(開く方角 center_az の ±half の範囲)。(角度, 方位) を返す。"""
+    az = np.asarray(sky_az, dtype=float) % 360.0
+    top = np.asarray(sky_top, dtype=float)
+    d = np.abs(((az - center_az) + 180.0) % 360.0 - 180.0)
+    idx = np.flatnonzero(d <= half)
+    j = int(idx[np.argmax(top[idx])])
+    return float(top[j]), float(az[j])
 
 
 def open_candidates(parts, forced_rows):
@@ -419,7 +432,7 @@ def main(argv=None):
     ap.add_argument("--lon", type=float, required=True)
     ap.add_argument("--elevation", type=float, required=True, help="渡された標高(m)。報告に並べるだけ")
     ap.add_argument("--v-exag", default="auto",
-                    help="縦の強調(縦は横の何倍か)。auto(既定): 案 A(輪郭のいちばん高い所が 8° 以上なら 1.0 倍で「広く」で開く、"
+                    help="縦の強調(縦は横の何倍か)。auto(既定): 案 A(開く方角 ±45° の輪郭のいちばん高い所が 8° 以上なら 1.0 倍で「広く」で開く、"
                          "それ未満は 1.5 倍で従来の開き方)。数を渡すとその倍率(開き方は従来)")
     ap.add_argument("--open-deg", type=int, choices=(90, 45, 20), help="せまい画面で開く縮尺を決める(既定は上の auto に従う)")
     ap.add_argument("--date", help="天気を重ねる日(YYYY-MM-DD)。省くと地形だけ")
@@ -453,15 +466,6 @@ def main(argv=None):
     parts, forced_rows = figure_parts_adhoc(v, ctx, forced, must_names=tuple(a.must or ()))
     parts_sec = time.time() - t1
     sky_max = float(np.max(np.asarray(parts["sky"]["ang"])[:, -1]))
-    if a.v_exag == "auto":
-        steep = sky_max >= STEEP_DEG
-        v_exag, open_deg = (1.0, 90) if steep else (1.5, None)
-        exag_rule = (f"輪郭のいちばん高い所 {sky_max:.1f}° が {STEEP_DEG:g}° 以上なので、強調なし(1.0 倍)・「広く」で開く" if steep
-                     else f"輪郭のいちばん高い所 {sky_max:.1f}° が {STEEP_DEG:g}° 未満なので、76 座と同じ 1.5 倍")
-    else:
-        v_exag, open_deg, exag_rule = float(a.v_exag), None, f"縦の強調を {float(a.v_exag):g} 倍に指定"
-    if a.open_deg:
-        open_deg = a.open_deg
     cands = open_candidates(parts, forced_rows)
     if a.open_toward:
         hit = [p for p in parts["peaks"] if p["label"] == a.open_toward]
@@ -469,6 +473,17 @@ def main(argv=None):
             cands["toward"] = {"az": float(hit[0]["az"]) % 360.0, "rule": f"{a.open_toward}の方角(利用者の指定)"}
     used = "toward" if "toward" in cands else next(k for k in OPEN_ORDER if k in cands)
     rule = cands[used]
+    steep_deg, steep_az = steep_max(parts["sky"]["az"], np.asarray(parts["sky"]["ang"])[:, -1], rule["az"])
+    if a.v_exag == "auto":
+        steep = steep_deg >= STEEP_DEG
+        v_exag, open_deg = (1.0, 90) if steep else (1.5, None)
+        where = f"開く方角 ±{STEEP_HALF_DEG:g}° の輪郭のいちばん高い所 {steep_deg:.1f}°"
+        exag_rule = (f"{where} が {STEEP_DEG:g}° 以上なので、強調なし(1.0 倍)・「広く」で開く" if steep
+                     else f"{where} が {STEEP_DEG:g}° 未満なので、76 座と同じ 1.5 倍")
+    else:
+        v_exag, open_deg, exag_rule = float(a.v_exag), None, f"縦の強調を {float(a.v_exag):g} 倍に指定"
+    if a.open_deg:
+        open_deg = a.open_deg
     low = cands["skyline_window_low"]
     open_line = f"いちばん開けている方角: {draw.dir_name(low['az'])}(方位 {low['az']:.0f}°。{low['rule']})"
     tile_ele = float(parts["viewer"]["ele_m"])
@@ -530,7 +545,8 @@ def main(argv=None):
            "sec": round(time.time() - t0, 1),
            "open_candidates": {k: {"az": round(x["az"], 1), "rule": x["rule"]} for k, x in cands.items()},
            "open_used": used, "open_line": open_line, "v_exag": v_exag, "open_deg": open_deg,
-           "exag_rule": exag_rule, "skyline_max_deg": round(sky_max, 2), "skyline_max": skyline_max_info(parts),
+           "exag_rule": exag_rule, "skyline_max_deg": round(sky_max, 2),
+           "steep_rule": {"half_deg": STEEP_HALF_DEG, "center_az": round(float(rule["az"]), 1), "max_deg": round(steep_deg, 2), "max_az": round(steep_az, 1)}, "skyline_max": skyline_max_info(parts),
            "must": {n: next(({"shown": True, "tier": p["tier"], "az": round(p["az"], 1)} for p in parts["peaks"]
                              if p["label"] == n), {"shown": False}) for n in (a.must or [])},
            "weather": None if wx is None else {"date": a.date, "summit": wx["summit"], "calls": wx["calls"],

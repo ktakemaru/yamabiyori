@@ -534,6 +534,25 @@ class TestPanoramaOpenDeg(unittest.TestCase):
         import adhoc_point
         self.assertEqual(adhoc_point.STEEP_DEG, 8.0)
 
+    def test_steep_max_uses_open_window(self):
+        """案 A は開く方角 ±45° のいちばん高い所で決める(2026-12-02 利用者の決定)。後ろの足もとの高い所は数えない。"""
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                        "experiments", "panorama_adhoc"))
+        import numpy as np
+        import adhoc_point
+        az = np.arange(0.0, 360.1, 0.1)
+        top = np.full(az.shape, 2.0)
+        top[np.abs(az - 180.0) < 1.0] = 16.0      # 後ろ(南)の足もと
+        top[np.abs(az - 20.0) < 1.0] = 5.0        # 開く方角(北 0°)の ±45° の中
+        self.assertEqual(adhoc_point.STEEP_HALF_DEG, 45.0)
+        deg, where = adhoc_point.steep_max(az, top, 0.0)
+        self.assertAlmostEqual(deg, 5.0)
+        self.assertLess(abs(where - 20.0), 1.0)
+        deg, _ = adhoc_point.steep_max(az, top, 350.0)   # 0° をまたぐ範囲
+        self.assertAlmostEqual(deg, 5.0)
+        deg, _ = adhoc_point.steep_max(az, top, 180.0)
+        self.assertAlmostEqual(deg, 16.0)
+
 
 class TestPanoramaLocalPoint(unittest.TestCase):
     """一時的な辞書の、表に無い山(point を持つ山。例: 雨ヶ岳)は、材料に足したときだけ名前を必ず出す山になる。"""
