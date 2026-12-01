@@ -533,3 +533,26 @@ class TestPanoramaOpenDeg(unittest.TestCase):
                                         "experiments", "panorama_adhoc"))
         import adhoc_point
         self.assertEqual(adhoc_point.STEEP_DEG, 8.0)
+
+
+class TestPanoramaLocalPoint(unittest.TestCase):
+    """一時的な辞書の、表に無い山(point を持つ山。例: 雨ヶ岳)は、材料に足したときだけ名前を必ず出す山になる。"""
+
+    def _mod(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                        "experiments", "panorama_adhoc"))
+        import adhoc_point
+        return adhoc_point
+
+    def test_point_entry_becomes_material(self):
+        ap = self._mod()
+        local = [{"display": "雨ヶ岳", "point": {"lat": 35.434, "lon": 138.5588, "ele_m": 1771.5}}]
+        mats = ap.local_materials(local, [])
+        self.assertEqual(len(mats), 1)
+        self.assertEqual(mats[0]["id"], "local:雨ヶ岳")
+        self.assertEqual(ap.forced_ids(mats, local), {"local:雨ヶ岳": "雨ヶ岳"})
+
+    def test_point_entry_ignored_without_material(self):
+        ap = self._mod()
+        local = [{"display": "雨ヶ岳", "point": {"lat": 35.434, "lon": 138.5588, "ele_m": 1771.5}}]
+        self.assertEqual(ap.forced_ids([], local), {})
