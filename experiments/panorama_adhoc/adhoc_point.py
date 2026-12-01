@@ -189,42 +189,113 @@ def weather_scenes(parts, forced_rows, ctx, day, summit_names=None):
             "summit": summit, "summit_lines": lines, "calls": weather.CTX.calls, "sea_removed": removed}
 
 
-LOS_FRACS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)   # 視線に沿って取る点(視点から山までの距離の割合。仮)
-LOS_HAZY_PCT = 30.0      # 視線の途中の雲量の最大がこれ以上なら「かすむ」(仮)
-LOS_HIDDEN_PCT = 70.0    # これ以上なら「隠れる」(仮)
-LEVEL_GAP_M = 1000.0     # 雲量の段のあいだがこれより広い所は「段のあいだ(分からない)」として印を付ける(仮)
+LOS_FRACS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)   # 視線に沿って取る点(視点から的までの距離の割合。仮)
+LOS_HAZY_PCT = 30.0      # 判定の値がこれ以上なら「かすむ」(仮の値)
+LOS_HIDDEN_PCT = 70.0    # これ以上なら「隠れる」(仮の値)
+LEVEL_GAP_M = 1000.0     # 雲量の段のあいだがこれより広い所は「段のあいだ(分からない)」の印(仮)
+LOW_CLOUD_TOP_M = 3000.0 # 低層雲の上端の目安(診断モードの説明「低層雲は高度約3kmまで(目安)」と同じ)
+MODEL_GROUND_FILE = os.path.join(ROOT, "cache", "panorama", "model_ground.json")
 
 
-def los_class(cmax):
-    if cmax is None:
+def los_class(v):
+    if v is None:
         return "分からない"
-    return "隠れる" if cmax >= LOS_HIDDEN_PCT else "かすむ" if cmax >= LOS_HAZY_PCT else "見える"
+    return "隠れる" if v >= LOS_HIDDEN_PCT else "かすむ" if v >= LOS_HAZY_PCT else "見える"
 
 
-def los_clouds(viewer_hourly, mtn_hourly, idx_v, idx_m, viewer_m, target_m, fracs=LOS_FRACS):
-    """視点から山の一点(高さ target_m)への視線の途中の雲。視線の点の高さは距離で按分(weather.los_altitude と同じ。
-    地球の丸みは入れない)。その高さの雲量を、視点の地点と山の地点の値(気圧面の線形補間)から、距離の割合で按分して求める。
-    返り値: {"points": [(割合, 高さ m, 視点の値, 山の値, 按分した値, 段のあいだか)], "max", "class"}。"""
-    from panorama import weather as w
-    pv = [z for z, _ in (__import__("mountain_weather_core").level_profile(viewer_hourly, "cloudcover", idx_v) or [])]
-    pm = [z for z, _ in (__import__("mountain_weather_core").level_profile(mtn_hourly, "cloudcover", idx_m) or [])]
+def model_ground(lat, lon, model="ecmwf_ifs025"):
+    """予報のモデルの地面の高さ(格子の平均。Open-Meteo に elevation=nan で問い合わせる)と、その格子の点。保存して使い回す。"""
+    key = f"{model}_{lat:.4f}_{lon:.4f}"
+    saved = {}
+    try:
+        with open(MODEL_GROUND_FILE, encoding="utf-8") as fh:
+            saved = json.load(fh)
+    except (OSError, ValueError):
+        pass
+    if key in saved:
+        return saved[key]
+    import requests
+    r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=30,
+                     params={"latitude": lat, "longitude": lon, "models": model, "elevation": "nan",
+                             "hourly": "surface_pressure", "forecast_days": 1})
+    r.raise_for_status()
+    d = r.json()
+    saved[key] = {"ground_m": float(d["elevation"]), "grid": [d["latitude"], d["longitude"]], "model": model}
+    os.makedirs(os.path.dirname(MODEL_GROUND_FILE), exist_ok=True)
+    with open(MODEL_GROUND_FILE, "w", encoding="utf-8") as fh:
+        json.dump(saved, fh, ensure_ascii=False, indent=1)
+    return saved[key]
 
-    def in_gap(levels, alt):
-        for z0, z1 in zip(levels, levels[1:]):
-            if z0 <= alt <= z1:
-                return z1 - z0 > LEVEL_GAP_M
-        return False
+
+def valid_levels(hourly, idx, ground_m):
+    """気圧面の (高さ, 雲量)(低い順)。モデルの地面より下の面は使わない。"""
+    import mountain_weather_core as core
+    pts = core.level_profile(hourly, "cloudcover", idx) or []
+    return [(float(z), float(c)) for z, c in pts if ground_m is None or z >= ground_m]
+
+
+def interp(levels, alt):
+    """線形補間(端より外は端の値。本体の interp_at_altitude と同じ考え方)。面が無ければ None。"""
+    if not levels:
+        return None
+    if alt <= levels[0][0]:
+        return levels[0][1]
+    if alt >= levels[-1][0]:
+        return levels[-1][1]
+    for (z0, c0), (z1, c1) in zip(levels, levels[1:]):
+        if z0 <= alt <= z1:
+            return c0 + (c1 - c0) * (alt - z0) / (z1 - z0)
+    return None
+
+
+def interval_of(levels, alt):
+    """alt が入る段のあいだ(下の面, 上の面)。端より外は (None, 端) / (端, None)。"""
+    zs = [z for z, _ in levels]
+    if not zs or alt < zs[0]:
+        return (None, zs[0] if zs else None)
+    for z0, z1 in zip(zs, zs[1:]):
+        if z0 <= alt <= z1:
+            return (z0, z1)
+    return (zs[-1], None)
+
+
+def los_clouds(lv_viewer, lv_target, viewer_m, target_m, fracs=LOS_FRACS):
+    """視点から的(高さ target_m)への視線の途中の雲(2026-12-02 利用者の決まり)。
+    - 視線の点の高さは距離で按分(地球の丸みは入れない)。その高さの雲量を、視点の地点と的の地点の値(モデルの地面より下の面は
+      除いた気圧面の線形補間)から、距離の割合で按分する。
+    - 高さの段のあいだごとに 1 つの値(その段の中の最大)にまとめ、段どうしを重ね合わせる: 100 ×(1 − Π(1 − 値/100))。
+    返り値: {"points", "groups", "combined"}。"""
     pts = []
     for f in fracs:
         alt = viewer_m + (target_m - viewer_m) * f
-        cv = w.cloud_at_altitude(viewer_hourly, idx_v, alt)
-        cm = w.cloud_at_altitude(mtn_hourly, idx_m, alt)
-        c = None if cv is None or cm is None else (1.0 - f) * float(cv) + f * float(cm)
-        pts.append((f, round(alt), None if cv is None else round(float(cv), 1), None if cm is None else round(float(cm), 1),
-                    None if c is None else round(c, 1), in_gap(pv, alt) or in_gap(pm, alt)))
-    vals = [p[4] for p in pts if p[4] is not None]
-    cmax = max(vals) if vals else None
-    return {"points": pts, "max": cmax, "class": los_class(cmax)}
+        cv, ct = interp(lv_viewer, alt), interp(lv_target, alt)
+        c = None if cv is None or ct is None else (1.0 - f) * cv + f * ct
+        iv = interval_of(lv_viewer, alt)
+        gap = iv[0] is not None and iv[1] is not None and iv[1] - iv[0] > LEVEL_GAP_M
+        pts.append({"f": f, "alt": round(alt), "viewer": None if cv is None else round(cv, 1),
+                    "target": None if ct is None else round(ct, 1), "value": None if c is None else round(c, 1),
+                    "interval": [None if x is None else round(x) for x in iv], "gap": gap})
+    groups = {}
+    for p in pts:
+        k = tuple(p["interval"])
+        if p["value"] is not None:
+            groups[k] = max(groups.get(k, 0.0), p["value"])
+    t = 1.0
+    for v in groups.values():
+        t *= 1.0 - v / 100.0
+    comb = None if not groups else round(100.0 * (1.0 - t), 1)
+    return {"points": pts, "groups": [{"interval": list(k), "max": v} for k, v in groups.items()], "combined": comb}
+
+
+def judge(los, low_pct, viewer_m, target_m, low_top_m=LOW_CLOUD_TOP_M):
+    """判定(2026-12-02 利用者の決まり): 視点が低い雲の層より下にあり、的がその上にあるときは、視点の低層雲%と視線の値の大きいほう。
+    層の上端は LOW_CLOUD_TOP_M の目安。層の下端は分からないので、視点が層の中にいるときも「下にある」として扱う。"""
+    use_low = low_pct is not None and viewer_m < low_top_m < target_m
+    vals = [v for v in (los["combined"], low_pct if use_low else None) if v is not None]
+    v = max(vals) if vals else None
+    return {"value": v, "class": los_class(v), "used_low": use_low,
+            "by": ("低層雲%" if use_low and low_pct is not None and (los["combined"] is None or low_pct > los["combined"])
+                   else "視線")}
 
 
 def skyline_max_info(parts):

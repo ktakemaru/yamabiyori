@@ -556,3 +556,33 @@ class TestPanoramaLocalPoint(unittest.TestCase):
         ap = self._mod()
         local = [{"display": "雨ヶ岳", "point": {"lat": 35.434, "lon": 138.5588, "ele_m": 1771.5}}]
         self.assertEqual(ap.forced_ids([], local), {})
+
+
+class TestPanoramaLineOfSight(unittest.TestCase):
+    """一時的な地点の図の、視線の途中の雲(段ごとの最大を重ね合わせる)と判定(2026-12-02 の決まり)。"""
+
+    def _mod(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                        "experiments", "panorama_adhoc"))
+        import adhoc_point
+        return adhoc_point
+
+    def test_overlay_by_interval(self):
+        ap = self._mod()
+        lv = [(800.0, 50.0), (1500.0, 50.0), (3100.0, 50.0)]
+        r = ap.los_clouds(lv, lv, 900.0, 3000.0, fracs=(0.1, 0.9))
+        # 2 点とも同じ段のあいだ(1500〜3100)にあれば 1 つにまとめる(50%)。別の段なら 1 −(0.5 × 0.5)= 75%
+        self.assertEqual(len(r["groups"]), 2)
+        self.assertEqual(r["combined"], 75.0)
+
+    def test_below_ground_levels_dropped(self):
+        ap = self._mod()
+        hourly = {"cloudcover_1000hPa": [90], "geopotential_height_1000hPa": [140],
+                  "cloudcover_925hPa": [10], "geopotential_height_925hPa": [800]}
+        self.assertEqual(ap.valid_levels(hourly, 0, 507.0), [(800.0, 10.0)])
+
+    def test_judge_uses_low_cloud_only_across_layer(self):
+        ap = self._mod()
+        los = {"combined": 40.0}
+        self.assertEqual(ap.judge(los, 96, 839.0, 3776.0)["class"], "隠れる")
+        self.assertEqual(ap.judge(los, 96, 839.0, 1997.0)["class"], "かすむ")
