@@ -5,6 +5,8 @@
 
   ./venv/Scripts/python.exe -X utf8 experiments/panorama_adhoc/weekend_check.py            # 無ければ作る
   ./venv/Scripts/python.exe -X utf8 experiments/panorama_adhoc/weekend_check.py --refresh  # 取り直した後: 予報の欄だけ入れ替える
+  ./venv/Scripts/python.exe -X utf8 experiments/panorama_adhoc/weekend_check.py --refresh --point bukou --suffix _r1205
+      # 片方の地点だけ取り直したとき: その地点の行だけ入れ替え、もう片方の地点の予報の欄はそのまま残す(2026-12-02 の直し)
 
 --refresh は、利用者が書く欄(actual・memo と現地で確かめる 3 点の答え)を残したまま、forecast の欄だけを今の保存の値で上書きする。
 """
@@ -129,13 +131,17 @@ def build():
     }
 
 
-def merge_forecast(old, new):
-    """old の利用者の欄を残し、forecast だけ new に入れ替える。"""
+def merge_forecast(old, new, points=None):
+    """old の利用者の欄を残し、forecast だけ new に入れ替える。
+    points(地点の key の集まり)を渡したときは、その地点の行だけ forecast を入れ替え、ほかの地点の行は old の forecast を残す
+    (片方の地点だけ取り直したときに、もう片方の判定が空にならないように。2026-12-02 利用者の指摘)。"""
     by = {(r["key"], r["date"], r["time"]): r for r in old.get("rows", [])}
     for r in new["rows"]:
         o = by.get((r["key"], r["date"], r["time"]))
         if o:
             r["actual"], r["memo"] = o.get("actual", r["actual"]), o.get("memo")
+            if points is not None and r["key"] not in points and "forecast" in o:
+                r["forecast"] = o["forecast"]
     for k in ("bukou_site_checks", "fumoto_sun_check"):
         if k in old:
             new[k] = old[k]
@@ -147,6 +153,8 @@ def main(argv=None):
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--refresh", action="store_true", help="既にある表の forecast だけを入れ替える")
     ap.add_argument("--suffix", default="", help="図の報告 out/panorama/adhoc_<地点>_<日付><suffix>.json の後ろ(例: _r1205)")
+    ap.add_argument("--point", nargs="+", choices=sorted(POINTS), help="--refresh で入れ替える地点(省くと全地点)。"
+                    "ほかの地点の予報の欄はそのまま残す")
     a = ap.parse_args(argv)
     global SUFFIX
     SUFFIX = a.suffix
@@ -155,8 +163,15 @@ def main(argv=None):
         if not a.refresh:
             print(f"もうある: {a.out}(forecast だけ入れ替えるときは --refresh)")
             return 1
+        points = set(a.point) if a.point else set(POINTS)
+        missing = sorted({f"{r['key']} {r['date']}" for r in new["rows"]
+                          if r["key"] in points and r["forecast"]["source"] is None})
+        if missing:
+            print("図の報告が見つからない地点・日付があるので、入れ替えない(予報の欄が空になるのを防ぐ): "
+                  + "、".join(missing) + f"(--suffix {a.suffix!r}。片方の地点だけなら --point で選ぶ)")
+            return 1
         with open(a.out, encoding="utf-8") as fh:
-            new = merge_forecast(json.load(fh), new)
+            new = merge_forecast(json.load(fh), new, points=points)
         new["refreshed_at"] = time.strftime("%Y-%m-%d %H:%M")
     with open(a.out, "w", encoding="utf-8") as fh:
         json.dump(new, fh, ensure_ascii=False, indent=1)
