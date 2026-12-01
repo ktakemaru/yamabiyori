@@ -1,0 +1,4799 @@
+{
+ "meta": {
+  "what": "76 座の図の視点から見た空の輪郭(いちばん外の層)のまとめ。図は作っていない",
+  "steep_deg": 8.0,
+  "osm": "通信なし。山ごとの保存か、範囲の保存(viewpoints_f70a8681d9db9c2c.json)",
+  "parts": "保存済み pkl は読むだけ。無い山は terrain.figure_parts をその場で計算(保存しない)"
+ },
+ "mountains": {
+  "m001": {
+   "name": "谷川岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.837114723,
+   "lon": 138.930156667,
+   "viewer_ele_m": 1972.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.69,
+    "az": 96.0,
+    "dist_km": 39.9
+   },
+   "window45_high": {
+    "az": 87.0,
+    "mean_deg": 0.11
+   },
+   "open": {
+    "45": {
+     "az": 195.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.32,
+      "az": 217.3,
+      "dist_km": 60.15
+     },
+     "max_in_90": {
+      "deg": 0.32,
+      "az": 217.3,
+      "dist_km": 60.15
+     },
+     "max_in_own": {
+      "deg": 0.32,
+      "az": 217.3,
+      "dist_km": 60.15
+     }
+    },
+    "90": {
+     "az": 216.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.32,
+      "az": 217.3,
+      "dist_km": 60.15
+     },
+     "max_in_90": {
+      "deg": 0.47,
+      "az": 253.9,
+      "dist_km": 33.6
+     },
+     "max_in_own": {
+      "deg": 0.47,
+      "az": 253.9,
+      "dist_km": 33.6
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 37.9
+  },
+  "m002": {
+   "name": "八ヶ岳(赤岳)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.97079733,
+   "lon": 138.3700667,
+   "viewer_ele_m": 2892.8,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.35,
+    "az": 154.5,
+    "dist_km": 75.15
+   },
+   "window45_high": {
+    "az": 303.0,
+    "mean_deg": -0.51
+   },
+   "open": {
+    "45": {
+     "az": 137.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.35,
+      "az": 154.5,
+      "dist_km": 75.15
+     },
+     "max_in_90": {
+      "deg": 0.35,
+      "az": 154.5,
+      "dist_km": 75.15
+     },
+     "max_in_own": {
+      "deg": 0.35,
+      "az": 154.5,
+      "dist_km": 75.15
+     }
+    },
+    "90": {
+     "az": 157.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.35,
+      "az": 154.5,
+      "dist_km": 75.15
+     },
+     "max_in_90": {
+      "deg": 0.35,
+      "az": 154.5,
+      "dist_km": 75.15
+     },
+     "max_in_own": {
+      "deg": 0.35,
+      "az": 154.5,
+      "dist_km": 75.15
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 27.8
+  },
+  "m003": {
+   "name": "横岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.985964722,
+   "lon": 138.372840556,
+   "viewer_ele_m": 2807.8,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 5.96,
+    "az": 158.7,
+    "dist_km": 0.15
+   },
+   "window45_high": {
+    "az": 167.0,
+    "mean_deg": 2.97
+   },
+   "open": {
+    "45": {
+     "az": 318.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.01,
+      "az": 297.6,
+      "dist_km": 73.35
+     },
+     "max_in_90": {
+      "deg": -0.01,
+      "az": 297.6,
+      "dist_km": 73.35
+     },
+     "max_in_own": {
+      "deg": -0.01,
+      "az": 297.6,
+      "dist_km": 73.35
+     }
+    },
+    "90": {
+     "az": 341.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.34,
+      "az": 321.9,
+      "dist_km": 90.45
+     },
+     "max_in_90": {
+      "deg": -0.01,
+      "az": 297.6,
+      "dist_km": 73.35
+     },
+     "max_in_own": {
+      "deg": -0.01,
+      "az": 297.6,
+      "dist_km": 73.35
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 29.0
+  },
+  "m004": {
+   "name": "硫黄岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.998775555,
+   "lon": 138.369967777,
+   "viewer_ele_m": 2755.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.43,
+    "az": 168.7,
+    "dist_km": 1.59
+   },
+   "window45_high": {
+    "az": 176.0,
+    "mean_deg": 0.76
+   },
+   "open": {
+    "45": {
+     "az": 140.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.91,
+      "az": 160.6,
+      "dist_km": 1.08
+     },
+     "max_in_90": {
+      "deg": 2.43,
+      "az": 168.7,
+      "dist_km": 1.59
+     },
+     "max_in_own": {
+      "deg": 1.91,
+      "az": 160.6,
+      "dist_km": 1.08
+     }
+    },
+    "90": {
+     "az": 165.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.43,
+      "az": 168.7,
+      "dist_km": 1.59
+     },
+     "max_in_90": {
+      "deg": 2.43,
+      "az": 168.7,
+      "dist_km": 1.59
+     },
+     "max_in_own": {
+      "deg": 2.43,
+      "az": 168.7,
+      "dist_km": 1.59
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 29.5
+  },
+  "m005": {
+   "name": "東天狗岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.019171278,
+   "lon": 138.355453417,
+   "viewer_ele_m": 2644.1,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.43,
+    "az": 149.8,
+    "dist_km": 2.62
+   },
+   "window45_high": {
+    "az": 159.0,
+    "mean_deg": 1.19
+   },
+   "open": {
+    "45": {
+     "az": 308.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.12,
+      "az": 295.5,
+      "dist_km": 70.35
+     },
+     "max_in_90": {
+      "deg": 0.12,
+      "az": 295.5,
+      "dist_km": 70.35
+     },
+     "max_in_own": {
+      "deg": 0.12,
+      "az": 295.5,
+      "dist_km": 70.35
+     }
+    },
+    "90": {
+     "az": 6.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.29,
+      "az": 19.2,
+      "dist_km": 45.6
+     },
+     "max_in_90": {
+      "deg": -0.23,
+      "az": 321.5,
+      "dist_km": 86.55
+     },
+     "max_in_own": {
+      "deg": -0.23,
+      "az": 321.5,
+      "dist_km": 86.55
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 27.1
+  },
+  "m006": {
+   "name": "権現岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.949801944,
+   "lon": 138.359742222,
+   "viewer_ele_m": 2704.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 4.24,
+    "az": 21.9,
+    "dist_km": 2.52
+   },
+   "window45_high": {
+    "az": 6.0,
+    "mean_deg": 0.64
+   },
+   "open": {
+    "45": {
+     "az": 137.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.52,
+      "az": 153.0,
+      "dist_km": 73.35
+     },
+     "max_in_90": {
+      "deg": 0.52,
+      "az": 153.0,
+      "dist_km": 73.35
+     },
+     "max_in_own": {
+      "deg": 0.52,
+      "az": 153.0,
+      "dist_km": 73.35
+     }
+    },
+    "90": {
+     "az": 120.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.34,
+      "az": 107.8,
+      "dist_km": 29.45
+     },
+     "max_in_90": {
+      "deg": 0.52,
+      "az": 153.0,
+      "dist_km": 73.35
+     },
+     "max_in_own": {
+      "deg": 0.52,
+      "az": 153.0,
+      "dist_km": 73.35
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 29.6
+  },
+  "m007": {
+   "name": "編笠山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.941696361,
+   "lon": 138.34505675,
+   "viewer_ele_m": 2522.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 6.74,
+    "az": 46.5,
+    "dist_km": 1.48
+   },
+   "window45_high": {
+    "az": 40.0,
+    "mean_deg": 4.32
+   },
+   "open": {
+    "45": {
+     "az": 136.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.66,
+      "az": 151.4,
+      "dist_km": 72.75
+     },
+     "max_in_90": {
+      "deg": 1.15,
+      "az": 91.0,
+      "dist_km": 1.75
+     },
+     "max_in_own": {
+      "deg": 0.66,
+      "az": 151.4,
+      "dist_km": 72.75
+     }
+    },
+    "90": {
+     "az": 168.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.66,
+      "az": 151.4,
+      "dist_km": 72.75
+     },
+     "max_in_90": {
+      "deg": 1.04,
+      "az": 197.9,
+      "dist_km": 31.2
+     },
+     "max_in_own": {
+      "deg": 1.04,
+      "az": 197.9,
+      "dist_km": 31.2
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 30.2
+  },
+  "m008": {
+   "name": "木曽駒ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.789549861,
+   "lon": 137.80457425,
+   "viewer_ele_m": 2954.0,
+   "osm_source": "viewpoints_m008.json",
+   "parts_source": "saved_pkl",
+   "max": {
+    "deg": 0.13,
+    "az": 112.6,
+    "dist_km": 41.55
+   },
+   "window45_high": {
+    "az": 123.0,
+    "mean_deg": -0.29
+   },
+   "open": {
+    "45": {
+     "az": 103.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.13,
+      "az": 112.6,
+      "dist_km": 41.55
+     },
+     "max_in_90": {
+      "deg": 0.13,
+      "az": 112.6,
+      "dist_km": 41.55
+     },
+     "max_in_own": {
+      "deg": 0.13,
+      "az": 112.6,
+      "dist_km": 41.55
+     }
+    },
+    "90": {
+     "az": 87.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.11,
+      "az": 107.9,
+      "dist_km": 41.25
+     },
+     "max_in_90": {
+      "deg": 0.13,
+      "az": 112.6,
+      "dist_km": 41.55
+     },
+     "max_in_own": {
+      "deg": 0.13,
+      "az": 112.6,
+      "dist_km": 41.55
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 0.1
+  },
+  "m009": {
+   "name": "宝剣岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.781410833,
+   "lon": 137.809180833,
+   "viewer_ele_m": 2927.7,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.42,
+    "az": 335.6,
+    "dist_km": 0.99
+   },
+   "window45_high": {
+    "az": 347.0,
+    "mean_deg": -0.21
+   },
+   "open": {
+    "45": {
+     "az": 102.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.18,
+      "az": 111.6,
+      "dist_km": 40.8
+     },
+     "max_in_90": {
+      "deg": 0.18,
+      "az": 111.6,
+      "dist_km": 40.8
+     },
+     "max_in_own": {
+      "deg": 0.18,
+      "az": 111.6,
+      "dist_km": 40.8
+     }
+    },
+    "90": {
+     "az": 87.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.17,
+      "az": 106.8,
+      "dist_km": 40.5
+     },
+     "max_in_90": {
+      "deg": 0.18,
+      "az": 111.6,
+      "dist_km": 40.8
+     },
+     "max_in_own": {
+      "deg": 0.18,
+      "az": 111.6,
+      "dist_km": 40.8
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 20.9
+  },
+  "m010": {
+   "name": "三ノ沢岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.766737056,
+   "lon": 137.794028472,
+   "viewer_ele_m": 2842.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.31,
+    "az": 20.6,
+    "dist_km": 2.71
+   },
+   "window45_high": {
+    "az": 37.0,
+    "mean_deg": 0.97
+   },
+   "open": {
+    "45": {
+     "az": 101.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.28,
+      "az": 108.8,
+      "dist_km": 41.4
+     },
+     "max_in_90": {
+      "deg": 0.4,
+      "az": 63.5,
+      "dist_km": 1.59
+     },
+     "max_in_own": {
+      "deg": 0.28,
+      "az": 108.8,
+      "dist_km": 41.4
+     }
+    },
+    "90": {
+     "az": 116.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.28,
+      "az": 108.8,
+      "dist_km": 41.4
+     },
+     "max_in_90": {
+      "deg": 0.28,
+      "az": 108.8,
+      "dist_km": 41.4
+     },
+     "max_in_own": {
+      "deg": 0.28,
+      "az": 108.8,
+      "dist_km": 41.4
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.9
+  },
+  "m011": {
+   "name": "空木岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.718978917,
+   "lon": 137.817091944,
+   "viewer_ele_m": 2861.8,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.55,
+    "az": 351.8,
+    "dist_km": 7.9
+   },
+   "window45_high": {
+    "az": 111.0,
+    "mean_deg": -0.15
+   },
+   "open": {
+    "45": {
+     "az": 99.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.31,
+      "az": 102.3,
+      "dist_km": 38.1
+     },
+     "max_in_90": {
+      "deg": 0.31,
+      "az": 102.3,
+      "dist_km": 38.1
+     },
+     "max_in_own": {
+      "deg": 0.31,
+      "az": 102.3,
+      "dist_km": 38.1
+     }
+    },
+    "90": {
+     "az": 83.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.31,
+      "az": 102.3,
+      "dist_km": 38.1
+     },
+     "max_in_90": {
+      "deg": 0.31,
+      "az": 102.3,
+      "dist_km": 38.1
+     },
+     "max_in_own": {
+      "deg": 0.31,
+      "az": 102.3,
+      "dist_km": 38.1
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.8
+  },
+  "m012": {
+   "name": "富士山(剣ヶ峰)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.360737778,
+   "lon": 138.727373055,
+   "viewer_ele_m": 3770.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "saved_pkl",
+   "max": {
+    "deg": -0.38,
+    "az": 173.2,
+    "dist_km": 0.03
+   },
+   "window45_high": {
+    "az": 314.0,
+    "mean_deg": -1.04
+   },
+   "open": {
+    "45": {
+     "az": 329.0,
+     "fuji": false,
+     "rule": "富士山が視点",
+     "max_in_45": {
+      "deg": -0.81,
+      "az": 317.0,
+      "dist_km": 141.75
+     },
+     "max_in_90": {
+      "deg": -0.81,
+      "az": 317.0,
+      "dist_km": 141.75
+     },
+     "max_in_own": {
+      "deg": -0.81,
+      "az": 317.0,
+      "dist_km": 141.75
+     }
+    },
+    "90": {
+     "az": 339.0,
+     "fuji": false,
+     "rule": "富士山が視点",
+     "max_in_45": {
+      "deg": -0.81,
+      "az": 317.0,
+      "dist_km": 141.75
+     },
+     "max_in_90": {
+      "deg": -0.81,
+      "az": 317.0,
+      "dist_km": 141.75
+     },
+     "max_in_own": {
+      "deg": -0.81,
+      "az": 317.0,
+      "dist_km": 141.75
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 0.1
+  },
+  "m013": {
+   "name": "天上山(カチカチ山)",
+   "kind": "viewpoint",
+   "viewer_label": "名前のない展望地",
+   "lat": 35.5037561,
+   "lon": 138.7781998,
+   "viewer_ele_m": 1111.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 9.34,
+    "az": 196.1,
+    "dist_km": 15.9
+   },
+   "window45_high": {
+    "az": 100.0,
+    "mean_deg": 5.14
+   },
+   "open": {
+    "45": {
+     "az": 197.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 9.34,
+      "az": 196.1,
+      "dist_km": 15.9
+     },
+     "max_in_90": {
+      "deg": 9.34,
+      "az": 196.1,
+      "dist_km": 15.9
+     },
+     "max_in_own": {
+      "deg": 9.34,
+      "az": 196.1,
+      "dist_km": 15.9
+     }
+    },
+    "90": {
+     "az": 229.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 4.66,
+      "az": 206.5,
+      "dist_km": 14.65
+     },
+     "max_in_90": {
+      "deg": 9.34,
+      "az": 196.1,
+      "dist_km": 15.9
+     },
+     "max_in_own": {
+      "deg": 9.34,
+      "az": 196.1,
+      "dist_km": 15.9
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 23.7
+  },
+  "m014": {
+   "name": "三ツ峠山(開運山)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.549272333,
+   "lon": 138.809204361,
+   "viewer_ele_m": 1782.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 5.1,
+    "az": 199.6,
+    "dist_km": 21.55
+   },
+   "window45_high": {
+    "az": 207.0,
+    "mean_deg": 1.16
+   },
+   "open": {
+    "45": {
+     "az": 186.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 5.1,
+      "az": 199.6,
+      "dist_km": 21.55
+     },
+     "max_in_90": {
+      "deg": 5.1,
+      "az": 199.6,
+      "dist_km": 21.55
+     },
+     "max_in_own": {
+      "deg": 5.1,
+      "az": 199.6,
+      "dist_km": 21.55
+     }
+    },
+    "90": {
+     "az": 232.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.95,
+      "az": 209.5,
+      "dist_km": 20.0
+     },
+     "max_in_90": {
+      "deg": 5.1,
+      "az": 199.6,
+      "dist_km": 21.55
+     },
+     "max_in_own": {
+      "deg": 5.1,
+      "az": 199.6,
+      "dist_km": 21.55
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 20.1
+  },
+  "m015": {
+   "name": "黒岳(御坂山地)",
+   "kind": "viewpoint",
+   "viewer_label": "View of Mt. Fuji",
+   "lat": 35.5504662,
+   "lon": 138.7501689,
+   "viewer_ele_m": 1760.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 14.3,
+    "az": 332.7,
+    "dist_km": 0.07
+   },
+   "window45_high": {
+    "az": 338.0,
+    "mean_deg": 10.43
+   },
+   "open": {
+    "45": {
+     "az": 177.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 5.43,
+      "az": 185.2,
+      "dist_km": 20.55
+     },
+     "max_in_90": {
+      "deg": 5.43,
+      "az": 185.2,
+      "dist_km": 20.55
+     },
+     "max_in_own": {
+      "deg": 5.43,
+      "az": 185.2,
+      "dist_km": 20.55
+     }
+    },
+    "90": {
+     "az": 221.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.37,
+      "az": 231.4,
+      "dist_km": 24.0
+     },
+     "max_in_90": {
+      "deg": 5.43,
+      "az": 185.2,
+      "dist_km": 20.55
+     },
+     "max_in_own": {
+      "deg": 5.43,
+      "az": 185.2,
+      "dist_km": 20.55
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 21.4
+  },
+  "m016": {
+   "name": "石割山",
+   "kind": "viewpoint",
+   "viewer_label": "石割山",
+   "lat": 35.4504909,
+   "lon": 138.901359,
+   "viewer_ele_m": 1415.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 7.23,
+    "az": 237.3,
+    "dist_km": 18.0
+   },
+   "window45_high": {
+    "az": 242.0,
+    "mean_deg": 3.18
+   },
+   "open": {
+    "45": {
+     "az": 254.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 7.23,
+      "az": 237.3,
+      "dist_km": 18.0
+     },
+     "max_in_90": {
+      "deg": 7.23,
+      "az": 237.3,
+      "dist_km": 18.0
+     },
+     "max_in_own": {
+      "deg": 7.23,
+      "az": 237.3,
+      "dist_km": 18.0
+     }
+    },
+    "90": {
+     "az": 264.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 5.88,
+      "az": 241.5,
+      "dist_km": 17.85
+     },
+     "max_in_90": {
+      "deg": 7.23,
+      "az": 237.3,
+      "dist_km": 18.0
+     },
+     "max_in_own": {
+      "deg": 7.23,
+      "az": 237.3,
+      "dist_km": 18.0
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 21.6
+  },
+  "m017": {
+   "name": "鉄砲木ノ頭(明神山)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.4111,
+   "lon": 138.9178,
+   "viewer_ele_m": 1290.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 7.84,
+    "az": 252.4,
+    "dist_km": 17.45
+   },
+   "window45_high": {
+    "az": 256.0,
+    "mean_deg": 3.76
+   },
+   "open": {
+    "45": {
+     "az": 267.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 7.84,
+      "az": 252.4,
+      "dist_km": 17.45
+     },
+     "max_in_90": {
+      "deg": 7.84,
+      "az": 252.4,
+      "dist_km": 17.45
+     },
+     "max_in_own": {
+      "deg": 7.84,
+      "az": 252.4,
+      "dist_km": 17.45
+     }
+    },
+    "90": {
+     "az": 283.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 4.5,
+      "az": 260.5,
+      "dist_km": 17.05
+     },
+     "max_in_90": {
+      "deg": 7.84,
+      "az": 252.4,
+      "dist_km": 17.45
+     },
+     "max_in_own": {
+      "deg": 7.84,
+      "az": 252.4,
+      "dist_km": 17.45
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 23.6
+  },
+  "m018": {
+   "name": "杓子山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.4853,
+   "lon": 138.8661,
+   "viewer_ele_m": 1587.9,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 6.71,
+    "az": 223.1,
+    "dist_km": 18.1
+   },
+   "window45_high": {
+    "az": 226.0,
+    "mean_deg": 2.58
+   },
+   "open": {
+    "45": {
+     "az": 238.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 6.71,
+      "az": 223.1,
+      "dist_km": 18.1
+     },
+     "max_in_90": {
+      "deg": 6.71,
+      "az": 223.1,
+      "dist_km": 18.1
+     },
+     "max_in_own": {
+      "deg": 6.71,
+      "az": 223.1,
+      "dist_km": 18.1
+     }
+    },
+    "90": {
+     "az": 256.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.0,
+      "az": 233.6,
+      "dist_km": 18.0
+     },
+     "max_in_90": {
+      "deg": 6.71,
+      "az": 223.1,
+      "dist_km": 18.1
+     },
+     "max_in_own": {
+      "deg": 6.71,
+      "az": 223.1,
+      "dist_km": 18.1
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 20.0
+  },
+  "m019": {
+   "name": "竜ヶ岳(本栖湖)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.4468,
+   "lon": 138.5834,
+   "viewer_ele_m": 1483.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 7.98,
+    "az": 124.0,
+    "dist_km": 15.95
+   },
+   "window45_high": {
+    "az": 237.0,
+    "mean_deg": 3.91
+   },
+   "open": {
+    "45": {
+     "az": 136.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 7.98,
+      "az": 124.0,
+      "dist_km": 15.95
+     },
+     "max_in_90": {
+      "deg": 7.98,
+      "az": 124.0,
+      "dist_km": 15.95
+     },
+     "max_in_own": {
+      "deg": 7.98,
+      "az": 124.0,
+      "dist_km": 15.95
+     }
+    },
+    "90": {
+     "az": 117.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 7.98,
+      "az": 124.0,
+      "dist_km": 15.95
+     },
+     "max_in_90": {
+      "deg": 7.98,
+      "az": 124.0,
+      "dist_km": 15.95
+     },
+     "max_in_own": {
+      "deg": 7.98,
+      "az": 124.0,
+      "dist_km": 15.95
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 21.3
+  },
+  "m020": {
+   "name": "毛無山(天子山地)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.415833055,
+   "lon": 138.543888056,
+   "viewer_ele_m": 1961.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 5.7,
+    "az": 110.2,
+    "dist_km": 17.7
+   },
+   "window45_high": {
+    "az": 101.0,
+    "mean_deg": 1.32
+   },
+   "open": {
+    "45": {
+     "az": 99.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 5.7,
+      "az": 110.2,
+      "dist_km": 17.7
+     },
+     "max_in_90": {
+      "deg": 5.7,
+      "az": 110.2,
+      "dist_km": 17.7
+     },
+     "max_in_own": {
+      "deg": 5.7,
+      "az": 110.2,
+      "dist_km": 17.7
+     }
+    },
+    "90": {
+     "az": 114.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 5.7,
+      "az": 110.2,
+      "dist_km": 17.7
+     },
+     "max_in_90": {
+      "deg": 5.7,
+      "az": 110.2,
+      "dist_km": 17.7
+     },
+     "max_in_own": {
+      "deg": 5.7,
+      "az": 110.2,
+      "dist_km": 17.7
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 21.1
+  },
+  "m021": {
+   "name": "越前岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.23805742,
+   "lon": 138.7940161,
+   "viewer_ele_m": 1501.9,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 8.55,
+    "az": 336.1,
+    "dist_km": 14.9
+   },
+   "window45_high": {
+    "az": 336.0,
+    "mean_deg": 3.76
+   },
+   "open": {
+    "45": {
+     "az": 320.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 8.55,
+      "az": 336.1,
+      "dist_km": 14.9
+     },
+     "max_in_90": {
+      "deg": 8.55,
+      "az": 336.1,
+      "dist_km": 14.9
+     },
+     "max_in_own": {
+      "deg": 8.55,
+      "az": 336.1,
+      "dist_km": 14.9
+     }
+    },
+    "90": {
+     "az": 331.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 8.55,
+      "az": 336.1,
+      "dist_km": 14.9
+     },
+     "max_in_90": {
+      "deg": 8.55,
+      "az": 336.1,
+      "dist_km": 14.9
+     },
+     "max_in_own": {
+      "deg": 8.55,
+      "az": 336.1,
+      "dist_km": 14.9
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 21.0
+  },
+  "m022": {
+   "name": "塔ノ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.454058611,
+   "lon": 139.163312777,
+   "viewer_ele_m": 1490.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 3.03,
+    "az": 256.2,
+    "dist_km": 40.5
+   },
+   "window45_high": {
+    "az": 341.0,
+    "mean_deg": 1.3
+   },
+   "open": {
+    "45": {
+     "az": 272.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 3.03,
+      "az": 256.2,
+      "dist_km": 40.5
+     },
+     "max_in_90": {
+      "deg": 3.03,
+      "az": 256.2,
+      "dist_km": 40.5
+     },
+     "max_in_own": {
+      "deg": 3.03,
+      "az": 256.2,
+      "dist_km": 40.5
+     }
+    },
+    "90": {
+     "az": 288.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.9,
+      "az": 296.6,
+      "dist_km": 6.15
+     },
+     "max_in_90": {
+      "deg": 3.03,
+      "az": 256.2,
+      "dist_km": 40.5
+     },
+     "max_in_own": {
+      "deg": 3.03,
+      "az": 256.2,
+      "dist_km": 40.5
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 24.1
+  },
+  "m023": {
+   "name": "丹沢山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.474293111,
+   "lon": 139.162679917,
+   "viewer_ele_m": 1565.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.86,
+    "az": 252.4,
+    "dist_km": 41.4
+   },
+   "window45_high": {
+    "az": 294.0,
+    "mean_deg": 1.3
+   },
+   "open": {
+    "45": {
+     "az": 263.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.86,
+      "az": 252.4,
+      "dist_km": 41.4
+     },
+     "max_in_90": {
+      "deg": 2.86,
+      "az": 252.4,
+      "dist_km": 41.4
+     },
+     "max_in_own": {
+      "deg": 2.86,
+      "az": 252.4,
+      "dist_km": 41.4
+     }
+    },
+    "90": {
+     "az": 282.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.57,
+      "az": 289.0,
+      "dist_km": 0.97
+     },
+     "max_in_90": {
+      "deg": 2.86,
+      "az": 252.4,
+      "dist_km": 41.4
+     },
+     "max_in_own": {
+      "deg": 2.86,
+      "az": 252.4,
+      "dist_km": 41.4
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 20.2
+  },
+  "m024": {
+   "name": "蛭ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.4862786,
+   "lon": 139.138864746,
+   "viewer_ele_m": 1672.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.83,
+    "az": 249.5,
+    "dist_km": 39.15
+   },
+   "window45_high": {
+    "az": 266.0,
+    "mean_deg": 0.7
+   },
+   "open": {
+    "45": {
+     "az": 267.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.83,
+      "az": 249.5,
+      "dist_km": 39.15
+     },
+     "max_in_90": {
+      "deg": 2.83,
+      "az": 249.5,
+      "dist_km": 39.15
+     },
+     "max_in_own": {
+      "deg": 2.83,
+      "az": 249.5,
+      "dist_km": 39.15
+     }
+    },
+    "90": {
+     "az": 281.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.69,
+      "az": 282.4,
+      "dist_km": 84.15
+     },
+     "max_in_90": {
+      "deg": 2.83,
+      "az": 249.5,
+      "dist_km": 39.15
+     },
+     "max_in_own": {
+      "deg": 2.83,
+      "az": 249.5,
+      "dist_km": 39.15
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 32.8
+  },
+  "m025": {
+   "name": "檜洞丸",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.4789,
+   "lon": 139.1028,
+   "viewer_ele_m": 1599.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 3.24,
+    "az": 249.8,
+    "dist_km": 36.0
+   },
+   "window45_high": {
+    "az": 264.0,
+    "mean_deg": 0.88
+   },
+   "open": {
+    "45": {
+     "az": 267.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 3.24,
+      "az": 249.8,
+      "dist_km": 36.0
+     },
+     "max_in_90": {
+      "deg": 3.24,
+      "az": 249.8,
+      "dist_km": 36.0
+     },
+     "max_in_own": {
+      "deg": 3.24,
+      "az": 249.8,
+      "dist_km": 36.0
+     }
+    },
+    "90": {
+     "az": 283.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.78,
+      "az": 283.4,
+      "dist_km": 81.15
+     },
+     "max_in_90": {
+      "deg": 3.24,
+      "az": 249.8,
+      "dist_km": 36.0
+     },
+     "max_in_own": {
+      "deg": 3.24,
+      "az": 249.8,
+      "dist_km": 36.0
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 28.4
+  },
+  "m026": {
+   "name": "鍋割山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.4439,
+   "lon": 139.1414,
+   "viewer_ele_m": 1271.0,
+   "osm_source": "viewpoints_m026.json",
+   "parts_source": "saved_pkl",
+   "max": {
+    "deg": 5.45,
+    "az": 60.3,
+    "dist_km": 2.28
+   },
+   "window45_high": {
+    "az": 17.0,
+    "mean_deg": 3.88
+   },
+   "open": {
+    "45": {
+     "az": 273.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 3.53,
+      "az": 256.4,
+      "dist_km": 37.95
+     },
+     "max_in_90": {
+      "deg": 3.53,
+      "az": 256.4,
+      "dist_km": 37.95
+     },
+     "max_in_own": {
+      "deg": 3.53,
+      "az": 256.4,
+      "dist_km": 37.95
+     }
+    },
+    "90": {
+     "az": 286.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.84,
+      "az": 306.2,
+      "dist_km": 4.15
+     },
+     "max_in_90": {
+      "deg": 3.53,
+      "az": 256.4,
+      "dist_km": 37.95
+     },
+     "max_in_own": {
+      "deg": 3.53,
+      "az": 256.4,
+      "dist_km": 37.95
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 0.1
+  },
+  "m027": {
+   "name": "大山(伊勢原)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.440835278,
+   "lon": 139.2311575,
+   "viewer_ele_m": 1251.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.89,
+    "az": 259.1,
+    "dist_km": 46.5
+   },
+   "window45_high": {
+    "az": 280.0,
+    "mean_deg": 1.43
+   },
+   "open": {
+    "45": {
+     "az": 267.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.89,
+      "az": 259.1,
+      "dist_km": 46.5
+     },
+     "max_in_90": {
+      "deg": 2.89,
+      "az": 259.1,
+      "dist_km": 46.5
+     },
+     "max_in_own": {
+      "deg": 2.89,
+      "az": 259.1,
+      "dist_km": 46.5
+     }
+    },
+    "90": {
+     "az": 291.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.44,
+      "az": 299.5,
+      "dist_km": 8.2
+     },
+     "max_in_90": {
+      "deg": 2.89,
+      "az": 259.1,
+      "dist_km": 46.5
+     },
+     "max_in_own": {
+      "deg": 2.89,
+      "az": 259.1,
+      "dist_km": 46.5
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 31.2
+  },
+  "m028": {
+   "name": "雲取山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.855507944,
+   "lon": 138.943913472,
+   "viewer_ele_m": 2012.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.49,
+    "az": 199.7,
+    "dist_km": 57.75
+   },
+   "window45_high": {
+    "az": 272.0,
+    "mean_deg": 0.62
+   },
+   "open": {
+    "45": {
+     "az": 217.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.49,
+      "az": 199.7,
+      "dist_km": 57.75
+     },
+     "max_in_90": {
+      "deg": 1.49,
+      "az": 199.7,
+      "dist_km": 57.75
+     },
+     "max_in_own": {
+      "deg": 1.49,
+      "az": 199.7,
+      "dist_km": 57.75
+     }
+    },
+    "90": {
+     "az": 219.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.49,
+      "az": 199.7,
+      "dist_km": 57.75
+     },
+     "max_in_90": {
+      "deg": 1.49,
+      "az": 199.7,
+      "dist_km": 57.75
+     },
+     "max_in_own": {
+      "deg": 1.49,
+      "az": 199.7,
+      "dist_km": 57.75
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 29.9
+  },
+  "m029": {
+   "name": "高尾山",
+   "kind": "viewpoint",
+   "viewer_label": "高尾山　大見晴園地",
+   "lat": 35.6245849,
+   "lon": 139.2431553,
+   "viewer_ele_m": 590.5,
+   "osm_source": "viewpoints_m029.json",
+   "parts_source": "saved_pkl",
+   "max": {
+    "deg": 3.59,
+    "az": 32.8,
+    "dist_km": 0.07
+   },
+   "window45_high": {
+    "az": 21.0,
+    "mean_deg": 2.78
+   },
+   "open": {
+    "45": {
+     "az": 251.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 3.07,
+      "az": 238.5,
+      "dist_km": 54.6
+     },
+     "max_in_90": {
+      "deg": 3.33,
+      "az": 211.5,
+      "dist_km": 18.05
+     },
+     "max_in_own": {
+      "deg": 3.07,
+      "az": 238.5,
+      "dist_km": 54.6
+     }
+    },
+    "90": {
+     "az": 272.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.16,
+      "az": 286.1,
+      "dist_km": 2.05
+     },
+     "max_in_90": {
+      "deg": 3.07,
+      "az": 238.5,
+      "dist_km": 54.6
+     },
+     "max_in_own": {
+      "deg": 3.07,
+      "az": 238.5,
+      "dist_km": 54.6
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 0.1
+  },
+  "m030": {
+   "name": "陣馬山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.652176667,
+   "lon": 139.166545833,
+   "viewer_ele_m": 853.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 3.16,
+    "az": 311.6,
+    "dist_km": 2.8
+   },
+   "window45_high": {
+    "az": 299.0,
+    "mean_deg": 1.97
+   },
+   "open": {
+    "45": {
+     "az": 249.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 3.05,
+      "az": 231.4,
+      "dist_km": 50.7
+     },
+     "max_in_90": {
+      "deg": 3.05,
+      "az": 231.4,
+      "dist_km": 50.7
+     },
+     "max_in_own": {
+      "deg": 3.05,
+      "az": 231.4,
+      "dist_km": 50.7
+     }
+    },
+    "90": {
+     "az": 260.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.16,
+      "az": 278.4,
+      "dist_km": 28.0
+     },
+     "max_in_90": {
+      "deg": 3.05,
+      "az": 231.4,
+      "dist_km": 50.7
+     },
+     "max_in_own": {
+      "deg": 3.05,
+      "az": 231.4,
+      "dist_km": 50.7
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 34.3
+  },
+  "m031": {
+   "name": "御岳山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.7829,
+   "lon": 139.1495,
+   "viewer_ele_m": 927.1,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 10.61,
+    "az": 243.4,
+    "dist_km": 0.76
+   },
+   "window45_high": {
+    "az": 232.0,
+    "mean_deg": 6.79
+   },
+   "open": {
+    "45": {
+     "az": 4.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 1.83,
+      "az": 341.8,
+      "dist_km": 7.9
+     },
+     "max_in_90": {
+      "deg": 2.79,
+      "az": 333.2,
+      "dist_km": 8.45
+     },
+     "max_in_own": {
+      "deg": 1.83,
+      "az": 341.8,
+      "dist_km": 7.9
+     }
+    },
+    "90": {
+     "az": 16.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.37,
+      "az": 10.1,
+      "dist_km": 114.75
+     },
+     "max_in_90": {
+      "deg": 2.79,
+      "az": 333.2,
+      "dist_km": 8.45
+     },
+     "max_in_own": {
+      "deg": 2.79,
+      "az": 333.2,
+      "dist_km": 8.45
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 35.6
+  },
+  "m032": {
+   "name": "棒ノ折山(棒ノ嶺)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.85861,
+   "lon": 139.155,
+   "viewer_ele_m": 966.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 5.05,
+    "az": 258.6,
+    "dist_km": 4.0
+   },
+   "window45_high": {
+    "az": 270.0,
+    "mean_deg": 3.85
+   },
+   "open": {
+    "45": {
+     "az": 201.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.11,
+      "az": 215.2,
+      "dist_km": 66.9
+     },
+     "max_in_90": {
+      "deg": 2.94,
+      "az": 241.1,
+      "dist_km": 3.3
+     },
+     "max_in_own": {
+      "deg": 2.11,
+      "az": 215.2,
+      "dist_km": 66.9
+     }
+    },
+    "90": {
+     "az": 226.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 3.33,
+      "az": 248.1,
+      "dist_km": 3.45
+     },
+     "max_in_90": {
+      "deg": 5.05,
+      "az": 258.6,
+      "dist_km": 4.0
+     },
+     "max_in_own": {
+      "deg": 5.05,
+      "az": 258.6,
+      "dist_km": 4.0
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 34.1
+  },
+  "m033": {
+   "name": "笠取山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.8653,
+   "lon": 138.8197,
+   "viewer_ele_m": 1938.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 16.29,
+    "az": 75.1,
+    "dist_km": 0.03
+   },
+   "window45_high": {
+    "az": 69.0,
+    "mean_deg": 13.56
+   },
+   "open": {
+    "45": {
+     "az": 182.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.61,
+      "az": 188.4,
+      "dist_km": 56.1
+     },
+     "max_in_90": {
+      "deg": 1.61,
+      "az": 188.4,
+      "dist_km": 56.1
+     },
+     "max_in_own": {
+      "deg": 1.61,
+      "az": 188.4,
+      "dist_km": 56.1
+     }
+    },
+    "90": {
+     "az": 209.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.61,
+      "az": 188.4,
+      "dist_km": 56.1
+     },
+     "max_in_90": {
+      "deg": 1.61,
+      "az": 188.4,
+      "dist_km": 56.1
+     },
+     "max_in_own": {
+      "deg": 1.61,
+      "az": 188.4,
+      "dist_km": 56.1
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 34.6
+  },
+  "m034": {
+   "name": "燧ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.955102222,
+   "lon": 139.285333611,
+   "viewer_ele_m": 2352.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.55,
+    "az": 155.2,
+    "dist_km": 19.15
+   },
+   "window45_high": {
+    "az": 145.0,
+    "mean_deg": -0.31
+   },
+   "open": {
+    "45": {
+     "az": 212.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.23,
+      "az": 228.3,
+      "dist_km": 91.35
+     },
+     "max_in_90": {
+      "deg": -0.23,
+      "az": 228.3,
+      "dist_km": 91.35
+     },
+     "max_in_own": {
+      "deg": -0.23,
+      "az": 228.3,
+      "dist_km": 91.35
+     }
+    },
+    "90": {
+     "az": 227.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.23,
+      "az": 228.3,
+      "dist_km": 91.35
+     },
+     "max_in_90": {
+      "deg": -0.23,
+      "az": 228.3,
+      "dist_km": 91.35
+     },
+     "max_in_own": {
+      "deg": -0.23,
+      "az": 228.3,
+      "dist_km": 91.35
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 25.8
+  },
+  "m035": {
+   "name": "至仏山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.903473667,
+   "lon": 139.173247833,
+   "viewer_ele_m": 2224.7,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.82,
+    "az": 122.9,
+    "dist_km": 21.45
+   },
+   "window45_high": {
+    "az": 117.0,
+    "mean_deg": -0.13
+   },
+   "open": {
+    "45": {
+     "az": 211.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.1,
+      "az": 226.6,
+      "dist_km": 80.25
+     },
+     "max_in_90": {
+      "deg": -0.1,
+      "az": 226.6,
+      "dist_km": 80.25
+     },
+     "max_in_own": {
+      "deg": -0.1,
+      "az": 226.6,
+      "dist_km": 80.25
+     }
+    },
+    "90": {
+     "az": 227.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.1,
+      "az": 226.6,
+      "dist_km": 80.25
+     },
+     "max_in_90": {
+      "deg": -0.1,
+      "az": 226.6,
+      "dist_km": 80.25
+     },
+     "max_in_own": {
+      "deg": -0.1,
+      "az": 226.6,
+      "dist_km": 80.25
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 19.6
+  },
+  "m036": {
+   "name": "燕岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.406817111,
+   "lon": 137.712755889,
+   "viewer_ele_m": 2761.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.41,
+    "az": 218.8,
+    "dist_km": 9.25
+   },
+   "window45_high": {
+    "az": 200.0,
+    "mean_deg": 0.96
+   },
+   "open": {
+    "45": {
+     "az": 140.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.13,
+      "az": 149.7,
+      "dist_km": 94.05
+     },
+     "max_in_90": {
+      "deg": 0.75,
+      "az": 185.0,
+      "dist_km": 5.2
+     },
+     "max_in_own": {
+      "deg": -0.13,
+      "az": 149.7,
+      "dist_km": 94.05
+     }
+    },
+    "90": {
+     "az": 115.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.21,
+      "az": 129.2,
+      "dist_km": 76.35
+     },
+     "max_in_90": {
+      "deg": -0.13,
+      "az": 149.7,
+      "dist_km": 94.05
+     },
+     "max_in_own": {
+      "deg": -0.13,
+      "az": 149.7,
+      "dist_km": 94.05
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.9
+  },
+  "m037": {
+   "name": "槍ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.342024261,
+   "lon": 137.647643268,
+   "viewer_ele_m": 3178.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": -0.1,
+    "az": 179.6,
+    "dist_km": 5.85
+   },
+   "window45_high": {
+    "az": 162.0,
+    "mean_deg": -0.71
+   },
+   "open": {
+    "45": {
+     "az": 135.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.36,
+      "az": 137.9,
+      "dist_km": 145.95
+     },
+     "max_in_90": {
+      "deg": -0.1,
+      "az": 179.6,
+      "dist_km": 5.85
+     },
+     "max_in_own": {
+      "deg": -0.36,
+      "az": 137.9,
+      "dist_km": 145.95
+     }
+    },
+    "90": {
+     "az": 108.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.54,
+      "az": 122.3,
+      "dist_km": 76.95
+     },
+     "max_in_90": {
+      "deg": -0.36,
+      "az": 137.9,
+      "dist_km": 145.95
+     },
+     "max_in_own": {
+      "deg": -0.36,
+      "az": 137.9,
+      "dist_km": 145.95
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 16.1
+  },
+  "m038": {
+   "name": "常念岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.325523889,
+   "lon": 137.727591666,
+   "viewer_ele_m": 2854.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.26,
+    "az": 284.3,
+    "dist_km": 7.4
+   },
+   "window45_high": {
+    "az": 262.0,
+    "mean_deg": 0.97
+   },
+   "open": {
+    "45": {
+     "az": 138.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.13,
+      "az": 147.4,
+      "dist_km": 85.65
+     },
+     "max_in_90": {
+      "deg": -0.13,
+      "az": 147.4,
+      "dist_km": 85.65
+     },
+     "max_in_own": {
+      "deg": -0.13,
+      "az": 147.4,
+      "dist_km": 85.65
+     }
+    },
+    "90": {
+     "az": 106.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.26,
+      "az": 124.1,
+      "dist_km": 69.9
+     },
+     "max_in_90": {
+      "deg": -0.13,
+      "az": 147.4,
+      "dist_km": 85.65
+     },
+     "max_in_own": {
+      "deg": -0.13,
+      "az": 147.4,
+      "dist_km": 85.65
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.0
+  },
+  "m039": {
+   "name": "唐松岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.687233778,
+   "lon": 137.754685444,
+   "viewer_ele_m": 2688.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.27,
+    "az": 0.5,
+    "dist_km": 4.9
+   },
+   "window45_high": {
+    "az": 359.0,
+    "mean_deg": 0.62
+   },
+   "open": {
+    "45": {
+     "az": 148.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.26,
+      "az": 159.7,
+      "dist_km": 123.45
+     },
+     "max_in_90": {
+      "deg": 1.74,
+      "az": 182.5,
+      "dist_km": 3.25
+     },
+     "max_in_own": {
+      "deg": -0.26,
+      "az": 159.7,
+      "dist_km": 123.45
+     }
+    },
+    "90": {
+     "az": 122.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.32,
+      "az": 144.4,
+      "dist_km": 95.55
+     },
+     "max_in_90": {
+      "deg": -0.26,
+      "az": 159.7,
+      "dist_km": 123.45
+     },
+     "max_in_own": {
+      "deg": -0.26,
+      "az": 159.7,
+      "dist_km": 123.45
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.5
+  },
+  "m040": {
+   "name": "西穂高岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.278993528,
+   "lon": 137.629062139,
+   "viewer_ele_m": 2904.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 8.78,
+    "az": 53.6,
+    "dist_km": 1.63
+   },
+   "window45_high": {
+    "az": 52.0,
+    "mean_deg": 4.51
+   },
+   "open": {
+    "45": {
+     "az": 144.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.18,
+      "az": 142.4,
+      "dist_km": 88.65
+     },
+     "max_in_90": {
+      "deg": 0.45,
+      "az": 99.7,
+      "dist_km": 2.84
+     },
+     "max_in_own": {
+      "deg": -0.18,
+      "az": 142.4,
+      "dist_km": 88.65
+     }
+    },
+    "90": {
+     "az": 155.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.18,
+      "az": 142.4,
+      "dist_km": 88.65
+     },
+     "max_in_90": {
+      "deg": 0.18,
+      "az": 199.5,
+      "dist_km": 20.35
+     },
+     "max_in_own": {
+      "deg": 0.18,
+      "az": 199.5,
+      "dist_km": 20.35
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.5
+  },
+  "m041": {
+   "name": "乗鞍岳(剣ヶ峰)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.106486667,
+   "lon": 137.553633583,
+   "viewer_ele_m": 3023.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.29,
+    "az": 22.6,
+    "dist_km": 22.0
+   },
+   "window45_high": {
+    "az": 16.0,
+    "mean_deg": -0.53
+   },
+   "open": {
+    "45": {
+     "az": 126.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.22,
+      "az": 127.7,
+      "dist_km": 134.55
+     },
+     "max_in_90": {
+      "deg": -0.22,
+      "az": 127.7,
+      "dist_km": 134.55
+     },
+     "max_in_own": {
+      "deg": -0.22,
+      "az": 127.7,
+      "dist_km": 134.55
+     }
+    },
+    "90": {
+     "az": 101.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.35,
+      "az": 122.0,
+      "dist_km": 72.75
+     },
+     "max_in_90": {
+      "deg": -0.22,
+      "az": 127.7,
+      "dist_km": 134.55
+     },
+     "max_in_own": {
+      "deg": -0.22,
+      "az": 127.7,
+      "dist_km": 134.55
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 17.2
+  },
+  "m042": {
+   "name": "美ヶ原(王ヶ頭)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.225796333,
+   "lon": 138.107445083,
+   "viewer_ele_m": 2033.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.37,
+    "az": 279.8,
+    "dist_km": 41.85
+   },
+   "window45_high": {
+    "az": 297.0,
+    "mean_deg": 0.73
+   },
+   "open": {
+    "45": {
+     "az": 161.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.16,
+      "az": 140.1,
+      "dist_km": 36.9
+     },
+     "max_in_90": {
+      "deg": 1.23,
+      "az": 128.8,
+      "dist_km": 21.6
+     },
+     "max_in_own": {
+      "deg": 1.16,
+      "az": 140.1,
+      "dist_km": 36.9
+     }
+    },
+    "90": {
+     "az": 166.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.82,
+      "az": 143.5,
+      "dist_km": 38.1
+     },
+     "max_in_90": {
+      "deg": 1.23,
+      "az": 128.8,
+      "dist_km": 21.6
+     },
+     "max_in_own": {
+      "deg": 1.23,
+      "az": 128.8,
+      "dist_km": 21.6
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 19.2
+  },
+  "m043": {
+   "name": "霧ヶ峰(車山)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.102893667,
+   "lon": 138.196669472,
+   "viewer_ele_m": 1923.7,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 3.9,
+    "az": 89.3,
+    "dist_km": 8.75
+   },
+   "window45_high": {
+    "az": 105.0,
+    "mean_deg": 2.13
+   },
+   "open": {
+    "45": {
+     "az": 166.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.35,
+      "az": 174.6,
+      "dist_km": 38.55
+     },
+     "max_in_90": {
+      "deg": 2.46,
+      "az": 133.1,
+      "dist_km": 21.4
+     },
+     "max_in_own": {
+      "deg": 1.35,
+      "az": 174.6,
+      "dist_km": 38.55
+     }
+    },
+    "90": {
+     "az": 176.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.35,
+      "az": 174.6,
+      "dist_km": 38.55
+     },
+     "max_in_90": {
+      "deg": 2.46,
+      "az": 133.1,
+      "dist_km": 21.4
+     },
+     "max_in_own": {
+      "deg": 2.46,
+      "az": 133.1,
+      "dist_km": 21.4
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 19.4
+  },
+  "m044": {
+   "name": "北横岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.0336,
+   "lon": 138.3568,
+   "viewer_ele_m": 2491.8,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 5.41,
+    "az": 171.3,
+    "dist_km": 1.54
+   },
+   "window45_high": {
+    "az": 173.0,
+    "mean_deg": 3.32
+   },
+   "open": {
+    "45": {
+     "az": 304.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.71,
+      "az": 281.5,
+      "dist_km": 0.03
+     },
+     "max_in_90": {
+      "deg": 2.32,
+      "az": 267.3,
+      "dist_km": 0.03
+     },
+     "max_in_own": {
+      "deg": 0.71,
+      "az": 281.5,
+      "dist_km": 0.03
+     }
+    },
+    "90": {
+     "az": 7.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.09,
+      "az": 19.7,
+      "dist_km": 44.1
+     },
+     "max_in_90": {
+      "deg": 0.18,
+      "az": 324.4,
+      "dist_km": 9.6
+     },
+     "max_in_own": {
+      "deg": 0.18,
+      "az": 324.4,
+      "dist_km": 9.6
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 19.3
+  },
+  "m045": {
+   "name": "甲斐駒ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.758008889,
+   "lon": 138.236687778,
+   "viewer_ele_m": 2962.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.19,
+    "az": 178.9,
+    "dist_km": 9.25
+   },
+   "window45_high": {
+    "az": 188.0,
+    "mean_deg": -0.47
+   },
+   "open": {
+    "45": {
+     "az": 128.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.47,
+      "az": 134.7,
+      "dist_km": 62.55
+     },
+     "max_in_90": {
+      "deg": 0.47,
+      "az": 134.7,
+      "dist_km": 62.55
+     },
+     "max_in_own": {
+      "deg": 0.47,
+      "az": 134.7,
+      "dist_km": 62.55
+     }
+    },
+    "90": {
+     "az": 103.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -1.11,
+      "az": 81.0,
+      "dist_km": 59.85
+     },
+     "max_in_90": {
+      "deg": 0.47,
+      "az": 134.7,
+      "dist_km": 62.55
+     },
+     "max_in_own": {
+      "deg": 0.47,
+      "az": 134.7,
+      "dist_km": 62.55
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 19.1
+  },
+  "m046": {
+   "name": "北岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.674313889,
+   "lon": 138.238827778,
+   "viewer_ele_m": 3186.8,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 4.65,
+    "az": 6.2,
+    "dist_km": 0.03
+   },
+   "window45_high": {
+    "az": 0.0,
+    "mean_deg": 2.01
+   },
+   "open": {
+    "45": {
+     "az": 123.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.34,
+      "az": 128.1,
+      "dist_km": 56.25
+     },
+     "max_in_90": {
+      "deg": 0.34,
+      "az": 128.1,
+      "dist_km": 56.25
+     },
+     "max_in_own": {
+      "deg": 0.34,
+      "az": 128.1,
+      "dist_km": 56.25
+     }
+    },
+    "90": {
+     "az": 97.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -1.4,
+      "az": 104.1,
+      "dist_km": 84.15
+     },
+     "max_in_90": {
+      "deg": 0.34,
+      "az": 128.1,
+      "dist_km": 56.25
+     },
+     "max_in_own": {
+      "deg": 0.34,
+      "az": 128.1,
+      "dist_km": 56.25
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 17.0
+  },
+  "m047": {
+   "name": "仙丈ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.720068611,
+   "lon": 138.183580528,
+   "viewer_ele_m": 3030.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.03,
+    "az": 135.6,
+    "dist_km": 7.1
+   },
+   "window45_high": {
+    "az": 147.0,
+    "mean_deg": -0.38
+   },
+   "open": {
+    "45": {
+     "az": 121.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.03,
+      "az": 135.6,
+      "dist_km": 7.1
+     },
+     "max_in_90": {
+      "deg": 1.03,
+      "az": 135.6,
+      "dist_km": 7.1
+     },
+     "max_in_own": {
+      "deg": 1.03,
+      "az": 135.6,
+      "dist_km": 7.1
+     }
+    },
+    "90": {
+     "az": 101.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -1.11,
+      "az": 100.6,
+      "dist_km": 11.1
+     },
+     "max_in_90": {
+      "deg": 1.03,
+      "az": 135.6,
+      "dist_km": 7.1
+     },
+     "max_in_own": {
+      "deg": 1.03,
+      "az": 135.6,
+      "dist_km": 7.1
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 27.9
+  },
+  "m048": {
+   "name": "入笠山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.896322694,
+   "lon": 138.171602778,
+   "viewer_ele_m": 1953.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 3.37,
+    "az": 159.1,
+    "dist_km": 16.45
+   },
+   "window45_high": {
+    "az": 170.0,
+    "mean_deg": 1.93
+   },
+   "open": {
+    "45": {
+     "az": 156.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 3.37,
+      "az": 159.1,
+      "dist_km": 16.45
+     },
+     "max_in_90": {
+      "deg": 3.37,
+      "az": 159.1,
+      "dist_km": 16.45
+     },
+     "max_in_own": {
+      "deg": 3.37,
+      "az": 159.1,
+      "dist_km": 16.45
+     }
+    },
+    "90": {
+     "az": 133.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.92,
+      "az": 151.0,
+      "dist_km": 24.75
+     },
+     "max_in_90": {
+      "deg": 3.37,
+      "az": 159.1,
+      "dist_km": 16.45
+     },
+     "max_in_own": {
+      "deg": 3.37,
+      "az": 159.1,
+      "dist_km": 16.45
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 31.6
+  },
+  "m049": {
+   "name": "蓼科山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.103729472,
+   "lon": 138.295071389,
+   "viewer_ele_m": 2530.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.15,
+    "az": 155.3,
+    "dist_km": 16.2
+   },
+   "window45_high": {
+    "az": 170.0,
+    "mean_deg": 0.04
+   },
+   "open": {
+    "45": {
+     "az": 33.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.13,
+      "az": 31.2,
+      "dist_km": 39.3
+     },
+     "max_in_90": {
+      "deg": -0.13,
+      "az": 31.2,
+      "dist_km": 39.3
+     },
+     "max_in_own": {
+      "deg": -0.13,
+      "az": 31.2,
+      "dist_km": 39.3
+     }
+    },
+    "90": {
+     "az": 305.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.34,
+      "az": 289.7,
+      "dist_km": 61.65
+     },
+     "max_in_90": {
+      "deg": 0.34,
+      "az": 289.7,
+      "dist_km": 61.65
+     },
+     "max_in_own": {
+      "deg": 0.34,
+      "az": 289.7,
+      "dist_km": 61.65
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 29.6
+  },
+  "m050": {
+   "name": "金峰山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.871661496,
+   "lon": 138.625529758,
+   "viewer_ele_m": 2595.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.92,
+    "az": 170.8,
+    "dist_km": 57.6
+   },
+   "window45_high": {
+    "az": 243.0,
+    "mean_deg": 0.02
+   },
+   "open": {
+    "45": {
+     "az": 154.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.92,
+      "az": 170.8,
+      "dist_km": 57.6
+     },
+     "max_in_90": {
+      "deg": 0.92,
+      "az": 170.8,
+      "dist_km": 57.6
+     },
+     "max_in_own": {
+      "deg": 0.92,
+      "az": 170.8,
+      "dist_km": 57.6
+     }
+    },
+    "90": {
+     "az": 206.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.3,
+      "az": 224.3,
+      "dist_km": 57.45
+     },
+     "max_in_90": {
+      "deg": 0.92,
+      "az": 170.8,
+      "dist_km": 57.6
+     },
+     "max_in_own": {
+      "deg": 0.92,
+      "az": 170.8,
+      "dist_km": 57.6
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 31.7
+  },
+  "m051": {
+   "name": "瑞牆山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.893454722,
+   "lon": 138.5920875,
+   "viewer_ele_m": 2230.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 5.25,
+    "az": 129.3,
+    "dist_km": 3.85
+   },
+   "window45_high": {
+    "az": 122.0,
+    "mean_deg": 3.37
+   },
+   "open": {
+    "45": {
+     "az": 151.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 5.25,
+      "az": 129.3,
+      "dist_km": 3.85
+     },
+     "max_in_90": {
+      "deg": 5.25,
+      "az": 129.3,
+      "dist_km": 3.85
+     },
+     "max_in_own": {
+      "deg": 5.25,
+      "az": 129.3,
+      "dist_km": 3.85
+     }
+    },
+    "90": {
+     "az": 203.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.66,
+      "az": 220.4,
+      "dist_km": 57.15
+     },
+     "max_in_90": {
+      "deg": 1.2,
+      "az": 168.3,
+      "dist_km": 60.45
+     },
+     "max_in_own": {
+      "deg": 1.2,
+      "az": 168.3,
+      "dist_km": 60.45
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 33.5
+  },
+  "m052": {
+   "name": "赤城山(黒檜山)",
+   "kind": "viewpoint",
+   "viewer_label": "黒檜山好展望地",
+   "lat": 36.5619084,
+   "lon": 139.1937142,
+   "viewer_ele_m": 1815.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 7.18,
+    "az": 177.3,
+    "dist_km": 0.03
+   },
+   "window45_high": {
+    "az": 182.0,
+    "mean_deg": 5.85
+   },
+   "open": {
+    "45": {
+     "az": 211.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 7.1,
+      "az": 188.5,
+      "dist_km": 0.03
+     },
+     "max_in_90": {
+      "deg": 7.18,
+      "az": 177.3,
+      "dist_km": 0.03
+     },
+     "max_in_own": {
+      "deg": 7.1,
+      "az": 188.5,
+      "dist_km": 0.03
+     }
+    },
+    "90": {
+     "az": 233.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.59,
+      "az": 210.5,
+      "dist_km": 0.03
+     },
+     "max_in_90": {
+      "deg": 7.11,
+      "az": 188.0,
+      "dist_km": 0.03
+     },
+     "max_in_own": {
+      "deg": 7.11,
+      "az": 188.0,
+      "dist_km": 0.03
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 34.1
+  },
+  "m053": {
+   "name": "榛名山(掃部ヶ岳)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.477402222,
+   "lon": 138.850889167,
+   "viewer_ele_m": 1444.7,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.96,
+    "az": 254.9,
+    "dist_km": 30.45
+   },
+   "window45_high": {
+    "az": 319.0,
+    "mean_deg": 0.87
+   },
+   "open": {
+    "45": {
+     "az": 199.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.86,
+      "az": 217.6,
+      "dist_km": 70.95
+     },
+     "max_in_90": {
+      "deg": 0.86,
+      "az": 217.6,
+      "dist_km": 70.95
+     },
+     "max_in_own": {
+      "deg": 0.86,
+      "az": 217.6,
+      "dist_km": 70.95
+     }
+    },
+    "90": {
+     "az": 215.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.86,
+      "az": 217.6,
+      "dist_km": 70.95
+     },
+     "max_in_90": {
+      "deg": 1.96,
+      "az": 254.9,
+      "dist_km": 30.45
+     },
+     "max_in_own": {
+      "deg": 1.96,
+      "az": 254.9,
+      "dist_km": 30.45
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 34.8
+  },
+  "m054": {
+   "name": "妙義山(相馬岳)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.29864525,
+   "lon": 138.748851917,
+   "viewer_ele_m": 1099.9,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 3.45,
+    "az": 300.6,
+    "dist_km": 23.5
+   },
+   "window45_high": {
+    "az": 313.0,
+    "mean_deg": 1.68
+   },
+   "open": {
+    "45": {
+     "az": 32.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.77,
+      "az": 24.5,
+      "dist_km": 21.9
+     },
+     "max_in_90": {
+      "deg": 0.97,
+      "az": 354.1,
+      "dist_km": 49.05
+     },
+     "max_in_own": {
+      "deg": 0.77,
+      "az": 24.5,
+      "dist_km": 21.9
+     }
+    },
+    "90": {
+     "az": 234.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 1.84,
+      "az": 223.1,
+      "dist_km": 49.8
+     },
+     "max_in_90": {
+      "deg": 1.84,
+      "az": 223.1,
+      "dist_km": 49.8
+     },
+     "max_in_own": {
+      "deg": 1.84,
+      "az": 223.1,
+      "dist_km": 49.8
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 33.3
+  },
+  "m055": {
+   "name": "木曽御嶽山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.893013611,
+   "lon": 137.480439167,
+   "viewer_ele_m": 3063.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": -0.07,
+    "az": 18.8,
+    "dist_km": 46.5
+   },
+   "window45_high": {
+    "az": 122.0,
+    "mean_deg": -0.58
+   },
+   "open": {
+    "45": {
+     "az": 110.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.2,
+      "az": 117.2,
+      "dist_km": 127.05
+     },
+     "max_in_90": {
+      "deg": -0.2,
+      "az": 117.2,
+      "dist_km": 127.05
+     },
+     "max_in_own": {
+      "deg": -0.2,
+      "az": 117.2,
+      "dist_km": 127.05
+     }
+    },
+    "90": {
+     "az": 94.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.22,
+      "az": 112.0,
+      "dist_km": 72.75
+     },
+     "max_in_90": {
+      "deg": -0.2,
+      "az": 117.2,
+      "dist_km": 127.05
+     },
+     "max_in_own": {
+      "deg": -0.2,
+      "az": 117.2,
+      "dist_km": 127.05
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 28.0
+  },
+  "m056": {
+   "name": "日光白根山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.798601667,
+   "lon": 139.375921111,
+   "viewer_ele_m": 2571.8,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": -0.28,
+    "az": 200.2,
+    "dist_km": 170.25
+   },
+   "window45_high": {
+    "az": 247.0,
+    "mean_deg": -0.61
+   },
+   "open": {
+    "45": {
+     "az": 215.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.28,
+      "az": 200.2,
+      "dist_km": 170.25
+     },
+     "max_in_90": {
+      "deg": -0.28,
+      "az": 200.2,
+      "dist_km": 170.25
+     },
+     "max_in_own": {
+      "deg": -0.28,
+      "az": 200.2,
+      "dist_km": 170.25
+     }
+    },
+    "90": {
+     "az": 233.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.37,
+      "az": 240.5,
+      "dist_km": 87.75
+     },
+     "max_in_90": {
+      "deg": -0.28,
+      "az": 200.2,
+      "dist_km": 170.25
+     },
+     "max_in_own": {
+      "deg": -0.28,
+      "az": 200.2,
+      "dist_km": 170.25
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 27.6
+  },
+  "m057": {
+   "name": "筑波山(女体山)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.225358889,
+   "lon": 140.1069425,
+   "viewer_ele_m": 870.4,
+   "osm_source": "viewpoints_m057.json",
+   "parts_source": "saved_pkl",
+   "max": {
+    "deg": 1.74,
+    "az": 280.5,
+    "dist_km": 0.03
+   },
+   "window45_high": {
+    "az": 300.0,
+    "mean_deg": 0.88
+   },
+   "open": {
+    "45": {
+     "az": 249.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.43,
+      "az": 232.8,
+      "dist_km": 157.05
+     },
+     "max_in_90": {
+      "deg": 1.74,
+      "az": 280.5,
+      "dist_km": 0.03
+     },
+     "max_in_own": {
+      "deg": 0.43,
+      "az": 232.8,
+      "dist_km": 157.05
+     }
+    },
+    "90": {
+     "az": 265.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.74,
+      "az": 280.5,
+      "dist_km": 0.03
+     },
+     "max_in_90": {
+      "deg": 1.74,
+      "az": 280.5,
+      "dist_km": 0.03
+     },
+     "max_in_own": {
+      "deg": 1.74,
+      "az": 280.5,
+      "dist_km": 0.03
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 0.2
+  },
+  "m058": {
+   "name": "大菩薩嶺",
+   "kind": "viewpoint",
+   "viewer_label": "雷岩",
+   "lat": 35.7463133,
+   "lon": 138.8460136,
+   "viewer_ele_m": 2039.0,
+   "osm_source": "viewpoints_m058.json",
+   "parts_source": "saved_pkl",
+   "max": {
+    "deg": 3.2,
+    "az": 350.4,
+    "dist_km": 0.27
+   },
+   "window45_high": {
+    "az": 333.0,
+    "mean_deg": 1.16
+   },
+   "open": {
+    "45": {
+     "az": 186.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.05,
+      "az": 194.0,
+      "dist_km": 43.5
+     },
+     "max_in_90": {
+      "deg": 2.05,
+      "az": 194.0,
+      "dist_km": 43.5
+     },
+     "max_in_own": {
+      "deg": 2.05,
+      "az": 194.0,
+      "dist_km": 43.5
+     }
+    },
+    "90": {
+     "az": 229.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.68,
+      "az": 245.7,
+      "dist_km": 65.85
+     },
+     "max_in_90": {
+      "deg": 2.05,
+      "az": 194.0,
+      "dist_km": 43.5
+     },
+     "max_in_own": {
+      "deg": 2.05,
+      "az": 194.0,
+      "dist_km": 43.5
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 0.1
+  },
+  "m059": {
+   "name": "浅間山(前掛山)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.406526389,
+   "lon": 138.522963333,
+   "viewer_ele_m": 2566.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.14,
+    "az": 195.8,
+    "dist_km": 50.25
+   },
+   "window45_high": {
+    "az": 280.0,
+    "mean_deg": -0.21
+   },
+   "open": {
+    "45": {
+     "az": 182.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.14,
+      "az": 195.8,
+      "dist_km": 50.25
+     },
+     "max_in_90": {
+      "deg": 0.14,
+      "az": 195.8,
+      "dist_km": 50.25
+     },
+     "max_in_own": {
+      "deg": 0.14,
+      "az": 195.8,
+      "dist_km": 50.25
+     }
+    },
+    "90": {
+     "az": 206.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.14,
+      "az": 195.8,
+      "dist_km": 50.25
+     },
+     "max_in_90": {
+      "deg": 0.14,
+      "az": 195.8,
+      "dist_km": 50.25
+     },
+     "max_in_own": {
+      "deg": 0.14,
+      "az": 195.8,
+      "dist_km": 50.25
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 20.5
+  },
+  "m060": {
+   "name": "男体山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.764950632,
+   "lon": 139.490684435,
+   "viewer_ele_m": 2481.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.39,
+    "az": 290.1,
+    "dist_km": 10.9
+   },
+   "window45_high": {
+    "az": 269.0,
+    "mean_deg": -0.55
+   },
+   "open": {
+    "45": {
+     "az": 220.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.25,
+      "az": 204.0,
+      "dist_km": 169.95
+     },
+     "max_in_90": {
+      "deg": -0.25,
+      "az": 204.0,
+      "dist_km": 169.95
+     },
+     "max_in_own": {
+      "deg": -0.25,
+      "az": 204.0,
+      "dist_km": 169.95
+     }
+    },
+    "90": {
+     "az": 236.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.33,
+      "az": 245.5,
+      "dist_km": 95.25
+     },
+     "max_in_90": {
+      "deg": -0.25,
+      "az": 204.0,
+      "dist_km": 169.95
+     },
+     "max_in_own": {
+      "deg": -0.25,
+      "az": 204.0,
+      "dist_km": 169.95
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.6
+  },
+  "m061": {
+   "name": "両神山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.023399889,
+   "lon": 138.841317417,
+   "viewer_ele_m": 1719.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 2.73,
+    "az": 221.2,
+    "dist_km": 15.55
+   },
+   "window45_high": {
+    "az": 217.0,
+    "mean_deg": 1.78
+   },
+   "open": {
+    "45": {
+     "az": 202.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.73,
+      "az": 221.2,
+      "dist_km": 15.55
+     },
+     "max_in_90": {
+      "deg": 2.73,
+      "az": 221.2,
+      "dist_km": 15.55
+     },
+     "max_in_own": {
+      "deg": 2.73,
+      "az": 221.2,
+      "dist_km": 15.55
+     }
+    },
+    "90": {
+     "az": 221.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 2.73,
+      "az": 221.2,
+      "dist_km": 15.55
+     },
+     "max_in_90": {
+      "deg": 2.73,
+      "az": 221.2,
+      "dist_km": 15.55
+     },
+     "max_in_own": {
+      "deg": 2.73,
+      "az": 221.2,
+      "dist_km": 15.55
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.7
+  },
+  "m062": {
+   "name": "甲武信ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.909114722,
+   "lon": 138.728908333,
+   "viewer_ele_m": 2473.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.95,
+    "az": 179.9,
+    "dist_km": 60.3
+   },
+   "window45_high": {
+    "az": 240.0,
+    "mean_deg": 0.16
+   },
+   "open": {
+    "45": {
+     "az": 167.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.95,
+      "az": 179.9,
+      "dist_km": 60.3
+     },
+     "max_in_90": {
+      "deg": 0.95,
+      "az": 179.9,
+      "dist_km": 60.3
+     },
+     "max_in_own": {
+      "deg": 0.95,
+      "az": 179.9,
+      "dist_km": 60.3
+     }
+    },
+    "90": {
+     "az": 212.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.93,
+      "az": 230.0,
+      "dist_km": 6.6
+     },
+     "max_in_90": {
+      "deg": 0.95,
+      "az": 179.9,
+      "dist_km": 60.3
+     },
+     "max_in_own": {
+      "deg": 0.95,
+      "az": 179.9,
+      "dist_km": 60.3
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 17.9
+  },
+  "m063": {
+   "name": "乾徳山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 35.822775555,
+   "lon": 138.714897778,
+   "viewer_ele_m": 2027.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 5.56,
+    "az": 347.4,
+    "dist_km": 2.06
+   },
+   "window45_high": {
+    "az": 331.0,
+    "mean_deg": 4.01
+   },
+   "open": {
+    "45": {
+     "az": 175.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.72,
+      "az": 178.5,
+      "dist_km": 50.7
+     },
+     "max_in_90": {
+      "deg": 1.72,
+      "az": 178.5,
+      "dist_km": 50.7
+     },
+     "max_in_own": {
+      "deg": 1.72,
+      "az": 178.5,
+      "dist_km": 50.7
+     }
+    },
+    "90": {
+     "az": 210.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.69,
+      "az": 231.5,
+      "dist_km": 64.5
+     },
+     "max_in_90": {
+      "deg": 1.72,
+      "az": 178.5,
+      "dist_km": 50.7
+     },
+     "max_in_own": {
+      "deg": 1.72,
+      "az": 178.5,
+      "dist_km": 50.7
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 20.9
+  },
+  "m064": {
+   "name": "天城山(万三郎岳)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 34.862844333,
+   "lon": 139.001803139,
+   "viewer_ele_m": 1403.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.98,
+    "az": 335.8,
+    "dist_km": 60.75
+   },
+   "window45_high": {
+    "az": 322.0,
+    "mean_deg": 0.34
+   },
+   "open": {
+    "45": {
+     "az": 331.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.98,
+      "az": 335.8,
+      "dist_km": 60.75
+     },
+     "max_in_90": {
+      "deg": 1.98,
+      "az": 335.8,
+      "dist_km": 60.75
+     },
+     "max_in_own": {
+      "deg": 1.98,
+      "az": 335.8,
+      "dist_km": 60.75
+     }
+    },
+    "90": {
+     "az": 337.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 1.98,
+      "az": 335.8,
+      "dist_km": 60.75
+     },
+     "max_in_90": {
+      "deg": 1.98,
+      "az": 335.8,
+      "dist_km": 60.75
+     },
+     "max_in_own": {
+      "deg": 1.98,
+      "az": 335.8,
+      "dist_km": 60.75
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 14.4
+  },
+  "m065": {
+   "name": "立山(雄山)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.575959166,
+   "lon": 137.619808056,
+   "viewer_ele_m": 3011.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "saved_pkl",
+   "max": {
+    "deg": 0.19,
+    "az": 174.5,
+    "dist_km": 26.15
+   },
+   "window45_high": {
+    "az": 170.0,
+    "mean_deg": -0.53
+   },
+   "open": {
+    "45": {
+     "az": 153.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.19,
+      "az": 174.5,
+      "dist_km": 26.15
+     },
+     "max_in_90": {
+      "deg": 0.19,
+      "az": 174.5,
+      "dist_km": 26.15
+     },
+     "max_in_own": {
+      "deg": 0.19,
+      "az": 174.5,
+      "dist_km": 26.15
+     }
+    },
+    "90": {
+     "az": 115.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.49,
+      "az": 134.8,
+      "dist_km": 95.25
+     },
+     "max_in_90": {
+      "deg": -0.38,
+      "az": 150.8,
+      "dist_km": 114.45
+     },
+     "max_in_own": {
+      "deg": -0.38,
+      "az": 150.8,
+      "dist_km": 114.45
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 0.1
+  },
+  "m066": {
+   "name": "白馬岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.758510194,
+   "lon": 137.758554556,
+   "viewer_ele_m": 2931.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.06,
+    "az": 211.4,
+    "dist_km": 23.75
+   },
+   "window45_high": {
+    "az": 199.0,
+    "mean_deg": -0.4
+   },
+   "open": {
+    "45": {
+     "az": 163.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.33,
+      "az": 183.3,
+      "dist_km": 48.15
+     },
+     "max_in_90": {
+      "deg": 0.04,
+      "az": 190.7,
+      "dist_km": 53.1
+     },
+     "max_in_own": {
+      "deg": -0.33,
+      "az": 183.3,
+      "dist_km": 48.15
+     }
+    },
+    "90": {
+     "az": 171.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.04,
+      "az": 190.7,
+      "dist_km": 53.1
+     },
+     "max_in_90": {
+      "deg": 0.06,
+      "az": 211.4,
+      "dist_km": 23.75
+     },
+     "max_in_own": {
+      "deg": 0.06,
+      "az": 211.4,
+      "dist_km": 23.75
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 17.0
+  },
+  "m067": {
+   "name": "白山(御前峰)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.155063111,
+   "lon": 136.771448833,
+   "viewer_ele_m": 2700.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.01,
+    "az": 79.0,
+    "dist_km": 79.95
+   },
+   "window45_high": {
+    "az": 73.0,
+    "mean_deg": -0.33
+   },
+   "open": {
+    "45": {
+     "az": 97.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.01,
+      "az": 79.0,
+      "dist_km": 79.95
+     },
+     "max_in_90": {
+      "deg": 0.01,
+      "az": 79.0,
+      "dist_km": 79.95
+     },
+     "max_in_own": {
+      "deg": 0.01,
+      "az": 79.0,
+      "dist_km": 79.95
+     }
+    },
+    "90": {
+     "az": 92.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.01,
+      "az": 79.0,
+      "dist_km": 79.95
+     },
+     "max_in_90": {
+      "deg": 0.01,
+      "az": 79.0,
+      "dist_km": 79.95
+     },
+     "max_in_own": {
+      "deg": 0.01,
+      "az": 79.0,
+      "dist_km": 79.95
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 17.5
+  },
+  "m068": {
+   "name": "妙高山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.89126039,
+   "lon": 138.113456918,
+   "viewer_ele_m": 2449.7,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.6,
+    "az": 245.0,
+    "dist_km": 34.95
+   },
+   "window45_high": {
+    "az": 230.0,
+    "mean_deg": 0.09
+   },
+   "open": {
+    "45": {
+     "az": 175.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.2,
+      "az": 167.3,
+      "dist_km": 104.85
+     },
+     "max_in_90": {
+      "deg": 0.21,
+      "az": 214.4,
+      "dist_km": 73.95
+     },
+     "max_in_own": {
+      "deg": -0.2,
+      "az": 167.3,
+      "dist_km": 104.85
+     }
+    },
+    "90": {
+     "az": 189.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.08,
+      "az": 211.0,
+      "dist_km": 78.75
+     },
+     "max_in_90": {
+      "deg": 0.34,
+      "az": 227.9,
+      "dist_km": 44.1
+     },
+     "max_in_own": {
+      "deg": 0.34,
+      "az": 227.9,
+      "dist_km": 44.1
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.0
+  },
+  "m069": {
+   "name": "火打山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.922701722,
+   "lon": 138.068121833,
+   "viewer_ele_m": 2461.0,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.64,
+    "az": 236.7,
+    "dist_km": 33.0
+   },
+   "window45_high": {
+    "az": 223.0,
+    "mean_deg": 0.05
+   },
+   "open": {
+    "45": {
+     "az": 172.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": -0.23,
+      "az": 165.6,
+      "dist_km": 109.35
+     },
+     "max_in_90": {
+      "deg": 0.17,
+      "az": 210.1,
+      "dist_km": 75.45
+     },
+     "max_in_own": {
+      "deg": -0.23,
+      "az": 165.6,
+      "dist_km": 109.35
+     }
+    },
+    "90": {
+     "az": 187.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.16,
+      "az": 208.2,
+      "dist_km": 79.95
+     },
+     "max_in_90": {
+      "deg": 0.39,
+      "az": 230.8,
+      "dist_km": 36.6
+     },
+     "max_in_own": {
+      "deg": 0.39,
+      "az": 230.8,
+      "dist_km": 36.6
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 18.2
+  },
+  "m070": {
+   "name": "苗場山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 36.845936528,
+   "lon": 138.690320417,
+   "viewer_ele_m": 2144.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.64,
+    "az": 226.5,
+    "dist_km": 15.1
+   },
+   "window45_high": {
+    "az": 245.0,
+    "mean_deg": -0.03
+   },
+   "open": {
+    "45": {
+     "az": 189.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.25,
+      "az": 197.1,
+      "dist_km": 51.15
+     },
+     "max_in_90": {
+      "deg": 0.64,
+      "az": 226.5,
+      "dist_km": 15.1
+     },
+     "max_in_own": {
+      "deg": 0.25,
+      "az": 197.1,
+      "dist_km": 51.15
+     }
+    },
+    "90": {
+     "az": 213.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.64,
+      "az": 226.5,
+      "dist_km": 15.1
+     },
+     "max_in_90": {
+      "deg": 0.64,
+      "az": 226.5,
+      "dist_km": 15.1
+     },
+     "max_in_own": {
+      "deg": 0.64,
+      "az": 226.5,
+      "dist_km": 15.1
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 20.6
+  },
+  "m071": {
+   "name": "那須岳(茶臼岳)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 37.124860833,
+   "lon": 139.963134722,
+   "viewer_ele_m": 1913.6,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.4,
+    "az": 227.5,
+    "dist_km": 51.45
+   },
+   "window45_high": {
+    "az": 247.0,
+    "mean_deg": -0.08
+   },
+   "open": {
+    "45": {
+     "az": 239.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.4,
+      "az": 227.5,
+      "dist_km": 51.45
+     },
+     "max_in_90": {
+      "deg": 0.4,
+      "az": 227.5,
+      "dist_km": 51.45
+     },
+     "max_in_own": {
+      "deg": 0.4,
+      "az": 227.5,
+      "dist_km": 51.45
+     }
+    },
+    "90": {
+     "az": 217.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.4,
+      "az": 227.5,
+      "dist_km": 51.45
+     },
+     "max_in_90": {
+      "deg": 0.4,
+      "az": 227.5,
+      "dist_km": 51.45
+     },
+     "max_in_own": {
+      "deg": 0.4,
+      "az": 227.5,
+      "dist_km": 51.45
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 25.5
+  },
+  "m072": {
+   "name": "磐梯山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 37.600975,
+   "lon": 140.072247611,
+   "viewer_ele_m": 1812.8,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.7,
+    "az": 21.5,
+    "dist_km": 16.4
+   },
+   "window45_high": {
+    "az": 36.0,
+    "mean_deg": 0.03
+   },
+   "open": {
+    "45": {
+     "az": 226.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.04,
+      "az": 214.9,
+      "dist_km": 108.45
+     },
+     "max_in_90": {
+      "deg": -0.04,
+      "az": 214.9,
+      "dist_km": 108.45
+     },
+     "max_in_own": {
+      "deg": -0.04,
+      "az": 214.9,
+      "dist_km": 108.45
+     }
+    },
+    "90": {
+     "az": 203.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.04,
+      "az": 214.9,
+      "dist_km": 108.45
+     },
+     "max_in_90": {
+      "deg": -0.04,
+      "az": 214.9,
+      "dist_km": 108.45
+     },
+     "max_in_own": {
+      "deg": -0.04,
+      "az": 214.9,
+      "dist_km": 108.45
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 21.3
+  },
+  "m073": {
+   "name": "安達太良山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 37.621122889,
+   "lon": 140.287891056,
+   "viewer_ele_m": 1691.4,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 1.37,
+    "az": 333.3,
+    "dist_km": 11.25
+   },
+   "window45_high": {
+    "az": 331.0,
+    "mean_deg": 0.69
+   },
+   "open": {
+    "45": {
+     "az": 221.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.04,
+      "az": 208.8,
+      "dist_km": 59.85
+     },
+     "max_in_90": {
+      "deg": 0.23,
+      "az": 263.3,
+      "dist_km": 19.15
+     },
+     "max_in_own": {
+      "deg": -0.04,
+      "az": 208.8,
+      "dist_km": 59.85
+     }
+    },
+    "90": {
+     "az": 219.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.04,
+      "az": 208.8,
+      "dist_km": 59.85
+     },
+     "max_in_90": {
+      "deg": 0.23,
+      "az": 263.3,
+      "dist_km": 19.15
+     },
+     "max_in_own": {
+      "deg": 0.23,
+      "az": 263.3,
+      "dist_km": 19.15
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 19.4
+  },
+  "m074": {
+   "name": "西吾妻山",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 37.738139722,
+   "lon": 140.1408,
+   "viewer_ele_m": 2034.5,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": -0.07,
+    "az": 284.2,
+    "dist_km": 43.5
+   },
+   "window45_high": {
+    "az": 213.0,
+    "mean_deg": -0.52
+   },
+   "open": {
+    "45": {
+     "az": 212.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.26,
+      "az": 213.1,
+      "dist_km": 124.65
+     },
+     "max_in_90": {
+      "deg": -0.26,
+      "az": 213.1,
+      "dist_km": 124.65
+     },
+     "max_in_own": {
+      "deg": -0.26,
+      "az": 213.1,
+      "dist_km": 124.65
+     }
+    },
+    "90": {
+     "az": 190.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": -0.26,
+      "az": 207.6,
+      "dist_km": 115.95
+     },
+     "max_in_90": {
+      "deg": -0.26,
+      "az": 213.1,
+      "dist_km": 124.65
+     },
+     "max_in_own": {
+      "deg": -0.26,
+      "az": 213.1,
+      "dist_km": 124.65
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 17.4
+  },
+  "m075": {
+   "name": "蔵王山(熊野岳)",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 38.143877777,
+   "lon": 140.439741111,
+   "viewer_ele_m": 1840.2,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.0,
+    "az": 210.2,
+    "dist_km": 52.2
+   },
+   "window45_high": {
+    "az": 222.0,
+    "mean_deg": -0.48
+   },
+   "open": {
+    "45": {
+     "az": 205.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.0,
+      "az": 210.2,
+      "dist_km": 52.2
+     },
+     "max_in_90": {
+      "deg": 0.0,
+      "az": 210.2,
+      "dist_km": 52.2
+     },
+     "max_in_own": {
+      "deg": 0.0,
+      "az": 210.2,
+      "dist_km": 52.2
+     }
+    },
+    "90": {
+     "az": 199.0,
+     "fuji": false,
+     "rule": "百名山がいちばん多い",
+     "max_in_45": {
+      "deg": 0.0,
+      "az": 210.2,
+      "dist_km": 52.2
+     },
+     "max_in_90": {
+      "deg": 0.0,
+      "az": 210.2,
+      "dist_km": 52.2
+     },
+     "max_in_own": {
+      "deg": 0.0,
+      "az": 210.2,
+      "dist_km": 52.2
+     }
+    }
+   },
+   "fuji_visible": false,
+   "sec": 18.6
+  },
+  "m076": {
+   "name": "会津駒ヶ岳",
+   "kind": "summit",
+   "viewer_label": null,
+   "lat": 37.047573889,
+   "lon": 139.353542778,
+   "viewer_ele_m": 2131.3,
+   "osm_source": "viewpoints_f70a8681d9db9c2c.json",
+   "parts_source": "computed",
+   "max": {
+    "deg": 0.94,
+    "az": 210.6,
+    "dist_km": 11.95
+   },
+   "window45_high": {
+    "az": 166.0,
+    "mean_deg": 0.08
+   },
+   "open": {
+    "45": {
+     "az": 204.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.94,
+      "az": 210.6,
+      "dist_km": 11.95
+     },
+     "max_in_90": {
+      "deg": 0.94,
+      "az": 210.6,
+      "dist_km": 11.95
+     },
+     "max_in_own": {
+      "deg": 0.94,
+      "az": 210.6,
+      "dist_km": 11.95
+     }
+    },
+    "90": {
+     "az": 220.0,
+     "fuji": true,
+     "rule": "富士山を入れる",
+     "max_in_45": {
+      "deg": 0.94,
+      "az": 210.6,
+      "dist_km": 11.95
+     },
+     "max_in_90": {
+      "deg": 0.94,
+      "az": 210.6,
+      "dist_km": 11.95
+     },
+     "max_in_own": {
+      "deg": 0.94,
+      "az": 210.6,
+      "dist_km": 11.95
+     }
+    }
+   },
+   "fuji_visible": true,
+   "sec": 32.1
+  }
+ },
+ "failed": {}
+}

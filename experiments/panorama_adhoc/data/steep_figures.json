@@ -1,0 +1,132 @@
+{
+ "m013": {
+  "name": "天上山(カチカチ山)",
+  "kind": "viewpoint",
+  "angle_range": [
+   0.29,
+   9.337
+  ],
+  "height_px": 476,
+  "clipped_deg_of_az": 0,
+  "clipped_runs": [],
+  "far_top_max": {
+   "deg": 9.34,
+   "az": 196.1
+  }
+ },
+ "m015": {
+  "name": "黒岳(御坂山地)",
+  "kind": "viewpoint",
+  "angle_range": [
+   -6.367,
+   5.428
+  ],
+  "height_px": 575,
+  "clipped_deg_of_az": 40.1,
+  "clipped_runs": [
+   [
+    316.4,
+    356.5
+   ]
+  ],
+  "far_top_max": {
+   "deg": 5.43,
+   "az": 185.2
+  }
+ },
+ "m021": {
+  "name": "越前岳",
+  "kind": "summit",
+  "angle_range": [
+   -2.177,
+   8.549
+  ],
+  "height_px": 536,
+  "clipped_deg_of_az": 0,
+  "clipped_runs": [],
+  "far_top_max": {
+   "deg": 8.55,
+   "az": 336.1
+  }
+ },
+ "m031": {
+  "name": "御岳山",
+  "kind": "summit",
+  "angle_range": [
+   -1.337,
+   4.157
+  ],
+  "height_px": 348,
+  "clipped_deg_of_az": 46.1,
+  "clipped_runs": [
+   [
+    209.0,
+    255.1
+   ]
+  ],
+  "far_top_max": {
+   "deg": 4.16,
+   "az": 257.1
+  }
+ },
+ "m033": {
+  "name": "笠取山",
+  "kind": "summit",
+  "angle_range": [
+   -1.694,
+   3.886
+  ],
+  "height_px": 351,
+  "clipped_deg_of_az": 116.7,
+  "clipped_runs": [
+   [
+    22.5,
+    101.9
+   ],
+   [
+    103.6,
+    105.5
+   ],
+   [
+    257.9,
+    292.5
+   ],
+   [
+    307.8,
+    308.6
+   ]
+  ],
+  "far_top_max": {
+   "deg": 3.89,
+   "az": 307.8
+  }
+ },
+ "m040": {
+  "name": "西穂高岳",
+  "kind": "summit",
+  "angle_range": [
+   -6.282,
+   3.07
+  ],
+  "height_px": 487,
+  "clipped_deg_of_az": 35.0,
+  "clipped_runs": [
+   [
+    33.8,
+    44.0
+   ],
+   [
+    46.4,
+    68.2
+   ],
+   [
+    81.6,
+    84.6
+   ]
+  ],
+  "far_top_max": {
+   "deg": 3.07,
+   "az": 38.2
+  }
+ }
+}
