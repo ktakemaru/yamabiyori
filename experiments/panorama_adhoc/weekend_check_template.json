@@ -12,8 +12,8 @@
    "date": "2026-12-05",
    "time": "06:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
-    "fetched_at_jst": "2026-12-02 00:27",
+    "source": "out/panorama/adhoc_fumoto_2026-12-05_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:57",
     "viewer_cloud_pct": {
      "total": 3,
      "low": 0,
@@ -88,10 +88,10 @@
    "date": "2026-12-05",
    "time": "08:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
-    "fetched_at_jst": "2026-12-02 00:27",
+    "source": "out/panorama/adhoc_fumoto_2026-12-05_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:57",
     "viewer_cloud_pct": {
-     "total": 1,
+     "total": 0,
      "low": 0,
      "mid": 0,
      "high": 1,
@@ -164,8 +164,8 @@
    "date": "2026-12-05",
    "time": "10:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
-    "fetched_at_jst": "2026-12-02 00:27",
+    "source": "out/panorama/adhoc_fumoto_2026-12-05_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:57",
     "viewer_cloud_pct": {
      "total": 0,
      "low": 0,
@@ -240,8 +240,8 @@
    "date": "2026-12-05",
    "time": "12:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
-    "fetched_at_jst": "2026-12-02 00:27",
+    "source": "out/panorama/adhoc_fumoto_2026-12-05_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:57",
     "viewer_cloud_pct": {
      "total": 0,
      "low": 0,
@@ -316,44 +316,44 @@
    "date": "2026-12-06",
    "time": "06:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
-    "fetched_at_jst": "2026-12-02 00:30",
+    "source": "out/panorama/adhoc_fumoto_2026-12-06_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:55",
     "viewer_cloud_pct": {
-     "total": 94,
-     "low": 9,
-     "mid": 52,
-     "high": 84,
+     "total": 83,
+     "low": 5,
+     "mid": 34,
+     "high": 73,
      "model": "ECMWF"
     },
     "mountains": {
      "富士山": {
       "judgement": "見える",
       "judgement_mid": "見える",
-      "value": 14.9,
+      "value": 7.2,
       "by": "視線",
-      "los_combined": 14.9,
-      "mid_los_combined": 28.2,
-      "viewer_low_pct": 9,
+      "los_combined": 7.2,
+      "mid_los_combined": 1.0,
+      "viewer_low_pct": 5,
       "summit_cloud_pct": null
      },
      "毛無山": {
       "judgement": "見える",
       "judgement_mid": "見える",
-      "value": 15.3,
+      "value": 0.9,
       "by": "視線",
-      "los_combined": 15.3,
+      "los_combined": 0.9,
       "mid_los_combined": 0.0,
-      "viewer_low_pct": 9,
+      "viewer_low_pct": 5,
       "summit_cloud_pct": null
      },
      "天城山": {
       "judgement": "見える",
       "judgement_mid": "見える",
-      "value": 20.2,
+      "value": 8.0,
       "by": "視線",
-      "los_combined": 20.2,
-      "mid_los_combined": 20.5,
-      "viewer_low_pct": 9,
+      "los_combined": 8.0,
+      "mid_los_combined": 9.8,
+      "viewer_low_pct": 5,
       "summit_cloud_pct": null
      }
     }
@@ -392,44 +392,44 @@
    "date": "2026-12-06",
    "time": "08:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
-    "fetched_at_jst": "2026-12-02 00:30",
+    "source": "out/panorama/adhoc_fumoto_2026-12-06_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:55",
     "viewer_cloud_pct": {
-     "total": 91,
-     "low": 63,
-     "mid": 20,
-     "high": 43,
+     "total": 90,
+     "low": 36,
+     "mid": 13,
+     "high": 82,
      "model": "ECMWF"
     },
     "mountains": {
      "富士山": {
       "judgement": "かすむ",
-      "judgement_mid": "かすむ",
-      "value": 63,
+      "judgement_mid": "見える",
+      "value": 36,
       "by": "低層雲%",
-      "los_combined": 31.1,
-      "mid_los_combined": 61.9,
-      "viewer_low_pct": 63,
+      "los_combined": 8.4,
+      "mid_los_combined": 20.2,
+      "viewer_low_pct": 36,
       "summit_cloud_pct": null
      },
      "毛無山": {
-      "judgement": "かすむ",
+      "judgement": "見える",
       "judgement_mid": "見える",
-      "value": 31.0,
+      "value": 2.2,
       "by": "視線",
-      "los_combined": 31.0,
-      "mid_los_combined": 1.0,
-      "viewer_low_pct": 63,
+      "los_combined": 2.2,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 36,
       "summit_cloud_pct": null
      },
      "天城山": {
-      "judgement": "かすむ",
-      "judgement_mid": "かすむ",
-      "value": 49.8,
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 21.2,
       "by": "視線",
-      "los_combined": 49.8,
-      "mid_los_combined": 48.3,
-      "viewer_low_pct": 63,
+      "los_combined": 21.2,
+      "mid_los_combined": 24.9,
+      "viewer_low_pct": 36,
       "summit_cloud_pct": null
      }
     }
@@ -468,44 +468,44 @@
    "date": "2026-12-06",
    "time": "10:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
-    "fetched_at_jst": "2026-12-02 00:30",
+    "source": "out/panorama/adhoc_fumoto_2026-12-06_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:55",
     "viewer_cloud_pct": {
-     "total": 93,
-     "low": 96,
-     "mid": 28,
-     "high": 47,
+     "total": 96,
+     "low": 66,
+     "mid": 7,
+     "high": 86,
      "model": "ECMWF"
     },
     "mountains": {
      "富士山": {
-      "judgement": "隠れる",
+      "judgement": "かすむ",
       "judgement_mid": "隠れる",
-      "value": 96,
+      "value": 66,
       "by": "低層雲%",
-      "los_combined": 62.6,
-      "mid_los_combined": 88.2,
-      "viewer_low_pct": 96,
+      "los_combined": 42.4,
+      "mid_los_combined": 83.4,
+      "viewer_low_pct": 66,
       "summit_cloud_pct": null
      },
      "毛無山": {
-      "judgement": "かすむ",
+      "judgement": "見える",
       "judgement_mid": "見える",
-      "value": 51.6,
+      "value": 29.8,
       "by": "視線",
-      "los_combined": 51.6,
-      "mid_los_combined": 13.4,
-      "viewer_low_pct": 96,
+      "los_combined": 29.8,
+      "mid_los_combined": 0.5,
+      "viewer_low_pct": 66,
       "summit_cloud_pct": null
      },
      "天城山": {
-      "judgement": "隠れる",
-      "judgement_mid": "隠れる",
-      "value": 83.0,
+      "judgement": "かすむ",
+      "judgement_mid": "かすむ",
+      "value": 55.1,
       "by": "視線",
-      "los_combined": 83.0,
-      "mid_los_combined": 77.6,
-      "viewer_low_pct": 96,
+      "los_combined": 55.1,
+      "mid_los_combined": 53.6,
+      "viewer_low_pct": 66,
       "summit_cloud_pct": null
      }
     }
@@ -544,44 +544,44 @@
    "date": "2026-12-06",
    "time": "12:00",
    "forecast": {
-    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
-    "fetched_at_jst": "2026-12-02 00:30",
+    "source": "out/panorama/adhoc_fumoto_2026-12-06_r1202am.json",
+    "fetched_at_jst": "2026-12-02 05:55",
     "viewer_cloud_pct": {
-     "total": 100,
-     "low": 98,
-     "mid": 75,
-     "high": 97,
+     "total": 98,
+     "low": 88,
+     "mid": 28,
+     "high": 83,
      "model": "ECMWF"
     },
     "mountains": {
      "富士山": {
       "judgement": "隠れる",
       "judgement_mid": "隠れる",
-      "value": 98,
+      "value": 88,
       "by": "低層雲%",
-      "los_combined": 70.9,
-      "mid_los_combined": 80.3,
-      "viewer_low_pct": 98,
+      "los_combined": 62.0,
+      "mid_los_combined": 79.9,
+      "viewer_low_pct": 88,
       "summit_cloud_pct": null
      },
      "毛無山": {
       "judgement": "かすむ",
-      "judgement_mid": "かすむ",
-      "value": 69.1,
+      "judgement_mid": "見える",
+      "value": 57.1,
       "by": "視線",
-      "los_combined": 69.1,
-      "mid_los_combined": 30.7,
-      "viewer_low_pct": 98,
+      "los_combined": 57.1,
+      "mid_los_combined": 8.0,
+      "viewer_low_pct": 88,
       "summit_cloud_pct": null
      },
      "天城山": {
       "judgement": "かすむ",
       "judgement_mid": "かすむ",
-      "value": 68.4,
+      "value": 61.8,
       "by": "視線",
-      "los_combined": 68.4,
-      "mid_los_combined": 64.1,
-      "viewer_low_pct": 98,
+      "los_combined": 61.8,
+      "mid_los_combined": 59.1,
+      "viewer_low_pct": 88,
       "summit_cloud_pct": null
      }
     }
@@ -1132,5 +1132,6 @@
   "actual": null,
   "memo": null
  },
- "terrain_note": "地形だけの計算(木・建物は入っていない)。目の高さ 1.6m"
+ "terrain_note": "地形だけの計算(木・建物は入っていない)。目の高さ 1.6m",
+ "refreshed_at": "2026-12-02 06:26"
 }
