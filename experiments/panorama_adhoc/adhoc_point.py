@@ -487,6 +487,7 @@ def main(argv=None):
                        "az": [round(float(x), 2) for x in sk["az"]],
                        "top_deg": [round(float(x), 3) for x in np.asarray(sk["ang"])[:, -1]],
                        "top_dist_m": [None if not np.isfinite(x) else round(float(x)) for x in np.asarray(sk["dist"])[:, -1]],
+                       "far_top_deg": [None if not np.isfinite(x) else round(float(x), 3) for x in np.asarray(sk["far_top"])],
                        "peaks": [{"label": p["label"], "tier": p["tier"], "az": round(float(p["az"]) % 360.0, 2)}
                                  for p in parts["peaks"]]}, fh, ensure_ascii=False)
     wx = None
