@@ -1,0 +1,1136 @@
+{
+ "note": "今週末の答え合わせの記入用の表(実験。一時的な地点の展望図)。forecast は 2026-12-02 の夜間の作業の時点の保存(12/1 22時台〜12/2 0時台に取った予報)を参考に入れたもの。12/5 の夜に取り直したら --refresh で forecast だけ上書きする。actual・memo は利用者が書く欄(上書きされない)",
+ "how_to_read": "forecast.mountains.*.judgement: 見える / かすむ / 隠れる(視線の途中の雲と視点の低層雲%の大きいほう。30%・70% は仮の値)。actual.mountains.*.state: 見える / 雲がかかる / 雲で見えない / 雲の下 / かすみで見えない / 手前に隠れる / 判別できない(これまでの答え合わせの表 weather_labels.json と同じ言葉)。confidence: 高 / 中 / 低(低は判定に使わない)",
+ "look_at": {
+  "ふもとっぱらキャンプ場": "富士山(東 106°、15.7km)・毛無山(北西 318°)・天城山(南東)。ライブカメラは富士山の方角",
+  "武甲キャンプ場": "武甲山(南 187°、4.4km)・両神山(西 279°、23.9km)・甲武信ヶ岳(西南西 255°、35.0km)"
+ },
+ "rows": [
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-05",
+   "time": "06:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
+    "fetched_at_jst": "2026-12-02 00:27",
+    "viewer_cloud_pct": {
+     "total": 3,
+     "low": 0,
+     "mid": 0,
+     "high": 3,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-05",
+   "time": "08:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
+    "fetched_at_jst": "2026-12-02 00:27",
+    "viewer_cloud_pct": {
+     "total": 1,
+     "low": 0,
+     "mid": 0,
+     "high": 1,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-05",
+   "time": "10:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
+    "fetched_at_jst": "2026-12-02 00:27",
+    "viewer_cloud_pct": {
+     "total": 0,
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-05",
+   "time": "12:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-05.json",
+    "fetched_at_jst": "2026-12-02 00:27",
+    "viewer_cloud_pct": {
+     "total": 0,
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 0.0,
+      "by": "視線",
+      "los_combined": 0.0,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 0,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-06",
+   "time": "06:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
+    "fetched_at_jst": "2026-12-02 00:30",
+    "viewer_cloud_pct": {
+     "total": 94,
+     "low": 9,
+     "mid": 52,
+     "high": 84,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 14.9,
+      "by": "視線",
+      "los_combined": 14.9,
+      "mid_los_combined": 28.2,
+      "viewer_low_pct": 9,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 15.3,
+      "by": "視線",
+      "los_combined": 15.3,
+      "mid_los_combined": 0.0,
+      "viewer_low_pct": 9,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "見える",
+      "judgement_mid": "見える",
+      "value": 20.2,
+      "by": "視線",
+      "los_combined": 20.2,
+      "mid_los_combined": 20.5,
+      "viewer_low_pct": 9,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-06",
+   "time": "08:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
+    "fetched_at_jst": "2026-12-02 00:30",
+    "viewer_cloud_pct": {
+     "total": 91,
+     "low": 63,
+     "mid": 20,
+     "high": 43,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "かすむ",
+      "judgement_mid": "かすむ",
+      "value": 63,
+      "by": "低層雲%",
+      "los_combined": 31.1,
+      "mid_los_combined": 61.9,
+      "viewer_low_pct": 63,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "かすむ",
+      "judgement_mid": "見える",
+      "value": 31.0,
+      "by": "視線",
+      "los_combined": 31.0,
+      "mid_los_combined": 1.0,
+      "viewer_low_pct": 63,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "かすむ",
+      "judgement_mid": "かすむ",
+      "value": 49.8,
+      "by": "視線",
+      "los_combined": 49.8,
+      "mid_los_combined": 48.3,
+      "viewer_low_pct": 63,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-06",
+   "time": "10:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
+    "fetched_at_jst": "2026-12-02 00:30",
+    "viewer_cloud_pct": {
+     "total": 93,
+     "low": 96,
+     "mid": 28,
+     "high": 47,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "隠れる",
+      "judgement_mid": "隠れる",
+      "value": 96,
+      "by": "低層雲%",
+      "los_combined": 62.6,
+      "mid_los_combined": 88.2,
+      "viewer_low_pct": 96,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "かすむ",
+      "judgement_mid": "見える",
+      "value": 51.6,
+      "by": "視線",
+      "los_combined": 51.6,
+      "mid_los_combined": 13.4,
+      "viewer_low_pct": 96,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "隠れる",
+      "judgement_mid": "隠れる",
+      "value": 83.0,
+      "by": "視線",
+      "los_combined": 83.0,
+      "mid_los_combined": 77.6,
+      "viewer_low_pct": 96,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "ふもとっぱらキャンプ場",
+   "key": "fumoto",
+   "date": "2026-12-06",
+   "time": "12:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_fumoto_2026-12-06.json",
+    "fetched_at_jst": "2026-12-02 00:30",
+    "viewer_cloud_pct": {
+     "total": 100,
+     "low": 98,
+     "mid": 75,
+     "high": 97,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "富士山": {
+      "judgement": "隠れる",
+      "judgement_mid": "隠れる",
+      "value": 98,
+      "by": "低層雲%",
+      "los_combined": 70.9,
+      "mid_los_combined": 80.3,
+      "viewer_low_pct": 98,
+      "summit_cloud_pct": null
+     },
+     "毛無山": {
+      "judgement": "かすむ",
+      "judgement_mid": "かすむ",
+      "value": 69.1,
+      "by": "視線",
+      "los_combined": 69.1,
+      "mid_los_combined": 30.7,
+      "viewer_low_pct": 98,
+      "summit_cloud_pct": null
+     },
+     "天城山": {
+      "judgement": "かすむ",
+      "judgement_mid": "かすむ",
+      "value": 68.4,
+      "by": "視線",
+      "los_combined": 68.4,
+      "mid_los_combined": 64.1,
+      "viewer_low_pct": 98,
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "富士山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "毛無山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "天城山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-05",
+   "time": "06:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-05.json",
+    "fetched_at_jst": "2026-12-01 22:26",
+    "viewer_cloud_pct": {
+     "total": 0,
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-05",
+   "time": "08:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-05.json",
+    "fetched_at_jst": "2026-12-01 22:26",
+    "viewer_cloud_pct": {
+     "total": 0,
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-05",
+   "time": "10:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-05.json",
+    "fetched_at_jst": "2026-12-01 22:26",
+    "viewer_cloud_pct": {
+     "total": 0,
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-05",
+   "time": "12:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-05.json",
+    "fetched_at_jst": "2026-12-01 22:26",
+    "viewer_cloud_pct": {
+     "total": 0,
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-06",
+   "time": "06:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-06.json",
+    "fetched_at_jst": "2026-12-01 22:29",
+    "viewer_cloud_pct": {
+     "total": 72,
+     "low": 0,
+     "mid": 33,
+     "high": 56,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-06",
+   "time": "08:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-06.json",
+    "fetched_at_jst": "2026-12-01 22:29",
+    "viewer_cloud_pct": {
+     "total": 67,
+     "low": 14,
+     "mid": 20,
+     "high": 52,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-06",
+   "time": "10:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-06.json",
+    "fetched_at_jst": "2026-12-01 22:29",
+    "viewer_cloud_pct": {
+     "total": 76,
+     "low": 17,
+     "mid": 16,
+     "high": 66,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  },
+  {
+   "point": "武甲キャンプ場",
+   "key": "bukou",
+   "date": "2026-12-06",
+   "time": "12:00",
+   "forecast": {
+    "source": "out/panorama/adhoc_bukou_2026-12-06.json",
+    "fetched_at_jst": "2026-12-01 22:29",
+    "viewer_cloud_pct": {
+     "total": 95,
+     "low": 8,
+     "mid": 22,
+     "high": 94,
+     "model": "ECMWF"
+    },
+    "mountains": {
+     "武甲山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": 0.0
+     },
+     "両神山": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     },
+     "甲武信ヶ岳": {
+      "judgement": null,
+      "why_none": "この日の図では視線の雲の判定をしていない(--los を付けていない)",
+      "summit_cloud_pct": null
+     }
+    }
+   },
+   "actual": {
+    "sky": null,
+    "sea_of_clouds": null,
+    "viewer_in_cloud": null,
+    "mountains": [
+     {
+      "name": "武甲山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "両神山",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     },
+     {
+      "name": "甲武信ヶ岳",
+      "state": null,
+      "confidence": null,
+      "memo": null
+     }
+    ],
+    "source": null
+   },
+   "memo": null
+  }
+ ],
+ "bukou_site_checks": [
+  {
+   "item": "武甲山の大きさ",
+   "figure": "見上げる角度 13.8°(4.4km 先)。輪郭のいちばん高い所(13.6°、南 187°)。図は強調なし(1.0 倍)",
+   "actual": null,
+   "memo": "写真があれば、武甲山の頂と手前の輪郭の高さの比べ方を書く"
+  },
+  {
+   "item": "いちばん開けている方角",
+   "figure": "北(方位 344°。45° の幅で輪郭の平均 2.5°)",
+   "actual": null,
+   "memo": "実際にいちばん開けている方角(木・建物も含めて)"
+  },
+  {
+   "item": "両神山と甲武信ヶ岳が見えるか",
+   "figure": "両神山(西 279°・23.9km)・甲武信ヶ岳(西南西 255°・35.0km)とも 地形の上では見える(図に名前が出る)",
+   "actual": {
+    "両神山": null,
+    "甲武信ヶ岳": null
+   },
+   "memo": "木・建物で隠れるかも書く"
+  }
+ ],
+ "fumoto_sun_check": {
+  "item": "12/6 の朝、日が当たり始める時刻と場所(第 1 部の計算)",
+  "figure": "07:02 ごろ、方位 120.5°(富士山の山頂より 14.6° 右)の斜面から出る。輪郭の高さ 3.5°",
+  "actual": null,
+  "memo": null
+ },
+ "terrain_note": "地形だけの計算(木・建物は入っていない)。目の高さ 1.6m"
+}
