@@ -431,6 +431,10 @@ def main(argv=None):
     ap.add_argument("--no-sea-reason", default="視点が谷底のため", help="雲海の帯を出さない理由(図の枠の中の行に括弧で付ける)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", help="数値の報告(JSON)の保存先")
+    ap.add_argument("--sun-days", nargs="*", help="(実験)太陽が稜線を越える時刻と場所を計算して、図に印と枠の中の 1 行を足す日"
+                                                  "(YYYY-MM-DD)。省くと何もしない")
+    ap.add_argument("--sun-ref", help="(実験)太陽の出る方位を、この山(図に名前の出る山の呼び名)の方角と比べる。例: 富士山")
+    ap.add_argument("--sky-out", help="(実験)空の輪郭(方位・見上げる角度・距離)を JSON に保存する先")
     a = ap.parse_args(argv)
     t0 = time.time()
     v = {"kind": "summit", "id": None, "name": a.name, "lat": a.lat, "lon": a.lon, "osm_used": False,
@@ -469,6 +473,22 @@ def main(argv=None):
     open_line = f"いちばん開けている方角: {draw.dir_name(low['az'])}(方位 {low['az']:.0f}°。{low['rule']})"
     tile_ele = float(parts["viewer"]["ele_m"])
     extra = [TERRAIN_ONLY_TEXT, open_line, f"縦の強調: {exag_rule}"]
+    sun = None
+    if a.sun_days:
+        import sun_skyline  # 同じフォルダ(experiments/panorama_adhoc)
+        sky_az, sky_top = np.asarray(parts["sky"]["az"]), np.asarray(parts["sky"]["ang"])[:, -1]
+        ref = next((float(p["az"]) % 360.0 for p in parts["peaks"] if a.sun_ref and p["label"] == a.sun_ref), None)
+        sun = [sun_skyline.skyline_events(a.lat, a.lon, d, sky_az, sky_top, ref_az=ref) for d in a.sun_days]
+        extra += [sun_skyline.event_line(a.name, ev) for ev in sun]
+    if a.sky_out:
+        sk = parts["sky"]
+        with open(a.sky_out, "w", encoding="utf-8") as fh:
+            json.dump({"point": {"name": a.name, "lat": a.lat, "lon": a.lon}, "viewer_ele_m": float(parts["viewer"]["ele_m"]),
+                       "az": [round(float(x), 2) for x in sk["az"]],
+                       "top_deg": [round(float(x), 3) for x in np.asarray(sk["ang"])[:, -1]],
+                       "top_dist_m": [None if not np.isfinite(x) else round(float(x)) for x in np.asarray(sk["dist"])[:, -1]],
+                       "peaks": [{"label": p["label"], "tier": p["tier"], "az": round(float(p["az"]) % 360.0, 2)}
+                                 for p in parts["peaks"]]}, fh, ensure_ascii=False)
     wx = None
     if a.date:
         wx = weather_scenes(parts, forced_rows, ctx, a.date, summit_names=a.summit_cloud)
@@ -491,6 +511,9 @@ def main(argv=None):
         suffix, notes, legend_html, fc_text = {weather.TERRAIN: ""}, {}, "", ""
     svg, ch, _st, banners = draw.render_figure(parts, ok, states, default, title,
                                                seed_key=f"adhoc-{a.lat:.5f}-{a.lon:.5f}", v_exag=v_exag)
+    if sun:
+        import sun_skyline  # 同じフォルダ(experiments/panorama_adhoc)
+        svg = sun_skyline.svg_marks(svg, ch, sun, terrain.PX360, v_exag)
     intro = (f"<p>一時的な地点(登録の山ではない。保存しない): 北緯 {a.lat:.5f}・東経 {a.lon:.5f}。"
              f"標高は、渡された値 {a.elevation:.0f}m と標高タイルの値 {tile_ele:.1f}m のうち、図には標高タイルの値(+ 目の高さ "
              f"{terrain.EYE_M}m)を使っています。{TERRAIN_ONLY_TEXT}。{fc_text}</p>")
@@ -517,6 +540,8 @@ def main(argv=None):
            "labels": [{"label": p["label"], "tier": p["tier"], "az": round(p["az"], 1), "dist_km": round(p["dist_km"], 1)}
                       for p in parts["peaks"]],
            "file": a.out, "size": info["size"]}
+    if sun is not None:
+        rep["sun"] = sun
     if a.report:
         with open(a.report, "w", encoding="utf-8") as fh:
             json.dump(rep, fh, ensure_ascii=False, indent=1)
