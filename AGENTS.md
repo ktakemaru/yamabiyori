@@ -27,6 +27,7 @@
 - 更新するときは、消える内容を1行で伝えてから行う(例: 「前の artifact の 11/27 の表は無くなります」)。リンクで公開中のページは、確認してから行う。
 
 ## 最初に読むもの
+- シリーズ共通の開発方針は biyori-concierge の `docs/series-principles.md`。
 - このファイルと README.md の「Codexで試す」「3つのモード」節で足りる。`skills/yamabiyori/SKILL.md`(長い)は**スコア式・閾値・較正に関わる変更をするときだけ**読む。 レポート(HTML)を出すときは `skills/yamabiyori/references/report_style.md`(手順・必須要素)と `weather_map_reading.md` を読む。
 - 山・山域をすすめるとき(「家族向け」「デート向け」「初心者向け」など)は `skills/yamabiyori/references/recommend_guide.md` に従う。
 - 版ごとの経緯と数値の根拠は `CHANGELOG.md`。山数・閾値などの**数値はここに書かない。コードと CHANGELOG を正とする**(例: `python -X utf8 -c "import mountain_weather_core as c; print(len(c.MOUNTAINS))"`)。
@@ -75,7 +76,7 @@ python -m venv venv                       # python が無ければ py -m venv ve
 
 ### コマンド
 ```powershell
-./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --limit 3        # 最初の動作確認(先頭3座だけ、数十秒)
+./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --limit 3        # 最初の動作確認(先頭3座だけ、約 10 秒。上の表)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py                  # 探索モード全山(初回は数分、出力は数百行)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --region 伊豆     # 地域で絞る(複数回指定可)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --list        # 山の番号一覧
