@@ -78,6 +78,9 @@ def figure_parts_adhoc(v, ctx, forced):
         if r["class"] in ("見える", "きわどい") and r not in minor and r not in named:
             minor.append(r)
     peaks = terrain.figure_peaks_v3(viewer, delev, sky, rows, 0.0, 360.0, minor, names.figure_labels)
+    for p in peaks:
+        if p["row_id"] in forced:
+            p["must_name"] = True      # 「広く」でも名前を出す(draw.layout_names)
     return {"v": v, "viewer": viewer, "rows": rows, "sky": sky, "peaks": peaks}, forced_rows
 
 

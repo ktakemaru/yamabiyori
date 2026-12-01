@@ -622,6 +622,8 @@ def main(argv=None):
                          "--panorama-viewpoint-html も渡したときは、展望地の図のほうを載せる")
     ap.add_argument("--panorama-viewpoint-html", metavar="HTML",
                     help="展望地の展望図(--panorama の、名前の後ろに v の付く HTML)。載せる図は1枚で、これを渡したときはこちらを載せる")
+    ap.add_argument("--panorama-heading", metavar="TEXT",
+                    help="展望の節の見出しを、この文にする(一時的な地点の図など。省くと従来どおり「山頂からの展望」など)")
     args = ap.parse_args(argv)
     if bool(args.spec) == bool(args.data):
         ap.error("レポート仕様 JSON(位置引数)か --data のどちらか一方を指定してください")
@@ -641,6 +643,8 @@ def main(argv=None):
             panorama = load_panorama(args.panorama_viewpoint_html, "viewpoint")
         elif args.panorama_html:
             panorama = load_panorama(args.panorama_html, "summit")
+        if panorama is not None and args.panorama_heading:
+            panorama["heading"] = args.panorama_heading
         r = Renderer(spec, args.base_dir or src_path.parent, args.embed_images, panorama)
         page = r.render()
     except (SpecError, KeyError, ValueError, OSError, json.JSONDecodeError) as e:

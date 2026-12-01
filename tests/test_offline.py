@@ -486,3 +486,17 @@ class TestPanoramaTemporaryPoint(unittest.TestCase):
                 {"src": "gsi1003", "id": "gsi999", "name": "武甲山", "ele_m": 900.0, "pref": "埼玉県"},
                 {"src": "MOUNTAINS", "id": "m001", "name": "武甲山", "ele_m": 1304.0}]
         self.assertEqual(adhoc_point.forced_ids(mats, adhoc_point.load_local_names()), {"gsi359": "武甲山"})
+
+
+class TestPanoramaMustName(unittest.TestCase):
+    """一時的な地点の辞書の山(must)は「広く」でも名前を置く。印の無い「そのほか」は従来どおり出さない。"""
+
+    def test_wide_zoom_places_must_only(self):
+        from panorama import draw
+        items = [{"x": 100.0, "y": 50.0, "tier": 2, "texts": ["武甲山"], "label": "武甲山", "ele_m": 1304.0,
+                  "dist_km": 4.4, "must": True},
+                 {"x": 900.0, "y": 50.0, "tier": 2, "texts": ["白石山"], "label": "白石山", "ele_m": 1523.0,
+                  "dist_km": 22.7}]
+        L = draw.layout_names(items, 90, 390)
+        self.assertGreaterEqual(L["rows"][0], 0)
+        self.assertEqual(L["rows"][1], -1)

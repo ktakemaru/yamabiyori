@@ -324,7 +324,7 @@ def render_v2(sky, peaks, *, az0, az1, px_per_deg, v_exag, title, bands=terrain.
                 if p.get("marginal") else "")
         tip = html.escape(p.get("title", p["label"]))
         parts.append(f'<g><title>{tip}</title><line x1="{pl["text_x"]:.1f}" y1="{pl["box"]["y1"] + 1:.1f}" x2="{x:.1f}" '
-                     f'y2="{yp - 3:.1f}" class="lead {t}"/><circle cx="{x:.1f}" cy="{yp:.1f}" r="{DOT_R[t]}" class="dot {t}"/>'
+                     f'y2="{yp - 3:.1f}" class="lead {t}"/><circle cx="{x:.1f}" cy="{yp:.1f}" r="{DOT_R[t]}" class="dot {t}{' must' if p.get('must_name') else ''}"/>'
                      f'<text x="{pl["text_x"]:.1f}" y="{pl["text_y"]:.1f}" text-anchor="middle" class="nm {t}" '
                      f'style="font-size:{pl["font"]}px;font-weight:{WEIGHT[t]}">{html.escape(p["label"])}{mark}</text></g>')
         geom.append({"display": p["label"], "tier": t, "box": pl["box"], "lead_from": [pl["text_x"], pl["box"]["y1"] + 1],
@@ -637,7 +637,7 @@ def layout_names(items, deg, width_px: float = 0.0, px_per_deg: float = 24.0, ma
     for i in name_order(items):
         it = items[i]
         t = it["tier"]
-        if deg is not None and deg >= 90 and t == 2:
+        if deg is not None and deg >= 90 and t == 2 and not it.get("must"):
             continue
         fs = fonts[t]
         w = max((text_w(s, fs) for s in it["texts"]), default=fs)
@@ -1190,8 +1190,11 @@ def annotate_svg(svg: str):
     items = []
     for i, d in enumerate(dots):
         tier = 0 if "大" in d["cls"] else 1 if "中" in d["cls"] else 2
-        items.append({"x": d["x"], "y": d["y"], "tier": tier, "texts": texts[i] or [""], "label": d["label"],
-                      "ele_m": d["ele_m"], "dist_km": d["dist_km"]})
+        it = {"x": d["x"], "y": d["y"], "tier": tier, "texts": texts[i] or [""], "label": d["label"],
+              "ele_m": d["ele_m"], "dist_km": d["dist_km"]}
+        if "must" in d["cls"].split():      # 一時的な地点の辞書の山(must_name)。76 座の図には付かない
+            it["must"] = True
+        items.append(it)
     return svg, items
 
 def layouts_for(items):
