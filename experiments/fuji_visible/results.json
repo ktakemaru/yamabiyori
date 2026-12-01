@@ -1,0 +1,3872 @@
+{
+ "experiment": "fuji_visible",
+ "generated_at": "2026-12-01T19:53:24+09:00",
+ "fuji": {
+  "lat": 35.3606,
+  "lon": 138.7274,
+  "ele_m": 3776.0,
+  "id": "m012",
+  "name": "富士山(剣ヶ峰)"
+ },
+ "params": {
+  "refraction_k": 0.13,
+  "earth_radius_m": 6371000.0,
+  "eye_m": 1.6,
+  "near_m": 3000.0,
+  "line_step_m": 50.0,
+  "rough_margin_deg": 0.05,
+  "terrain_profiles": {
+   "zoom": 11,
+   "azimuths": 16,
+   "ray_step_m": 500.0,
+   "ray_max_m": 25000.0,
+   "drop_band_m": [
+    2000.0,
+    15000.0
+   ],
+   "horizon_max_m": 10000.0
+  }
+ },
+ "missing_tiles_total": {
+  "z11": 0,
+  "z14": 0
+ },
+ "attribution": "地形: 国土地理院 地理院タイル(標高タイル)を加工して作成。山頂の点: 「日本の主な山岳標高」(国土地理院)をもとに作成。展望地: © OpenStreetMap contributors(ODbL)",
+ "rows": [
+  {
+   "id": "m001",
+   "name": "谷川岳",
+   "region": "関東甲信",
+   "elevation_m": 1977,
+   "dist_km": 164.8,
+   "az_deg": 186.4,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1972.22,
+   "tiles": {
+    "z11_needed": 12,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.02,
+   "horizon10km_deg": -5.408,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.35127048044099973,
+     "B_fine_skip100": 0.35127048044099973,
+     "C_u100_skip30": 0.35127048044099973
+    },
+    "saddle_deg": 0.35127048044099973,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 106.5,
+     "lat": 35.88527,
+     "lon": 138.798,
+     "ele_m": 1922.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m002",
+   "name": "八ヶ岳(赤岳)",
+   "region": "関東甲信",
+   "elevation_m": 2899,
+   "dist_km": 75.0,
+   "az_deg": 154.4,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2892.75,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.376,
+   "horizon10km_deg": -10.291,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.2785255265611741,
+     "B_fine_skip100": 1.2785255265611741,
+     "C_u100_skip30": 1.2378598468232944
+    },
+    "saddle_deg": 1.9341132664858607,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 71.0,
+     "lat": 35.39471,
+     "lon": 138.70908,
+     "ele_m": 2088.1
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.97084229597977,
+    "lon": 138.37016293364286,
+    "ele_m": 2893.29,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m003",
+   "name": "横岳",
+   "region": "関東甲信",
+   "elevation_m": 2830,
+   "dist_km": 76.5,
+   "az_deg": 155.1,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2807.84,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.41,
+   "horizon10km_deg": -9.191,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -4.725711862780778,
+     "B_fine_skip100": -4.725711862780778,
+     "C_u100_skip30": -4.725711862780778
+    },
+    "saddle_deg": -4.725711862780778,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 0.13,
+     "lat": 35.9849,
+     "lon": 138.37345,
+     "ele_m": 2821.2
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.98544351581714,
+    "lon": 138.37301314937497,
+    "ele_m": 2813.04,
+    "moved_m": 59.9,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m004",
+   "name": "硫黄岳",
+   "region": "関東甲信",
+   "elevation_m": 2760,
+   "dist_km": 77.9,
+   "az_deg": 155.3,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2755.16,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.443,
+   "horizon10km_deg": -1.098,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.6692511403095363,
+     "B_fine_skip100": -0.6692511403095363,
+     "C_u100_skip30": -0.6692511403095363
+    },
+    "saddle_deg": -0.6692511403095363,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 1.02,
+     "lat": 35.99044,
+     "lon": 138.3747,
+     "ele_m": 2772.1
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.998839146527125,
+    "lon": 138.370046379325,
+    "ele_m": 2757.5,
+    "moved_m": 10.0,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m005",
+   "name": "東天狗岳",
+   "region": "関東甲信",
+   "elevation_m": 2640,
+   "dist_km": 80.5,
+   "az_deg": 155.2,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2644.13,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.494,
+   "horizon10km_deg": 1.808,
+   "rough": "隠れる見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -1.8886666665286973,
+     "B_fine_skip100": -1.8886666665286973,
+     "C_u100_skip30": -1.8886666665286973
+    },
+    "saddle_deg": -1.8886666665286973,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 2.53,
+     "lat": 35.99852,
+     "lon": 138.36727,
+     "ele_m": 2751.1
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m006",
+   "name": "権現岳",
+   "region": "関東甲信",
+   "elevation_m": 2715,
+   "dist_km": 73.4,
+   "az_deg": 152.9,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2704.4,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.542,
+   "horizon10km_deg": -10.119,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.2686065782157958,
+     "B_fine_skip100": 1.2686065782157958,
+     "C_u100_skip30": 1.2529293147388514
+    },
+    "saddle_deg": 2.16473988318595,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 69.5,
+     "lat": 35.39287,
+     "lon": 138.70896,
+     "ele_m": 2141.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m007",
+   "name": "編笠山",
+   "region": "関東甲信",
+   "elevation_m": 2524,
+   "dist_km": 73.2,
+   "az_deg": 151.7,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2522.56,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.694,
+   "horizon10km_deg": -9.366,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.2279375615194632,
+     "B_fine_skip100": 1.2279375615194632,
+     "C_u100_skip30": 1.2279375615194632
+    },
+    "saddle_deg": 2.001693130858762,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 69.5,
+     "lat": 35.39108,
+     "lon": 138.70911,
+     "ele_m": 2181.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.94171963707604,
+    "lon": 138.34516404511476,
+    "ele_m": 2522.65,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m008",
+   "name": "木曽駒ヶ岳",
+   "region": "関東甲信",
+   "elevation_m": 2956,
+   "dist_km": 96.2,
+   "az_deg": 119.4,
+   "az_name": "東南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2954.01,
+   "tiles": {
+    "z11_needed": 9,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.112,
+   "horizon10km_deg": -4.141,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.6025119215014939,
+     "B_fine_skip100": 0.6025119215014939,
+     "C_u100_skip30": 0.5364585459862075
+    },
+    "saddle_deg": 0.2769129791518992,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 45.5,
+     "lat": 35.58807,
+     "lon": 138.24308,
+     "ele_m": 2643.3
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.789613452527334,
+    "lon": 137.8046526448677,
+    "ele_m": 2954.13,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "山頂から 300m 以内に展望地の登録(OpenStreetMap)が無い"
+  },
+  {
+   "id": "m009",
+   "name": "宝剣岳",
+   "region": "関東甲信",
+   "elevation_m": 2931,
+   "dist_km": 95.4,
+   "az_deg": 119.0,
+   "az_name": "東南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2927.73,
+   "tiles": {
+    "z11_needed": 9,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.134,
+   "horizon10km_deg": -11.44,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.5031596110015704,
+     "B_fine_skip100": 0.5031596110015704,
+     "C_u100_skip30": 0.4774490698903662
+    },
+    "saddle_deg": 0.5031596110015704,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 44.5,
+     "lat": 35.58649,
+     "lon": 138.2395,
+     "ele_m": 2778.1
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m010",
+   "name": "三ノ沢岳",
+   "region": "関東甲信",
+   "elevation_m": 2847,
+   "dist_km": 95.9,
+   "az_deg": 117.8,
+   "az_name": "東南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2842.45,
+   "tiles": {
+    "z11_needed": 9,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.18,
+   "horizon10km_deg": -7.069,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.6070996986082011,
+     "B_fine_skip100": 0.6070996986082011,
+     "C_u100_skip30": 0.5701946576677845
+    },
+    "saddle_deg": 0.32888740899445856,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 41.0,
+     "lat": 35.5943,
+     "lon": 138.19527,
+     "ele_m": 2686.0
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.766692089943675,
+    "lon": 137.79412445803575,
+    "ele_m": 2843.77,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m011",
+   "name": "空木岳",
+   "region": "関東甲信",
+   "elevation_m": 2864,
+   "dist_km": 91.6,
+   "az_deg": 115.5,
+   "az_name": "東南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2861.82,
+   "tiles": {
+    "z11_needed": 8,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.212,
+   "horizon10km_deg": -12.287,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.30552956917088275,
+     "B_fine_skip100": 0.30552956917088275,
+     "C_u100_skip30": 0.21776833423914327
+    },
+    "saddle_deg": 0.30552956917088275,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 37.0,
+     "lat": 35.57541,
+     "lon": 138.18649,
+     "ele_m": 2904.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m013",
+   "name": "天上山(カチカチ山)",
+   "region": "関東甲信",
+   "elevation_m": 1140,
+   "dist_km": 16.6,
+   "az_deg": 197.0,
+   "az_name": "南南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1136.36,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 8.985,
+   "horizon10km_deg": 1.435,
+   "rough": "見える見込み",
+   "tile_class": "きわどい",
+   "tile_detail": {
+    "class": "きわどい",
+    "visible_deg": {
+     "A_fine_skip30": -0.07640648430788843,
+     "B_fine_skip100": -0.07640648430788843,
+     "C_u100_skip30": -0.07640648430788843
+    },
+    "saddle_deg": 15.344779166434302,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 15.6,
+     "lat": 35.36911,
+     "lon": 138.73034,
+     "ele_m": 3615.6
+    }
+   },
+   "result": "きわどい",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.50353365017105,
+    "lon": 138.78043429379932,
+    "ele_m": 1141.31,
+    "moved_m": 30.0,
+    "class": "きわどい",
+    "result": "きわどい"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m014",
+   "name": "三ツ峠山(開運山)",
+   "region": "関東甲信",
+   "elevation_m": 1785,
+   "dist_km": 22.2,
+   "az_deg": 199.6,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1782.58,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 5.036,
+   "horizon10km_deg": -4.875,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.4399457236531994,
+     "B_fine_skip100": 0.4399457236531994,
+     "C_u100_skip30": 0.3997213093372638
+    },
+    "saddle_deg": 13.066504387666896,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 21.0,
+     "lat": 35.37128,
+     "lon": 138.73168,
+     "ele_m": 3464.1
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m015",
+   "name": "黒岳(御坂山地)",
+   "region": "関東甲信",
+   "elevation_m": 1793,
+   "dist_km": 21.3,
+   "az_deg": 185.4,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1791.49,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 5.227,
+   "horizon10km_deg": -4.455,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.7903253194864668,
+     "B_fine_skip100": 0.7903253194864668,
+     "C_u100_skip30": 0.5237178882151046
+    },
+    "saddle_deg": 0.7903253194864668,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 20.0,
+     "lat": 35.373,
+     "lon": 138.72873,
+     "ele_m": 3333.5
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.55199300555928,
+    "lon": 138.74938109223285,
+    "ele_m": 1791.7,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m016",
+   "name": "石割山",
+   "region": "関東甲信",
+   "elevation_m": 1413,
+   "dist_km": 18.8,
+   "az_deg": 237.4,
+   "az_name": "西南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1376.0,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 7.1,
+   "horizon10km_deg": -1.059,
+   "rough": "見える見込み",
+   "tile_class": "きわどい",
+   "tile_detail": {
+    "class": "きわどい",
+    "visible_deg": {
+     "A_fine_skip30": 0.23770027355565926,
+     "B_fine_skip100": 0.23770027355565926,
+     "C_u100_skip30": 0.23770027355565926
+    },
+    "saddle_deg": -0.10726772147116925,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 17.8,
+     "lat": 35.36556,
+     "lon": 138.73609,
+     "ele_m": 3553.8
+    }
+   },
+   "result": "きわどい",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.451618449778834,
+    "lon": 138.90186838534407,
+    "ele_m": 1404.08,
+    "moved_m": 60.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m017",
+   "name": "鉄砲木ノ頭(明神山)",
+   "region": "関東甲信",
+   "elevation_m": 1291,
+   "dist_km": 18.2,
+   "az_deg": 252.1,
+   "az_name": "西南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1290.19,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 7.712,
+   "horizon10km_deg": 0.406,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.32002502799685395,
+     "B_fine_skip100": 0.32002502799685395,
+     "C_u100_skip30": 0.32002502799685395
+    },
+    "saddle_deg": 8.310871382353259,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 17.2,
+     "lat": 35.36345,
+     "lon": 138.73729,
+     "ele_m": 3581.9
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.41122718300516,
+    "lon": 138.91795605015807,
+    "ele_m": 1290.73,
+    "moved_m": 20.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m018",
+   "name": "杓子山",
+   "region": "関東甲信",
+   "elevation_m": 1598,
+   "dist_km": 18.7,
+   "az_deg": 222.4,
+   "az_name": "南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1587.92,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 6.567,
+   "horizon10km_deg": -2.145,
+   "rough": "見える見込み",
+   "tile_class": "きわどい",
+   "tile_detail": {
+    "class": "きわどい",
+    "visible_deg": {
+     "A_fine_skip30": 0.5028690709304939,
+     "B_fine_skip100": 0.5028690709304939,
+     "C_u100_skip30": 0.36732774349645325
+    },
+    "saddle_deg": -0.06722920341159355,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 17.6,
+     "lat": 35.36826,
+     "lon": 138.73533,
+     "ele_m": 3506.8
+    }
+   },
+   "result": "きわどい",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.485126264633436,
+    "lon": 138.86615717079417,
+    "ele_m": 1590.93,
+    "moved_m": 20.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m019",
+   "name": "竜ヶ岳(本栖湖)",
+   "region": "関東甲信",
+   "elevation_m": 1485,
+   "dist_km": 16.2,
+   "az_deg": 126.1,
+   "az_name": "南東",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1483.46,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 7.985,
+   "horizon10km_deg": -0.084,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.349404375894216,
+     "B_fine_skip100": 1.349404375894216,
+     "C_u100_skip30": 1.2791455493927986
+    },
+    "saddle_deg": 8.287698547837959,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 15.2,
+     "lat": 35.36613,
+     "lon": 138.71879,
+     "ele_m": 3248.3
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.4467100678129,
+    "lon": 138.58359120585374,
+    "ele_m": 1483.97,
+    "moved_m": 20.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m020",
+   "name": "毛無山(天子山地)",
+   "region": "関東甲信",
+   "elevation_m": 1964,
+   "dist_km": 17.8,
+   "az_deg": 110.1,
+   "az_name": "東南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1961.64,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 5.756,
+   "horizon10km_deg": -4.573,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 2.023741842333227,
+     "B_fine_skip100": 2.023741842333227,
+     "C_u100_skip30": 1.9693038379336993
+    },
+    "saddle_deg": 16.64171710864929,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 16.8,
+     "lat": 35.36372,
+     "lon": 138.71784,
+     "ele_m": 3117.4
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.41570587179409,
+    "lon": 138.5437319971686,
+    "ele_m": 1961.95,
+    "moved_m": 20.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m021",
+   "name": "越前岳",
+   "region": "関東甲信",
+   "elevation_m": 1504,
+   "dist_km": 14.9,
+   "az_deg": 336.0,
+   "az_name": "北北西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1501.92,
+   "tiles": {
+    "z11_needed": 2,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 8.622,
+   "horizon10km_deg": 1.455,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.1652742245206893,
+     "B_fine_skip100": 1.1652742245206893,
+     "C_u100_skip30": 1.0935868361074128
+    },
+    "saddle_deg": 21.90254814604584,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 14.0,
+     "lat": 35.35306,
+     "lon": 138.73122,
+     "ele_m": 3308.6
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.238135303415646,
+    "lon": 138.79407115406764,
+    "ele_m": 1502.52,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m022",
+   "name": "塔ノ岳",
+   "region": "関東甲信",
+   "elevation_m": 1491,
+   "dist_km": 40.9,
+   "az_deg": 255.5,
+   "az_name": "西南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1490.59,
+   "tiles": {
+    "z11_needed": 3,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 3.036,
+   "horizon10km_deg": -4.878,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.3303173409850513,
+     "B_fine_skip100": 1.3303173409850513,
+     "C_u100_skip30": 1.1221135571379426
+    },
+    "saddle_deg": 3.5203593405604368,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 38.5,
+     "lat": 35.36639,
+     "lon": 138.75234,
+     "ele_m": 2797.1
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m023",
+   "name": "丹沢山",
+   "region": "関東甲信",
+   "elevation_m": 1567,
+   "dist_km": 41.5,
+   "az_deg": 252.4,
+   "az_name": "西南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1565.46,
+   "tiles": {
+    "z11_needed": 4,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 2.885,
+   "horizon10km_deg": -4.039,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.323344789381647,
+     "B_fine_skip100": 1.323344789381647,
+     "C_u100_skip30": 1.065880353624003
+    },
+    "saddle_deg": 3.6619845343801836,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 39.0,
+     "lat": 35.36772,
+     "lon": 138.75264,
+     "ele_m": 2763.7
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.47437099441554,
+    "lon": 139.16273513235853,
+    "ele_m": 1566.07,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m024",
+   "name": "蛭ヶ岳",
+   "region": "関東甲信",
+   "elevation_m": 1673,
+   "dist_km": 39.9,
+   "az_deg": 249.7,
+   "az_name": "西南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1672.23,
+   "tiles": {
+    "z11_needed": 4,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 2.863,
+   "horizon10km_deg": -3.306,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.3013148070994212,
+     "B_fine_skip100": 1.3013148070994212,
+     "C_u100_skip30": 1.0739985804075984
+    },
+    "saddle_deg": 4.077884770567872,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 37.5,
+     "lat": 35.36841,
+     "lon": 138.75109,
+     "ele_m": 2863.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.48630187607682,
+    "lon": 139.13897142971484,
+    "ele_m": 1672.25,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m025",
+   "name": "檜洞丸",
+   "region": "関東甲信",
+   "elevation_m": 1601,
+   "dist_km": 36.5,
+   "az_deg": 249.1,
+   "az_name": "西南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1599.54,
+   "tiles": {
+    "z11_needed": 4,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 3.265,
+   "horizon10km_deg": -4.457,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.1084307640146096,
+     "B_fine_skip100": 1.1084307640146096,
+     "C_u100_skip30": 0.9400284594220896
+    },
+    "saddle_deg": 4.512586641496731,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 34.5,
+     "lat": 35.36746,
+     "lon": 138.74746,
+     "ele_m": 3017.7
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.47896359152762,
+    "lon": 139.10272190923024,
+    "ele_m": 1600.56,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m026",
+   "name": "鍋割山",
+   "region": "関東甲信",
+   "elevation_m": 1273,
+   "dist_km": 38.7,
+   "az_deg": 256.3,
+   "az_name": "西南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1271.04,
+   "tiles": {
+    "z11_needed": 3,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 3.547,
+   "horizon10km_deg": -3.69,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.2422453426431366,
+     "B_fine_skip100": 1.2422453426431366,
+     "C_u100_skip30": 1.0672158513583856
+    },
+    "saddle_deg": 3.4880813754675604,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 36.5,
+     "lat": 35.3656,
+     "lon": 138.7503,
+     "ele_m": 2893.5
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.44385503394414,
+    "lon": 139.1414955995358,
+    "ele_m": 1271.8,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "山頂から 300m 以内に展望地の登録(OpenStreetMap)が無い"
+  },
+  {
+   "id": "m027",
+   "name": "大山(伊勢原)",
+   "region": "関東甲信",
+   "elevation_m": 1252,
+   "dist_km": 46.6,
+   "az_deg": 259.1,
+   "az_name": "西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1251.56,
+   "tiles": {
+    "z11_needed": 3,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 2.917,
+   "horizon10km_deg": -2.501,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.250726066458322,
+     "B_fine_skip100": 1.250726066458322,
+     "C_u100_skip30": 1.1527989658507
+    },
+    "saddle_deg": 2.87396392615042,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 44.0,
+     "lat": 35.36533,
+     "lon": 138.75461,
+     "ele_m": 2690.6
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m028",
+   "name": "雲取山",
+   "region": "関東甲信",
+   "elevation_m": 2017,
+   "dist_km": 58.3,
+   "az_deg": 199.7,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2012.63,
+   "tiles": {
+    "z11_needed": 5,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 1.5,
+   "horizon10km_deg": -4.637,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.3221272603365157,
+     "B_fine_skip100": 1.3221272603365157,
+     "C_u100_skip30": 1.1482075599861146
+    },
+    "saddle_deg": 2.0349931476435597,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 55.0,
+     "lat": 35.38973,
+     "lon": 138.73916,
+     "ele_m": 2339.4
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.85559481167313,
+    "lon": 138.9439421903752,
+    "ele_m": 2014.22,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m029",
+   "name": "高尾山",
+   "region": "関東甲信",
+   "elevation_m": 599,
+   "dist_km": 55.3,
+   "az_deg": 238.1,
+   "az_name": "西南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 597.84,
+   "tiles": {
+    "z11_needed": 5,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 3.074,
+   "horizon10km_deg": -0.741,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.0817877703473326,
+     "B_fine_skip100": 1.0817877703473326,
+     "C_u100_skip30": 1.0817877703473326
+    },
+    "saddle_deg": 0.01950203082332136,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 52.5,
+     "lat": 35.3745,
+     "lon": 138.75215,
+     "ele_m": 2641.6
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": {
+    "label": "高尾山　大見晴園地",
+    "dist_from_summit_m": 76.6,
+    "dir_from_summit": "南南西",
+    "lat": 35.6245849,
+    "lon": 139.2431553,
+    "ele_m": 590.55,
+    "tiles_missing": 0,
+    "tile_class": "見える",
+    "tile_detail": {
+     "class": "見える",
+     "visible_deg": {
+      "A_fine_skip30": 1.23138522668727,
+      "B_fine_skip100": 1.23138522668727,
+      "C_u100_skip30": 1.0811745072250107
+     },
+     "saddle_deg": 0.02378785462567512,
+     "missing": {
+      "A_fine_skip30": 0,
+      "B_fine_skip100": 0,
+      "C_u100_skip30": 0
+     },
+     "highest_terrain": {
+      "dist_km": 52.0,
+      "lat": 35.37655,
+      "lon": 138.75618,
+      "ele_m": 2453.9
+     }
+    },
+    "result": "見える",
+    "certainty": "タイルで計算"
+   }
+  },
+  {
+   "id": "m030",
+   "name": "陣馬山",
+   "region": "関東甲信",
+   "elevation_m": 855,
+   "dist_km": 51.3,
+   "az_deg": 231.1,
+   "az_name": "南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 853.54,
+   "tiles": {
+    "z11_needed": 5,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 3.057,
+   "horizon10km_deg": -2.165,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.1670507140063835,
+     "B_fine_skip100": 1.1670507140063835,
+     "C_u100_skip30": 1.0402978933971658
+    },
+    "saddle_deg": 0.07025880066149393,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 48.5,
+     "lat": 35.37727,
+     "lon": 138.75052,
+     "ele_m": 2623.0
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m031",
+   "name": "御岳山",
+   "region": "関東甲信",
+   "elevation_m": 929,
+   "dist_km": 60.5,
+   "az_deg": 219.4,
+   "az_name": "南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 927.09,
+   "tiles": {
+    "z11_needed": 6,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 2.458,
+   "horizon10km_deg": 3.944,
+   "rough": "隠れる見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -4.429657056043126,
+     "B_fine_skip100": -4.429657056043126,
+     "C_u100_skip30": -4.429657056043126
+    },
+    "saddle_deg": -4.429657056043126,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 2.33,
+     "lat": 35.7667,
+     "lon": 139.13312,
+     "ele_m": 1210.5
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.78282211655917,
+    "lon": 139.14955542880625,
+    "ele_m": 927.86,
+    "moved_m": 10.0,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m032",
+   "name": "棒ノ折山(棒ノ嶺)",
+   "region": "関東甲信",
+   "elevation_m": 969,
+   "dist_km": 67.5,
+   "az_deg": 215.2,
+   "az_name": "南西",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 966.5,
+   "tiles": {
+    "z11_needed": 6,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 2.118,
+   "horizon10km_deg": -0.031,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.4320951427092039,
+     "B_fine_skip100": 0.4320951427092039,
+     "C_u100_skip30": 0.19256661878555303
+    },
+    "saddle_deg": 0.1420524641711367,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 12.0,
+     "lat": 35.77036,
+     "lon": 139.0784,
+     "ele_m": 1331.3
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.858673591527264,
+    "lon": 139.15507846310732,
+    "ele_m": 967.5,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m033",
+   "name": "笠取山",
+   "region": "関東甲信",
+   "elevation_m": 1953,
+   "dist_km": 56.6,
+   "az_deg": 188.5,
+   "az_name": "南",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 1938.63,
+   "tiles": {
+    "z11_needed": 4,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 1.623,
+   "horizon10km_deg": -2.245,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.2071123465453575,
+     "B_fine_skip100": 1.2071123465453575,
+     "C_u100_skip30": 1.130851400633886
+    },
+    "saddle_deg": 2.472135040671171,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 53.5,
+     "lat": 35.38944,
+     "lon": 138.73226,
+     "ele_m": 2491.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.86534655205712,
+    "lon": 138.8199143832436,
+    "ele_m": 1950.63,
+    "moved_m": 20.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m034",
+   "name": "燧ヶ岳",
+   "region": "関東甲信",
+   "elevation_m": 2356,
+   "dist_km": 183.9,
+   "az_deg": 196.0,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2352.49,
+   "tiles": {
+    "z11_needed": 15,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.277,
+   "horizon10km_deg": -4.335,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.39489707275435726,
+     "B_fine_skip100": 0.39489707275435726,
+     "C_u100_skip30": 0.3542425833231393
+    },
+    "saddle_deg": 0.39489707275435726,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 128.5,
+     "lat": 35.84363,
+     "lon": 138.89224,
+     "ele_m": 1795.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m035",
+   "name": "至仏山",
+   "region": "関東甲信",
+   "elevation_m": 2228,
+   "dist_km": 175.8,
+   "az_deg": 193.3,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2224.69,
+   "tiles": {
+    "z11_needed": 13,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.183,
+   "horizon10km_deg": -3.554,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.42926455634819993,
+     "B_fine_skip100": 0.42926455634819993,
+     "C_u100_skip30": 0.39442618689486864
+    },
+    "saddle_deg": 0.42926455634819993,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 115.0,
+     "lat": 35.89673,
+     "lon": 138.87902,
+     "ele_m": 1975.6
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.90338373496363,
+    "lon": 139.173247833,
+    "ele_m": 2225.47,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m036",
+   "name": "燕岳",
+   "region": "関東甲信",
+   "elevation_m": 2763,
+   "dist_km": 147.9,
+   "az_deg": 141.4,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2760.97,
+   "tiles": {
+    "z11_needed": 14,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.186,
+   "horizon10km_deg": -5.374,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.8929586762168261,
+     "B_fine_skip100": 0.8929586762168261,
+     "C_u100_skip30": 0.8702790255073706
+    },
+    "saddle_deg": 0.15344484673584843,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 140.0,
+     "lat": 35.41869,
+     "lon": 138.67618,
+     "ele_m": 1489.7
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.406753519421216,
+    "lon": 137.7128349020079,
+    "ele_m": 2761.29,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m037",
+   "name": "槍ヶ岳",
+   "region": "関東甲信",
+   "elevation_m": 3180,
+   "dist_km": 146.2,
+   "az_deg": 137.8,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3178.53,
+   "tiles": {
+    "z11_needed": 14,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.338,
+   "horizon10km_deg": -4.649,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.8058959774336414,
+     "B_fine_skip100": 0.8058959774336414,
+     "C_u100_skip30": 0.7931784802408712
+    },
+    "saddle_deg": 0.1062731159011458,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 80.5,
+     "lat": 35.80395,
+     "lon": 138.24688,
+     "ele_m": 1906.5
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.34200098482777,
+    "lon": 137.64775111196548,
+    "ele_m": 3180.82,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m038",
+   "name": "常念岳",
+   "region": "関東甲信",
+   "elevation_m": 2857,
+   "dist_km": 140.1,
+   "az_deg": 139.6,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2854.39,
+   "tiles": {
+    "z11_needed": 13,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.172,
+   "horizon10km_deg": -5.71,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.917346670186218,
+     "B_fine_skip100": 0.917346670186218,
+     "C_u100_skip30": 0.8868777885832807
+    },
+    "saddle_deg": 0.11367498526836001,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 133.0,
+     "lat": 35.41149,
+     "lon": 138.67964,
+     "ele_m": 1559.9
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.32547892294291,
+    "lon": 137.7276883357498,
+    "ele_m": 2854.47,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m039",
+   "name": "唐松岳",
+   "region": "関東甲信",
+   "elevation_m": 2696,
+   "dist_km": 171.3,
+   "az_deg": 148.9,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2688.5,
+   "tiles": {
+    "z11_needed": 16,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.309,
+   "horizon10km_deg": -8.075,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.5904252439344768,
+     "B_fine_skip100": 0.5904252439344768,
+     "C_u100_skip30": 0.5874905636528616
+    },
+    "saddle_deg": 0.5904252439344768,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 59.5,
+     "lat": 36.22839,
+     "lon": 138.09698,
+     "ele_m": 1984.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.68714691031993,
+    "lon": 137.7547144698667,
+    "ele_m": 2691.72,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m040",
+   "name": "西穂高岳",
+   "region": "関東甲信",
+   "elevation_m": 2909,
+   "dist_km": 142.2,
+   "az_deg": 135.4,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2904.19,
+   "tiles": {
+    "z11_needed": 13,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.207,
+   "horizon10km_deg": -5.797,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.5016754733153408,
+     "B_fine_skip100": 0.5016754733153408,
+     "C_u100_skip30": 0.47377078140720674
+    },
+    "saddle_deg": 0.5016754733153408,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 87.0,
+     "lat": 35.71969,
+     "lon": 138.30535,
+     "ele_m": 2288.1
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.27890359596363,
+    "lon": 137.62906213899998,
+    "ele_m": 2904.69,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m041",
+   "name": "乗鞍岳(剣ヶ峰)",
+   "region": "関東甲信",
+   "elevation_m": 3026,
+   "dist_km": 134.6,
+   "az_deg": 127.6,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3023.0,
+   "tiles": {
+    "z11_needed": 13,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.207,
+   "horizon10km_deg": -9.174,
+   "rough": "見える見込み",
+   "tile_class": "きわどい",
+   "tile_detail": {
+    "class": "きわどい",
+    "visible_deg": {
+     "A_fine_skip30": 0.06782130209796103,
+     "B_fine_skip100": 0.06782130209796103,
+     "C_u100_skip30": 0.008714275123866994
+    },
+    "saddle_deg": 0.06782130209796103,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 78.0,
+     "lat": 35.67665,
+     "lon": 138.23791,
+     "ele_m": 3127.0
+    }
+   },
+   "result": "きわどい",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m042",
+   "name": "美ヶ原(王ヶ頭)",
+   "region": "関東甲信",
+   "elevation_m": 2034,
+   "dist_km": 111.2,
+   "az_deg": 149.5,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2033.28,
+   "tiles": {
+    "z11_needed": 11,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.463,
+   "horizon10km_deg": -2.634,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.9634114727587806,
+     "B_fine_skip100": 0.9634114727587806,
+     "C_u100_skip30": 0.9634114727587806
+    },
+    "saddle_deg": 0.9634114727587806,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 15.8,
+     "lat": 36.10328,
+     "lon": 138.19659,
+     "ele_m": 1913.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.22588626503637,
+    "lon": 138.10744508300002,
+    "ele_m": 2033.45,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m043",
+   "name": "霧ヶ峰(車山)",
+   "region": "関東甲信",
+   "elevation_m": 1925,
+   "dist_km": 95.3,
+   "az_deg": 149.6,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1923.74,
+   "tiles": {
+    "z11_needed": 9,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.739,
+   "horizon10km_deg": -4.448,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.04540908630408,
+     "B_fine_skip100": 1.04540908630408,
+     "C_u100_skip30": 1.04540908630408
+    },
+    "saddle_deg": 1.3270653344306962,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 90.5,
+     "lat": 35.39982,
+     "lon": 138.70187,
+     "ele_m": 1950.4
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m044",
+   "name": "北横岳",
+   "region": "関東甲信",
+   "elevation_m": 2480,
+   "dist_km": 81.9,
+   "az_deg": 155.7,
+   "az_name": "南南東",
+   "viewer_source": "MOUNTAINS の座標",
+   "viewer_ele_m": 2491.82,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.587,
+   "horizon10km_deg": 2.095,
+   "rough": "隠れる見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -1.3264540869227803,
+     "B_fine_skip100": -1.3264540869227803,
+     "C_u100_skip30": -1.3264540869227803
+    },
+    "saddle_deg": -1.3264540869227803,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 4.0,
+     "lat": 36.00081,
+     "lon": 138.3751,
+     "ele_m": 2629.9
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.03359999953793,
+    "lon": 138.35646637146363,
+    "ele_m": 2494.7,
+    "moved_m": 30.1,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m045",
+   "name": "甲斐駒ヶ岳",
+   "region": "関東甲信",
+   "elevation_m": 2967,
+   "dist_km": 62.6,
+   "az_deg": 134.6,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2962.15,
+   "tiles": {
+    "z11_needed": 6,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.495,
+   "horizon10km_deg": -1.347,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.3233463488504187,
+     "B_fine_skip100": 1.3233463488504187,
+     "C_u100_skip30": 1.3233463488504187
+    },
+    "saddle_deg": 1.6578753535436168,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 59.5,
+     "lat": 35.38138,
+     "lon": 138.70399,
+     "ele_m": 2353.4
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.7579856128288,
+    "lon": 138.23679482479565,
+    "ele_m": 2963.6,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m046",
+   "name": "北岳",
+   "region": "関東甲信",
+   "elevation_m": 3193,
+   "dist_km": 56.4,
+   "az_deg": 128.0,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3186.83,
+   "tiles": {
+    "z11_needed": 6,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.372,
+   "horizon10km_deg": -9.349,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.457063918279792,
+     "B_fine_skip100": 1.457063918279792,
+     "C_u100_skip30": 1.457063918279792
+    },
+    "saddle_deg": 0.4375613387201726,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 53.5,
+     "lat": 35.37718,
+     "lon": 138.70381,
+     "ele_m": 2425.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.67458368510911,
+    "lon": 138.23882777799997,
+    "ele_m": 3190.97,
+    "moved_m": 29.9,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m047",
+   "name": "仙丈ヶ岳",
+   "region": "関東甲信",
+   "elevation_m": 3033,
+   "dist_km": 63.4,
+   "az_deg": 128.8,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3030.62,
+   "tiles": {
+    "z11_needed": 6,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.423,
+   "horizon10km_deg": -0.21,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.4673835367020747,
+     "B_fine_skip100": 1.4673835367020747,
+     "C_u100_skip30": 1.3915691277517617
+    },
+    "saddle_deg": 1.8939972289086144,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 60.0,
+     "lat": 35.38082,
+     "lon": 138.69932,
+     "ele_m": 2235.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.71998174332007,
+    "lon": 138.18360919741508,
+    "ele_m": 3031.08,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m048",
+   "name": "入笠山",
+   "region": "関東甲信",
+   "elevation_m": 1955,
+   "dist_km": 77.9,
+   "az_deg": 139.6,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1952.97,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 1.035,
+   "horizon10km_deg": -0.605,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.1687000727942727,
+     "B_fine_skip100": 1.1687000727942727,
+     "C_u100_skip30": 1.1687000727942727
+    },
+    "saddle_deg": 0.28485808854287464,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 74.0,
+     "lat": 35.38856,
+     "lon": 138.70097,
+     "ele_m": 2141.7
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m049",
+   "name": "蓼科山",
+   "region": "関東甲信",
+   "elevation_m": 2531,
+   "dist_km": 91.3,
+   "az_deg": 154.5,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2530.26,
+   "tiles": {
+    "z11_needed": 9,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.425,
+   "horizon10km_deg": -2.018,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.2705086910733361,
+     "B_fine_skip100": -0.2705086910733361,
+     "C_u100_skip30": -0.30338089619701936
+    },
+    "saddle_deg": -0.2705086910733361,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 16.0,
+     "lat": 35.97384,
+     "lon": 138.37163,
+     "ele_m": 2732.1
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m050",
+   "name": "金峰山",
+   "region": "関東甲信",
+   "elevation_m": 2599,
+   "dist_km": 57.4,
+   "az_deg": 170.7,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2595.27,
+   "tiles": {
+    "z11_needed": 5,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.949,
+   "horizon10km_deg": -6.692,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.3360010193693552,
+     "B_fine_skip100": 1.3360010193693552,
+     "C_u100_skip30": 1.3360010193693552
+    },
+    "saddle_deg": 2.66229173423977,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 54.5,
+     "lat": 35.3879,
+     "lon": 138.72242,
+     "ele_m": 2423.6
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.871597904421726,
+    "lon": 138.62545128209604,
+    "ele_m": 2595.79,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m051",
+   "name": "瑞牆山",
+   "region": "関東甲信",
+   "elevation_m": 2230,
+   "dist_km": 60.4,
+   "az_deg": 168.2,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2230.0,
+   "tiles": {
+    "z11_needed": 5,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 1.231,
+   "horizon10km_deg": -3.773,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.4046538656899843,
+     "B_fine_skip100": 1.4046538656899843,
+     "C_u100_skip30": 1.2925949758157733
+    },
+    "saddle_deg": 2.189315304094869,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 57.0,
+     "lat": 35.39152,
+     "lon": 138.72016,
+     "ele_m": 2238.3
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m052",
+   "name": "赤城山(黒檜山)",
+   "region": "関東甲信",
+   "elevation_m": 1828,
+   "dist_km": 139.6,
+   "az_deg": 197.7,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1825.85,
+   "tiles": {
+    "z11_needed": 11,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.253,
+   "horizon10km_deg": -6.122,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.5970160041530967,
+     "B_fine_skip100": 0.5970160041530967,
+     "C_u100_skip30": 0.58208997086919
+    },
+    "saddle_deg": 0.5970160041530967,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 82.5,
+     "lat": 35.85306,
+     "lon": 138.91562,
+     "ele_m": 1787.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m053",
+   "name": "榛名山(掃部ヶ岳)",
+   "region": "関東甲信",
+   "elevation_m": 1449,
+   "dist_km": 124.4,
+   "az_deg": 185.2,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1444.74,
+   "tiles": {
+    "z11_needed": 8,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.585,
+   "horizon10km_deg": -6.351,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.24055791193156595,
+     "B_fine_skip100": 0.24055791193156595,
+     "C_u100_skip30": 0.20038059535235025
+    },
+    "saddle_deg": 0.24055791193156595,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 64.0,
+     "lat": 35.90417,
+     "lon": 138.78679,
+     "ele_m": 2055.6
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.477357255942685,
+    "lon": 138.85079230813176,
+    "ele_m": 1445.4,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m054",
+   "name": "妙義山(相馬岳)",
+   "region": "関東甲信",
+   "elevation_m": 1104,
+   "dist_km": 104.1,
+   "az_deg": 181.1,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1099.86,
+   "tiles": {
+    "z11_needed": 7,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 1.063,
+   "horizon10km_deg": -3.185,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.35733000981711527,
+     "B_fine_skip100": -0.35733000981711527,
+     "C_u100_skip30": -0.40027838833138984
+    },
+    "saddle_deg": -0.35733000981711527,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 43.5,
+     "lat": 35.90751,
+     "lon": 138.73981,
+     "ele_m": 2260.7
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m055",
+   "name": "木曽御嶽山",
+   "region": "関東甲信",
+   "elevation_m": 3067,
+   "dist_km": 127.5,
+   "az_deg": 117.2,
+   "az_name": "東南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3063.26,
+   "tiles": {
+    "z11_needed": 11,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.18,
+   "horizon10km_deg": -10.483,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.4023508712598998,
+     "B_fine_skip100": 0.4023508712598998,
+     "C_u100_skip30": 0.4023508712598998
+    },
+    "saddle_deg": 0.2602183269620474,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 78.0,
+     "lat": 35.56946,
+     "lon": 138.24716,
+     "ele_m": 2626.9
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.89307720252722,
+    "lon": 137.48051766418905,
+    "ele_m": 3063.64,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m056",
+   "name": "日光白根山",
+   "region": "関東甲信",
+   "elevation_m": 2578,
+   "dist_km": 169.9,
+   "az_deg": 200.3,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2571.76,
+   "tiles": {
+    "z11_needed": 13,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.261,
+   "horizon10km_deg": -6.138,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.5108096371962467,
+     "B_fine_skip100": 0.5108096371962467,
+     "C_u100_skip30": 0.49432694815106215
+    },
+    "saddle_deg": 0.5108096371962467,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 111.5,
+     "lat": 35.85736,
+     "lon": 138.94672,
+     "ele_m": 1829.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.79852378355871,
+    "lon": 139.3759772661016,
+    "ele_m": 2574.08,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m057",
+   "name": "筑波山(女体山)",
+   "region": "関東甲信",
+   "elevation_m": 877,
+   "dist_km": 157.3,
+   "az_deg": 232.8,
+   "az_name": "南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 870.36,
+   "tiles": {
+    "z11_needed": 14,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.44,
+   "horizon10km_deg": -4.901,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.6634713697009197,
+     "B_fine_skip100": 0.6634713697009197,
+     "C_u100_skip30": 0.657978516469151
+    },
+    "saddle_deg": 0.04206009786689918,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 134.0,
+     "lat": 35.49147,
+     "lon": 138.92753,
+     "ele_m": 1451.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.225382165075544,
+    "lon": 140.10683481705962,
+    "ele_m": 875.04,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "展望地の登録は 1 件あるが、山頂より 50m を超えて低い(標高差 -56.5m)"
+  },
+  {
+   "id": "m058",
+   "name": "大菩薩嶺",
+   "region": "関東甲信",
+   "elevation_m": 2057,
+   "dist_km": 44.4,
+   "az_deg": 194.0,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2055.51,
+   "tiles": {
+    "z11_needed": 3,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 2.045,
+   "horizon10km_deg": -3.784,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.126636320080502,
+     "B_fine_skip100": 1.126636320080502,
+     "C_u100_skip30": 1.030780621556974
+    },
+    "saddle_deg": 2.4608672867235746,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 42.0,
+     "lat": 35.38221,
+     "lon": 138.73345,
+     "ele_m": 2818.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.74867499332006,
+    "lon": 138.84553451274678,
+    "ele_m": 2055.67,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": {
+    "label": "雷岩",
+    "dist_from_summit_m": 275.5,
+    "dir_from_summit": "南",
+    "lat": 35.7463133,
+    "lon": 138.8460136,
+    "ele_m": 2038.96,
+    "tiles_missing": 0,
+    "tile_class": "見える",
+    "tile_detail": {
+     "class": "見える",
+     "visible_deg": {
+      "A_fine_skip30": 1.294776220593918,
+      "B_fine_skip100": 1.294776220593918,
+      "C_u100_skip30": 0.9908064962177083
+     },
+     "saddle_deg": 2.3367721034966946,
+     "missing": {
+      "A_fine_skip30": 0,
+      "B_fine_skip100": 0,
+      "C_u100_skip30": 0
+     },
+     "highest_terrain": {
+      "dist_km": 41.5,
+      "lat": 35.38435,
+      "lon": 138.73418,
+      "ele_m": 2700.8
+     }
+    },
+    "result": "見える",
+    "certainty": "タイルで計算"
+   }
+  },
+  {
+   "id": "m059",
+   "name": "浅間山(前掛山)",
+   "region": "関東甲信",
+   "elevation_m": 2524,
+   "dist_km": 117.5,
+   "az_deg": 170.9,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2566.53,
+   "tiles": {
+    "z11_needed": 9,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.151,
+   "horizon10km_deg": -9.696,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.3614460223497367,
+     "B_fine_skip100": 0.3614460223497367,
+     "C_u100_skip30": 0.36030458661752407
+    },
+    "saddle_deg": 0.3614460223497367,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 60.0,
+     "lat": 35.87368,
+     "lon": 138.62826,
+     "ele_m": 2550.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m060",
+   "name": "男体山",
+   "region": "関東甲信",
+   "elevation_m": 2486,
+   "dist_km": 170.3,
+   "az_deg": 204.0,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2481.32,
+   "tiles": {
+    "z11_needed": 15,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.232,
+   "horizon10km_deg": -7.711,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.6313898108764836,
+     "B_fine_skip100": 0.6313898108764836,
+     "C_u100_skip30": 0.6313898108764836
+    },
+    "saddle_deg": 0.6313898108764836,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 113.0,
+     "lat": 35.83575,
+     "lon": 138.98011,
+     "ele_m": 1583.2
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.765106398803496,
+    "lon": 139.49079669624302,
+    "ele_m": 2482.22,
+    "moved_m": 20.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m061",
+   "name": "両神山",
+   "region": "関東甲信",
+   "elevation_m": 1723,
+   "dist_km": 74.3,
+   "az_deg": 188.0,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1719.42,
+   "tiles": {
+    "z11_needed": 5,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 1.293,
+   "horizon10km_deg": -2.88,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.9796942470591973,
+     "B_fine_skip100": 0.9796942470591973,
+     "C_u100_skip30": 0.9796942470591973
+    },
+    "saddle_deg": 0.9796942470591973,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 14.4,
+     "lat": 35.89516,
+     "lon": 138.81903,
+     "ele_m": 1814.4
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.02335492294332,
+    "lon": 138.8412211192616,
+    "ele_m": 1721.48,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m062",
+   "name": "甲武信ヶ岳",
+   "region": "関東甲信",
+   "elevation_m": 2475,
+   "dist_km": 60.9,
+   "az_deg": 180.1,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2473.39,
+   "tiles": {
+    "z11_needed": 4,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 0.987,
+   "horizon10km_deg": -5.229,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.3063858510626734,
+     "B_fine_skip100": 1.3063858510626734,
+     "C_u100_skip30": 1.1855295782762034
+    },
+    "saddle_deg": 2.3942530657051893,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 57.5,
+     "lat": 35.39201,
+     "lon": 138.72748,
+     "ele_m": 2330.4
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.90905113042168,
+    "lon": 138.7289868460332,
+    "ele_m": 2473.65,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m063",
+   "name": "乾徳山",
+   "region": "関東甲信",
+   "elevation_m": 2031,
+   "dist_km": 51.3,
+   "az_deg": 178.7,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2027.34,
+   "tiles": {
+    "z11_needed": 4,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 1.748,
+   "horizon10km_deg": -8.766,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.309506925930092,
+     "B_fine_skip100": 1.309506925930092,
+     "C_u100_skip30": 1.2028368179661821
+    },
+    "saddle_deg": 2.7817826612540415,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 48.5,
+     "lat": 35.38671,
+     "lon": 138.72675,
+     "ele_m": 2543.9
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 35.82271196342176,
+    "lon": 138.71481935045608,
+    "ele_m": 2029.46,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m064",
+   "name": "天城山(万三郎岳)",
+   "region": "伊豆",
+   "elevation_m": 1406,
+   "dist_km": 60.6,
+   "az_deg": 335.7,
+   "az_name": "北北西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1403.04,
+   "tiles": {
+    "z11_needed": 5,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": 2.002,
+   "horizon10km_deg": -6.283,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 1.3673672962809418,
+     "B_fine_skip100": 1.3673672962809418,
+     "C_u100_skip30": 1.3673672962809418
+    },
+    "saddle_deg": 1.3673672962809418,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 57.5,
+     "lat": 35.33389,
+     "lon": 138.74104,
+     "ele_m": 2197.8
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 34.862766449559594,
+    "lon": 139.00174833737935,
+    "ele_m": 1404.21,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m065",
+   "name": "立山(雄山)",
+   "region": "北陸信越",
+   "elevation_m": 3003,
+   "dist_km": 167.8,
+   "az_deg": 143.1,
+   "az_name": "南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3011.16,
+   "tiles": {
+    "z11_needed": 15,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.393,
+   "horizon10km_deg": -4.513,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.8113251191845116,
+     "B_fine_skip100": 0.8113251191845116,
+     "C_u100_skip30": 0.7950405754239828
+    },
+    "saddle_deg": 0.11378035011607279,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 159.0,
+     "lat": 35.42721,
+     "lon": 138.67238,
+     "ele_m": 1387.1
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m066",
+   "name": "白馬岳",
+   "region": "北陸信越",
+   "elevation_m": 2932,
+   "dist_km": 178.0,
+   "az_deg": 150.3,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2931.63,
+   "tiles": {
+    "z11_needed": 16,
+    "z14_needed": 4,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.425,
+   "horizon10km_deg": -8.788,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.48421270804058675,
+     "B_fine_skip100": 0.48421270804058675,
+     "C_u100_skip30": 0.47848663888651305
+    },
+    "saddle_deg": 0.48421270804058675,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 105.0,
+     "lat": 35.93651,
+     "lon": 138.33558,
+     "ele_m": 2079.3
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m067",
+   "name": "白山(御前峰)",
+   "region": "北陸信越",
+   "elevation_m": 2702,
+   "dist_km": 197.6,
+   "az_deg": 115.9,
+   "az_name": "東南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2700.37,
+   "tiles": {
+    "z11_needed": 17,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.462,
+   "horizon10km_deg": -5.549,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.037260655875862525,
+     "B_fine_skip100": -0.037260655875862525,
+     "C_u100_skip30": -0.07245647224937041
+    },
+    "saddle_deg": -0.037260655875862525,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 104.0,
+     "lat": 35.74185,
+     "lon": 137.80792,
+     "ele_m": 2529.2
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.15501814494313,
+    "lon": 136.7715452921757,
+    "ele_m": 2700.97,
+    "moved_m": 10.0,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m068",
+   "name": "妙高山",
+   "region": "北陸信越",
+   "elevation_m": 2454,
+   "dist_km": 178.6,
+   "az_deg": 161.8,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2449.68,
+   "tiles": {
+    "z11_needed": 15,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.275,
+   "horizon10km_deg": -7.948,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.5506844885360165,
+     "B_fine_skip100": 0.5506844885360165,
+     "C_u100_skip30": 0.5482980642046922
+    },
+    "saddle_deg": 0.5506844885360165,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 113.0,
+     "lat": 35.92526,
+     "lon": 138.50554,
+     "ele_m": 1594.7
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 36.89135032203638,
+    "lon": 138.113456918,
+    "ele_m": 2450.06,
+    "moved_m": 10.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m069",
+   "name": "火打山",
+   "region": "北陸信越",
+   "elevation_m": 2462,
+   "dist_km": 183.2,
+   "az_deg": 160.9,
+   "az_name": "南南東",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2460.97,
+   "tiles": {
+    "z11_needed": 16,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.306,
+   "horizon10km_deg": -6.467,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.5897287530293236,
+     "B_fine_skip100": 0.5897287530293236,
+     "C_u100_skip30": 0.5757634853547727
+    },
+    "saddle_deg": 0.5897287530293236,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 118.5,
+     "lat": 35.91485,
+     "lon": 138.49851,
+     "ele_m": 1581.5
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m070",
+   "name": "苗場山",
+   "region": "北陸信越",
+   "elevation_m": 2145,
+   "dist_km": 164.8,
+   "az_deg": 178.8,
+   "az_name": "南",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2144.4,
+   "tiles": {
+    "z11_needed": 12,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.078,
+   "horizon10km_deg": -0.927,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.08809386646145137,
+     "B_fine_skip100": 0.08809386646145137,
+     "C_u100_skip30": 0.08809386646145137
+    },
+    "saddle_deg": 0.08809386646145137,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 12.0,
+     "lat": 36.73804,
+     "lon": 138.69307,
+     "ele_m": 2121.0
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m071",
+   "name": "那須岳(茶臼岳)",
+   "region": "東北南部",
+   "elevation_m": 1915,
+   "dist_km": 225.1,
+   "az_deg": 209.9,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1913.62,
+   "tiles": {
+    "z11_needed": 20,
+    "z14_needed": 2,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.407,
+   "horizon10km_deg": -5.745,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.4188253348145183,
+     "B_fine_skip100": 0.4188253348145183,
+     "C_u100_skip30": 0.40683287005612695
+    },
+    "saddle_deg": 0.4188253348145183,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 159.5,
+     "lat": 35.87853,
+     "lon": 139.07972,
+     "ele_m": 1213.1
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m072",
+   "name": "磐梯山",
+   "region": "東北南部",
+   "elevation_m": 1816,
+   "dist_km": 276.3,
+   "az_deg": 206.3,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1812.84,
+   "tiles": {
+    "z11_needed": 23,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.674,
+   "horizon10km_deg": -7.5,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.09528557214952638,
+     "B_fine_skip100": -0.09528557214952638,
+     "C_u100_skip30": -0.1229101600491177
+    },
+    "saddle_deg": -0.09528557214952638,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 98.0,
+     "lat": 36.80962,
+     "lon": 139.58514,
+     "ele_m": 1557.5
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 37.60091140842005,
+    "lon": 140.07216734700523,
+    "ele_m": 1814.06,
+    "moved_m": 10.0,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m073",
+   "name": "安達太良山",
+   "region": "東北南部",
+   "elevation_m": 1700,
+   "dist_km": 287.2,
+   "az_deg": 209.6,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1691.41,
+   "tiles": {
+    "z11_needed": 25,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.709,
+   "horizon10km_deg": -4.805,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.5707267706913984,
+     "B_fine_skip100": -0.5707267706913984,
+     "C_u100_skip30": -0.5707267706913984
+    },
+    "saddle_deg": -0.5707267706913984,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 59.5,
+     "lat": 37.15541,
+     "lon": 139.95624,
+     "ele_m": 1693.7
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 37.62104500555829,
+    "lon": 140.28783428541817,
+    "ele_m": 1695.22,
+    "moved_m": 10.0,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m074",
+   "name": "西吾妻山",
+   "region": "東北南部",
+   "elevation_m": 2035,
+   "dist_km": 292.6,
+   "az_deg": 206.0,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2034.51,
+   "tiles": {
+    "z11_needed": 25,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.804,
+   "horizon10km_deg": -7.245,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.20526368940977135,
+     "B_fine_skip100": -0.20526368940977135,
+     "C_u100_skip30": -0.2143997033042515
+    },
+    "saddle_deg": -0.20526368940977135,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 114.5,
+     "lat": 36.81166,
+     "lon": 139.57603,
+     "ele_m": 1729.9
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m075",
+   "name": "蔵王山(熊野岳)",
+   "region": "東北南部",
+   "elevation_m": 1841,
+   "dist_km": 344.6,
+   "az_deg": 206.9,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1840.21,
+   "tiles": {
+    "z11_needed": 29,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -1.026,
+   "horizon10km_deg": -4.698,
+   "rough": "見える見込み",
+   "tile_class": "隠れる",
+   "tile_detail": {
+    "class": "隠れる",
+    "visible_deg": {
+     "A_fine_skip30": -0.8850055946184596,
+     "B_fine_skip100": -0.8850055946184596,
+     "C_u100_skip30": -0.8905040991250198
+    },
+    "saddle_deg": -0.8850055946184596,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 48.5,
+     "lat": 37.75448,
+     "lon": 140.19054,
+     "ele_m": 1893.7
+    }
+   },
+   "result": "見えない",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 38.14378784479734,
+    "lon": 140.43993917093565,
+    "ele_m": 1840.68,
+    "moved_m": 20.0,
+    "class": "隠れる",
+    "result": "見えない"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  },
+  {
+   "id": "m076",
+   "name": "会津駒ヶ岳",
+   "region": "東北南部",
+   "elevation_m": 2133,
+   "dist_km": 195.5,
+   "az_deg": 196.9,
+   "az_name": "南南西",
+   "viewer_source": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2131.27,
+   "tiles": {
+    "z11_needed": 16,
+    "z14_needed": 3,
+    "z11_missing": 0,
+    "z14_missing": 0
+   },
+   "fuji_angle_deg": -0.283,
+   "horizon10km_deg": -3.409,
+   "rough": "見える見込み",
+   "tile_class": "見える",
+   "tile_detail": {
+    "class": "見える",
+    "visible_deg": {
+     "A_fine_skip30": 0.3382226529514937,
+     "B_fine_skip100": 0.3382226529514937,
+     "C_u100_skip30": 0.3355116263517568
+    },
+    "saddle_deg": 0.3382226529514937,
+    "missing": {
+     "A_fine_skip30": 0,
+     "B_fine_skip100": 0,
+     "C_u100_skip30": 0
+    },
+    "highest_terrain": {
+     "dist_km": 139.0,
+     "lat": 35.85083,
+     "lon": 138.90453,
+     "ele_m": 1820.5
+    }
+   },
+   "result": "見える",
+   "certainty": "タイルで計算",
+   "highest_near": {
+    "lat": 37.04762044104872,
+    "lon": 139.3537604546376,
+    "ele_m": 2131.89,
+    "moved_m": 20.0,
+    "class": "見える",
+    "result": "見える"
+   },
+   "viewpoint": null,
+   "viewpoint_note": "保存なし"
+  }
+ ]
+}
