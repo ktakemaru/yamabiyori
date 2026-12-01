@@ -452,3 +452,37 @@ class ActivityPeakWording(unittest.TestCase):
             self.assertIn('"day_peak_wind_ms"', t, rel)
             self.assertIn('"day_peak_wind_hour"', t, rel)
 
+
+
+class TestPanoramaTemporaryPoint(unittest.TestCase):
+    """一時的な地点の地形だけの展望図(実験 2026-12-01)。76 座の図の既定は変えない。"""
+
+    def test_credit_lines_default_unchanged(self):
+        from panorama import draw
+        self.assertEqual(draw.credit_lines(False), [" / ".join([draw.CREDIT_TILES, draw.CREDIT_1003, draw.CREDIT_WEATHER]),
+                                                    draw.CREDIT_NOTE])
+
+    def test_credit_lines_terrain_only(self):
+        from panorama import draw
+        lines = draw.credit_lines(False, weather=False, extra=("地形だけの計算。木や建物は入っていない",))
+        joined = "\n".join(lines)
+        self.assertNotIn("Open-Meteo", joined)
+        self.assertNotIn("予報", joined)
+        self.assertEqual(lines[-1], "地形だけの計算。木や建物は入っていない")
+
+    def test_local_names_not_in_dictionary_version(self):
+        """一時的な地点の辞書は data/local/ にあり、76 座の図の地形の保存の条件(辞書の版)を変えない。"""
+        import glob
+        from panorama import config
+        top = [os.path.basename(p) for p in glob.glob(os.path.join(config.DATA_DIR, "*.json"))]
+        self.assertNotIn("temporary_point_names.json", top)
+        self.assertTrue(os.path.exists(os.path.join(config.DATA_DIR, "local", "temporary_point_names.json")))
+
+    def test_forced_ids_matches_name_ele_pref(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                        "experiments", "panorama_adhoc"))
+        import adhoc_point
+        mats = [{"src": "gsi1003", "id": "gsi359", "name": "武甲山", "ele_m": 1304.0, "pref": "埼玉県"},
+                {"src": "gsi1003", "id": "gsi999", "name": "武甲山", "ele_m": 900.0, "pref": "埼玉県"},
+                {"src": "MOUNTAINS", "id": "m001", "name": "武甲山", "ele_m": 1304.0}]
+        self.assertEqual(adhoc_point.forced_ids(mats, adhoc_point.load_local_names()), {"gsi359": "武甲山"})

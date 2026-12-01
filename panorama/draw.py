@@ -1130,6 +1130,7 @@ CREDIT_WEATHER = "気象データ: Open-Meteo(気象庁 MSM ほか)"
 CREDIT_OSM = "© OpenStreetMap contributors"
 
 CREDIT_NOTE = "予報にもとづく目安です(答え合わせは少数)。縦は横の 1.5 倍"
+CREDIT_NOTE_TERRAIN = "縦は横の 1.5 倍"     # 地形だけの図(write_page の weather=False)
 
 CREDIT_RE = re.compile(r'<text x="12" y="[\d.]+" class="credit">.*?</text>', re.S)
 
@@ -1145,11 +1146,12 @@ ATTR_RE = r'{}="([\d.\-]+)"'
 
 TITLE_RE = re.compile(r" (\d+)m\)方位 [\d.]+° 距離 ([\d.]+)km")
 
-def credit_lines(osm_used: bool, gsi_partial: bool = False):
-    a = [CREDIT_TILES, CREDIT_1003] + ([CREDIT_1003_PARTIAL] if gsi_partial else []) + [CREDIT_WEATHER]
+def credit_lines(osm_used: bool, gsi_partial: bool = False, weather: bool = True, extra=()):
+    """weather=False: 気象データの出典を外す(地形だけの図)。extra: 枠の中に足す行(既定は無し)。"""
+    a = [CREDIT_TILES, CREDIT_1003] + ([CREDIT_1003_PARTIAL] if gsi_partial else []) + ([CREDIT_WEATHER] if weather else [])
     if osm_used:
         a.append(CREDIT_OSM)
-    return [" / ".join(a), CREDIT_NOTE]
+    return [" / ".join(a), CREDIT_NOTE if weather else CREDIT_NOTE_TERRAIN] + list(extra)
 
 def _attr(s, name):
     m = re.search(ATTR_RE.format(name), s)
@@ -1360,8 +1362,12 @@ def time_bar(states, default, notes):
     return f'<div class="stbar" role="group" aria-label="表示の切り替え">{"".join(out)}</div>'
 
 def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_base, title_suffix, intro, legend_html,
-                 osm_used, viewer_is_fuji=False, gsi_partial=False, terrain_key=None, extra_how=""):
-    """返り値: ページの情報(大きさ・開いたときの方角・名前の置き方の数)。"""
+                 osm_used, viewer_is_fuji=False, gsi_partial=False, terrain_key=None, extra_how="",
+                 open_override=None, weather=True, credit_extra=()):
+    """返り値: ページの情報(大きさ・開いたときの方角・名前の置き方の数)。
+    open_override: 開いたときの方角を外から決める({"az": 方位, "rule": 決まりの文})。省くと open_dirs(百名山・富士山)。
+    weather=False: 地形だけの図(気象データの出典と雲の説明を出さない)。credit_extra: 図の枠の中の出典の下に足す行。
+    3 つとも省いたときの出力は従来と同じ。"""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     svg2, items = annotate_svg(svg)
     W = ch["width"]
@@ -1371,6 +1377,9 @@ def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_b
     layouts = layouts_for(items)
     WL = layout_wide(items)
     opens = open_dirs(peaks, viewer_is_fuji)
+    if open_override is not None:
+        opens = {k: {"az": round(float(open_override["az"]) % 360.0, 1), "n": None, "fuji": False,
+                     "rule": open_override["rule"]} for k in opens}
     data = {"px": 24.0, "x0": 20.0, "full": W, "sky": top_sky, "base": bottom, "H": H, "def": default,
             "items": [{"x": round(it["x"], 1), "y": round(it["y"], 1), "t": it["tier"]} for it in items],
             "layouts": layouts, "buckets": list(WIDTH_BUCKETS), "open": opens, "wideMin": WIDE_MIN_PX,
@@ -1378,7 +1387,7 @@ def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_b
             "landRows": LAND_MAX_ROWS, "freeZoom": FREE_HEIGHT_ZOOM, "fitMinRatio": FIT_MIN_RATIO,
             "fitMinRidge": FIT_MIN_RIDGE_PX, "wideFs": list(WIDE_FS), "wideRowH": WIDE_ROW_H,
             "wide": [[r, ANCHORS.index(a)] for r, a in zip(WL["rows"], WL["anc"])]}
-    lines = credit_lines(osm_used, gsi_partial)
+    lines = credit_lines(osm_used, gsi_partial, weather=weather, extra=credit_extra)
     credit = "".join(f"<div>{html.escape(x)}</div>" for x in lines)
     vs = "".join(
         f'<p class="vstate wxt" data-st="{st}"{"" if st == default else " style=" + chr(34) + "display:none" + chr(34)}>'
@@ -1394,16 +1403,16 @@ def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_b
     od = (f"開いたときの方角: 標準 {dir_name(o45['az'])}(方位 {o45['az']:.0f}°)・広く {dir_name(o90['az'])}"
           f"(方位 {o90['az']:.0f}°)。{o45['rule']}。")
     how = (f'<details class="howto"><summary>図の見方(凡例・注記・出典)</summary>'
-           f'<p>操作: 時刻のボタンで雲が替わります(山と名前は動きません)。「◀」「▶」は画面の半分ずつ、図を指で横になぞっても動きます。'
+           f'<p>操作: {"時刻のボタンで雲が替わります(山と名前は動きません)。" if weather else ""}「◀」「▶」は画面の半分ずつ、図を指で横になぞっても動きます。'
            f'「広く」は画面の幅に 90°、「標準」は 45°、「拡大」は 20°(幅 {WIDE_MIN_PX}px 以上の画面では、全周を横に送る形)。'
            f'赤 = 日本百名山、青 = ヤマビヨリの 76 座。「広く」「標準」では、重ならずに置ける名前だけを出します(百名山 → 76 座 → そのほかの順。近い山を先に)。'
            f'置けない山は点だけで、「拡大」で見えている百名山と 76 座は全部出ます。「広く」ではそのほかの山は点だけ。'
            f'幅 {WIDE_MIN_PX}px 以上の画面も「標準」と同じ決まりで、置けない山は点だけ(点にマウスを当てると名前が出ます)。'
            f'横向きの画面の「拡大」と、画面の高さがとても小さいときは、図が画面の高さを超えるのでページを縦に送って見ます。</p>'
-           f'{legend_html}<p>山頂の雲量は、山頂をはさむ 2 つの高さの予報のうち大きいほうです。</p>{extra_how}'
+           f'{legend_html if weather else ""}{"<p>山頂の雲量は、山頂をはさむ 2 つの高さの予報のうち大きいほうです。</p>" if weather else ""}{extra_how}'
            f'<p style="font-size:12px">出典: 国土地理院の標高タイル(地理院タイル)を加工して作成(視点から見上げた角度に変換)。'
            f'山名と標高は「日本の主な山岳標高」(国土地理院)をもとに作成(百名山・76 座との対応づけと呼び名を加工)。'
-           f'気象データは Open-Meteo(気象庁 MSM、無い時間は ECMWF IFS 0.25)。'
+           f'{"気象データは Open-Meteo(気象庁 MSM、無い時間は ECMWF IFS 0.25)。" if weather else ""}'
            f'{"展望地は © OpenStreetMap contributors(ODbL)。" if osm_used else ""}'
            f'試作。縦は横の 1.5 倍に強調。計算で手前の山に隠れる山は名前を出していない。木・建物は計算に入らない。</p></details>')
     head = (f'<!doctype html><html lang="ja"><head><meta charset="utf-8">'
