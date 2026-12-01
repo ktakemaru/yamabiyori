@@ -9,7 +9,10 @@
 - 名前: 76 座と同じ辞書(大 = 百名山・中 = 76 座・小 = 輪郭の山)に加え、panorama/data/local/temporary_point_names.json の山は、
   見える(または、きわどい)ときに必ず名前を出す(格は「小」。色は 76 座の青にしない)。
 - 視点の高さ: 図は標高タイルの値(+ 目の高さ)を使う。渡した標高は報告に並べて出すだけ。
-- 開いたときの方角: open_candidates の候補から --open で選ぶ(既定は仮の決まり)。
+- 開いたときの方角(2026-12-01 利用者の決定): 辞書の山が見えればその方角、無ければ 45° の幅で輪郭の平均がいちばん高い方角。
+  45° の幅で輪郭の平均がいちばん低い方角は、開く向きには使わず「いちばん開けている方角」として図の枠の中に 1 行出す。
+- --date を付けると、その日の 6・8・10・12 時の天気を重ねる(76 座と同じ予報の取り方)。視点が谷底なので雲海の帯は出さない。
+  辞書の山(武甲山)は予報の地点に入れ、山頂の高さの雲量を図(名前の横の「雲 NN%」と、山にかかる雲)と枠の中の 1 行に出す。
 """
 from __future__ import annotations
 
@@ -29,6 +32,10 @@ from panorama import draw, names, run, terrain, weather  # noqa: E402
 
 LOCAL_NAMES = os.path.join(ROOT, "panorama", "data", "local", "temporary_point_names.json")
 TERRAIN_ONLY_TEXT = "地形だけの計算。木や建物は入っていない"
+NO_SEA_TEXT = "雲海の帯は出していない(視点が谷底のため)"
+HOURS = (6, 8, 10, 12)
+DEFAULT_HOUR = 8
+OPEN_ORDER = ("named_local", "skyline_window_high")   # 先に試す順(2026-12-01 利用者の決定)
 WINDOW_DEG = 45.0     # 「標準」の幅(draw.open_dirs の "45" と同じ)
 
 
@@ -102,14 +109,63 @@ def open_candidates(parts, forced_rows):
     return out
 
 
+def weather_scenes(parts, forced_rows, ctx, day):
+    """76 座と同じ予報の取り方で、その日の 6・8・10・12 時の場面を作る。雲海の帯は外す。
+    名前の出る山(大・中)に加え、見える辞書の山を予報の地点に入れる(山頂の雲量を図に出すため)。"""
+    import mountain_weather_core as core
+    pts = {}
+    for p in parts["peaks"]:
+        if p["tier"] in ("大", "中"):
+            row = next(r for r in parts["rows"] if r["id"] == p["row_id"])
+            pts[p["row_id"]] = terrain.peak_point(row, ctx["materials_by_id"])
+    parts["points"] = pts
+    mountains = weather.figure_mountains(parts)
+    vis_ids = {r["id"] for r in forced_rows if r["class"] in ("見える", "きわどい")}
+    for p in parts["peaks"]:
+        if p["row_id"] in vis_ids:
+            m = ctx["materials_by_id"][p["row_id"]]
+            mountains.append({"key": p["row_id"], "label": p["label"], "lat": m["lat"], "lon": m["lon"],
+                              "elev_m": float(m["ele_m"]), "az": p["az"] % 360.0, "dist_km": p["dist_km"],
+                              "fig_az": p["az"], "draw_angle": p["draw_angle"]})
+    states = weather.make_states(day, HOURS)
+    default = weather.state_of(f"{day}T{DEFAULT_HOUR:02d}:00")
+    core.configure_open_meteo_pacing(True)
+    v = parts["v"]
+    weather.CTX = weather.FetchContext(allow_fetch=True, main_point=(v["lat"], v["lon"]))
+    obs = parts["viewer"]["ele_m"] + terrain.EYE_M
+    scenes = weather.scene_set(v["lat"], v["lon"], day, states, obs, (v["lat"], v["lon"]), mountains)
+    removed = 0
+    for sc in scenes.values():
+        if sc is not None:
+            removed += len(sc.get("sea_bands") or [])
+            sc["sea_bands"] = []
+    ok = {st: sc for st, sc in scenes.items() if sc is not None and sc["viewer"]["summary"] is not None}
+    summit, lines = {}, []
+    for r in forced_rows:
+        if r["id"] not in vis_ids:
+            continue
+        vals = []
+        for st, _, h in states:
+            if h is None:
+                continue
+            sc = ok.get(st)
+            row = None if sc is None else next((x for x in sc["rows"] if x["key"] == r["id"]), None)
+            c = None if row is None else row.get("summit_cloud")
+            summit.setdefault(r["display"], {})[h[-5:]] = None if c is None else round(float(c), 1)
+            vals.append(f"{int(h[-5:-3])}時 " + ("予報なし" if c is None else f"{float(c):.0f}%"))
+        lines.append(f"{r['display']}の山頂({r['ele_m']:.0f}m)の高さの雲量: " + "・".join(vals)
+                     + f"(雲量 {run.clouds_start_pct():g}% 以上で山頂に雲を描く)")
+    return {"states": states, "scenes": ok, "default": default if default in ok else weather.TERRAIN,
+            "summit": summit, "summit_lines": lines, "calls": weather.CTX.calls, "sea_removed": removed}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="一時的な地点から地形だけの展望図を作る(実験)")
     ap.add_argument("--name", required=True)
     ap.add_argument("--lat", type=float, required=True)
     ap.add_argument("--lon", type=float, required=True)
     ap.add_argument("--elevation", type=float, required=True, help="渡された標高(m)。報告に並べるだけ")
-    ap.add_argument("--open", default="named_local",
-                    help="開く方角の決まり: named_local / skyline_peak / skyline_window_high / skyline_window_low")
+    ap.add_argument("--date", help="天気を重ねる日(YYYY-MM-DD)。省くと地形だけ")
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", help="数値の報告(JSON)の保存先")
     a = ap.parse_args(argv)
@@ -124,27 +180,45 @@ def main(argv=None):
     parts, forced_rows = figure_parts_adhoc(v, ctx, forced)
     parts_sec = time.time() - t1
     cands = open_candidates(parts, forced_rows)
-    used = a.open if a.open in cands else "skyline_peak"
+    used = next(k for k in OPEN_ORDER if k in cands)
     rule = cands[used]
-    states = weather.make_states("2000-01-01", ())        # 「地形だけ」だけ(時刻なし)
-    title = f"{a.name}からの展望(地形だけ)"
-    svg, ch, _st, banners = draw.render_figure(parts, {}, states, weather.TERRAIN, title,
-                                               seed_key=f"adhoc-{a.lat:.5f}-{a.lon:.5f}")
+    low = cands["skyline_window_low"]
+    open_line = f"いちばん開けている方角: {draw.dir_name(low['az'])}(方位 {low['az']:.0f}°。{low['rule']})"
     tile_ele = float(parts["viewer"]["ele_m"])
+    extra = [TERRAIN_ONLY_TEXT, open_line]
+    wx = None
+    if a.date:
+        wx = weather_scenes(parts, forced_rows, ctx, a.date)
+        states, ok, default = wx["states"], wx["scenes"], wx["default"]
+        extra += [NO_SEA_TEXT] + wx["summit_lines"]
+        title = f"{a.name}からの展望と雲({a.date})"
+        suffix = {st: (f"・{int(h[-5:-3])} 時" if h else "・地形だけ") for st, _, h in states}
+        notes = draw.state_notes(states, ok, weather.sunrise_from_main_cache(a.lat, a.lon, a.date))
+        legend = run.clouds_start_pct()
+        legend_html = draw.legend(legend)
+        fc_text = f"{a.date} の予報(Open-Meteo。気象庁 MSM、無い時間は ECMWF)。予報にもとづく目安です。"
+    else:
+        states, ok, default = weather.make_states("2000-01-01", ()), {}, weather.TERRAIN   # 「地形だけ」だけ
+        title = f"{a.name}からの展望(地形だけ)"
+        suffix, notes, legend_html, fc_text = {weather.TERRAIN: ""}, {}, "", ""
+    svg, ch, _st, banners = draw.render_figure(parts, ok, states, default, title,
+                                               seed_key=f"adhoc-{a.lat:.5f}-{a.lon:.5f}")
     intro = (f"<p>一時的な地点(登録の山ではない。保存しない): 北緯 {a.lat:.5f}・東経 {a.lon:.5f}。"
              f"標高は、渡された値 {a.elevation:.0f}m と標高タイルの値 {tile_ele:.1f}m のうち、図には標高タイルの値(+ 目の高さ "
-             f"{terrain.EYE_M}m)を使っています。{TERRAIN_ONLY_TEXT}。</p>")
+             f"{terrain.EYE_M}m)を使っています。{TERRAIN_ONLY_TEXT}。{fc_text}</p>")
     t2 = time.time()
-    info = draw.write_page(a.out, svg=svg, ch=ch, peaks=parts["peaks"], states=states, default=weather.TERRAIN,
-                           notes={}, banners=banners, title_base=title, title_suffix={weather.TERRAIN: ""}, intro=intro,
-                           legend_html="", osm_used=False, gsi_partial=gsi_file is None,
-                           open_override=rule, weather=False, credit_extra=(TERRAIN_ONLY_TEXT,))
+    info = draw.write_page(a.out, svg=svg, ch=ch, peaks=parts["peaks"], states=states, default=default,
+                           notes=notes, banners=banners, title_base=title, title_suffix=suffix, intro=intro,
+                           legend_html=legend_html, osm_used=False, gsi_partial=gsi_file is None,
+                           open_override=rule, weather=bool(a.date), credit_extra=tuple(extra))
     rep = {"point": {"name": a.name, "lat": a.lat, "lon": a.lon, "id": None},
            "elevation": {"given_m": a.elevation, "tile_m": round(tile_ele, 1), "used": "tile", "eye_m": terrain.EYE_M},
            "tiles": stats, "parts_sec": round(parts_sec, 1), "page_sec": round(time.time() - t2, 1),
            "sec": round(time.time() - t0, 1),
            "open_candidates": {k: {"az": round(x["az"], 1), "rule": x["rule"]} for k, x in cands.items()},
-           "open_used": used,
+           "open_used": used, "open_line": open_line,
+           "weather": None if wx is None else {"date": a.date, "summit": wx["summit"], "calls": wx["calls"],
+                                               "sea_bands_removed": wx["sea_removed"]},
            "local_names": [{"display": r["display"], "class": r["class"], "az": round(r["az"], 1),
                             "dist_km": round(r["dist_km"], 2), "summit_angle": round(r["summit_angle"], 2),
                             "vh_deg": round(r["vh_deg"], 2)} for r in forced_rows],
