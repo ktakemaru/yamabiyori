@@ -193,6 +193,7 @@ LOS_FRACS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)   # 視線に沿って
 LOS_HAZY_PCT = 30.0      # 判定の値がこれ以上なら「かすむ」(仮の値)
 LOS_HIDDEN_PCT = 70.0    # これ以上なら「隠れる」(仮の値)
 LEVEL_GAP_M = 1000.0     # 雲量の段のあいだがこれより広い所は「段のあいだ(分からない)」の印(仮)
+OVERCAST_NEAR_M = 3000.0 # 空一面の低い雲を重ねる手前の端(図の最初の層の区切り 3km。雲の底の高さは分からないので目安)
 LOW_CLOUD_TOP_M = 3000.0 # 低層雲の上端の目安(診断モードの説明「低層雲は高度約3kmまで(目安)」と同じ)
 MODEL_GROUND_FILE = os.path.join(ROOT, "cache", "panorama", "model_ground.json")
 
@@ -380,12 +381,16 @@ def los_apply(parts, ctx, wx, day, names_):
                 continue
             if worst["class"] in ("かすむ", "隠れる"):
                 srow["name_opacity"] = min(srow.get("name_opacity", 1.0), clouds.name_opacity(worst["value"]))
-            if worst["class"] == "隠れる":
-                a_lo = mid["angle"] if mid else row["summit_angle"] / 2.0
-                srow["los_clump"] = {"c": float(worst["value"]), "a_lo": a_lo, "a_hi": row["summit_angle"] + 0.6,
-                                     "w_deg": max(2.0, body_width_deg(parts, row["az"], a_lo)),
-                                     "tt": f"{p['label']}: 視線の途中の雲で隠れる見込み(判定の値 {worst['value']:.0f}%)"}
         out[p["label"]] = res
+    # 空一面の低い雲: 視点の低層雲%が「かすむ」のしきい値以上の時刻は、OVERCAST_NEAR_M より先の景色と空に一様に重ねる
+    # (山だけを包む雲の形は予報に根拠がないので使わない。2026-12-02 利用者の決定)
+    for st, sc in wx["scenes"].items():
+        hour = next(h for s2, _, h in wx["states"] if s2 == st)
+        vf = weather.get_fc(v["lat"], v["lon"], day, [hour])
+        low = weather.point_summary(vf, weather.idx_of(vf, hour))["low"]
+        if low is not None and low >= LOS_HAZY_PCT and v["ele_m"] < LOW_CLOUD_TOP_M:
+            sc["overcast"] = {"c": float(low), "near_m": OVERCAST_NEAR_M,
+                              "tt": f"空一面の低い雲(キャンプ場の低層雲 {low:.0f}%)。{OVERCAST_NEAR_M / 1000:g}km より先と空に重ねた目安"}
     return out
 
 
@@ -402,6 +407,8 @@ def los_lines(los, name_, states):
     b = "・".join(f"{int(h[:2])}時 {r['hours'][h]['low']:.0f}%" for h in hs if h in r["hours"])
     return [f"{name_}の見え方(視線の途中の雲から): {a}",
             f"キャンプ場の低層雲(空全体の見た目): {b}",
+            f"低層雲が {LOS_HAZY_PCT:g}% 以上の時刻は、空一面の低い雲として、{OVERCAST_NEAR_M / 1000:g}km より先の景色と空に"
+            f"灰色を一様に重ねた(濃さは低層雲%。雲の底の高さは予報では分からない)",
             f"高さの段のあいだの雲量は推定。しきい値({LOS_HAZY_PCT:g}%・{LOS_HIDDEN_PCT:g}%)は仮の値"]
 
 

@@ -1050,7 +1050,7 @@ def render_figure(parts, scenes, states, default, title, start_pct=clouds.START_
                              f"約{gp['bottom']:.0f}〜{gp['top']:.0f}m 雲量 {weather.r0(gp['c'])}%")
             specs.append({"thin": False, "bi": weather.depth_index(d_m), "x": xx, "y": yc, "c": gp["c"], "w": wpx, "h": hpx,
                           "seed": clouds.seed_of("clump", seed_key, x["key"]), "key": x["key"], "tt": tt})
-        # 一時的な地点の図だけ: 視線の途中の雲で「隠れる」山に重ねるかたまり(行に los_clump があるときだけ。76 座の図には無い)
+        # 一時的な地点の図だけ: 行に los_clump があるときのかたまり(2026-12-02 から実験では使っていない。消すかは利用者の確認待ち)
         for x in sc["rows"]:
             lc = x.get("los_clump")
             if not lc:
@@ -1069,6 +1069,15 @@ def render_figure(parts, scenes, states, default, title, start_pct=clouds.START_
                                   "y": y_top + h_all * (ri + 0.5) / n_rows, "c": lc["c"], "w": tw, "h": th_,
                                   "seed": clouds.seed_of("los", seed_key, f"{x['key']}-{ri}-{ci}"), "key": x["key"],
                                   "tt": html.escape(lc["tt"])})
+        # 一時的な地点の図だけ: 空一面の低い雲(場面に overcast があるときだけ。76 座の場面には無い)。
+        # 雲の底の高さは予報では分からないので、near_m より先の景色と空の全体に、雲量に応じた濃さの雲を一様に重ねる
+        oc = sc.get("overcast")
+        if oc:
+            tt = html.escape(oc.get("tt", ""))
+            depth_items.setdefault((weather.depth_index(float(oc["near_m"]) + 0.1), st), []).append(
+                f'<g class="cloud-overcast" opacity="{clouds.opacity(oc["c"]):.3f}"><title>{tt}</title>'
+                f'<rect x="0" y="{top_sky:.1f}" width="{W:.1f}" height="{bottom - top_sky:.1f}" fill="{OVERCAST_FILL}" '
+                f'clip-path="url(#cloudclip)"/></g>')
         shape_objs = []
         n_c = 0
         if opts["clumps"]:
@@ -1150,6 +1159,7 @@ CREDIT_WEATHER = "気象データ: Open-Meteo(気象庁 MSM ほか)"
 
 CREDIT_OSM = "© OpenStreetMap contributors"
 
+OVERCAST_FILL = "hsl(210 8% 74%)"    # 一時的な地点の図の、空一面の低い雲(雨の雲は灰色に見えるため、雲のかたまりの白とは分ける。仮)
 CREDIT_NOTE = "予報にもとづく目安です(答え合わせは少数)。縦は横の 1.5 倍"
 CREDIT_NOTE_TERRAIN = "縦は横の 1.5 倍"     # 地形だけの図(write_page の weather=False)
 
