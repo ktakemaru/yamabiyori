@@ -168,6 +168,7 @@ def main(argv=None):
     ap.add_argument("--lat", type=float, required=True)
     ap.add_argument("--lon", type=float, required=True)
     ap.add_argument("--elevation", type=float, required=True, help="渡された標高(m)。報告に並べるだけ")
+    ap.add_argument("--v-exag", type=float, default=1.5, help="縦の強調(縦は横の何倍か)。既定 1.5(76 座と同じ)")
     ap.add_argument("--date", help="天気を重ねる日(YYYY-MM-DD)。省くと地形だけ")
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", help="数値の報告(JSON)の保存先")
@@ -205,7 +206,7 @@ def main(argv=None):
         title = f"{a.name}からの展望(地形だけ)"
         suffix, notes, legend_html, fc_text = {weather.TERRAIN: ""}, {}, "", ""
     svg, ch, _st, banners = draw.render_figure(parts, ok, states, default, title,
-                                               seed_key=f"adhoc-{a.lat:.5f}-{a.lon:.5f}")
+                                               seed_key=f"adhoc-{a.lat:.5f}-{a.lon:.5f}", v_exag=a.v_exag)
     intro = (f"<p>一時的な地点(登録の山ではない。保存しない): 北緯 {a.lat:.5f}・東経 {a.lon:.5f}。"
              f"標高は、渡された値 {a.elevation:.0f}m と標高タイルの値 {tile_ele:.1f}m のうち、図には標高タイルの値(+ 目の高さ "
              f"{terrain.EYE_M}m)を使っています。{TERRAIN_ONLY_TEXT}。{fc_text}</p>")
@@ -213,13 +214,14 @@ def main(argv=None):
     info = draw.write_page(a.out, svg=svg, ch=ch, peaks=parts["peaks"], states=states, default=default,
                            notes=notes, banners=banners, title_base=title, title_suffix=suffix, intro=intro,
                            legend_html=legend_html, osm_used=False, gsi_partial=gsi_file is None,
-                           open_override=rule, weather=bool(a.date), credit_extra=tuple(extra))
+                           open_override=rule, weather=bool(a.date), credit_extra=tuple(extra), v_exag=a.v_exag)
     rep = {"point": {"name": a.name, "lat": a.lat, "lon": a.lon, "id": None},
            "elevation": {"given_m": a.elevation, "tile_m": round(tile_ele, 1), "used": "tile", "eye_m": terrain.EYE_M},
            "tiles": stats, "parts_sec": round(parts_sec, 1), "page_sec": round(time.time() - t2, 1),
            "sec": round(time.time() - t0, 1),
            "open_candidates": {k: {"az": round(x["az"], 1), "rule": x["rule"]} for k, x in cands.items()},
-           "open_used": used, "open_line": open_line,
+           "open_used": used, "open_line": open_line, "v_exag": a.v_exag,
+           "skyline_max_deg": round(float(np.max(np.asarray(parts["sky"]["ang"])[:, -1])), 2),
            "weather": None if wx is None else {"date": a.date, "summit": wx["summit"], "calls": wx["calls"],
                                                "sea_bands_removed": wx["sea_removed"]},
            "local_names": [{"display": r["display"], "class": r["class"], "az": round(r["az"], 1),

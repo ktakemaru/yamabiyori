@@ -857,7 +857,9 @@ def dir_name(az):
 
 # ---- 元: experiments/panorama/stage39_clouds.py ----
 
-def render_figure(parts, scenes, states, default, title, start_pct=clouds.START_PCT, note_extra="", seed_key="", opts=None):
+def render_figure(parts, scenes, states, default, title, start_pct=clouds.START_PCT, note_extra="", seed_key="", opts=None,
+                  v_exag=1.5):
+    """v_exag: 縦の強調(縦は横の何倍か)。既定 1.5(76 座の図)。一時的な地点の図だけが 1.0 などを渡す。"""
     opts = dict(clouds.OPTS, **(opts or {}))
     sky = parts["sky"]
     rows_by = {st: {x["key"]: x for x in sc["rows"]} for st, sc in scenes.items()}
@@ -878,12 +880,12 @@ def render_figure(parts, scenes, states, default, title, start_pct=clouds.START_
     note = (f"雲は描き始め {start_pct:g}%(仮)。雲の高さは気圧面(1000〜600hPa の 7 面)のジオポテンシャル高度。"
             f"雲海の帯は図の層の区切りごと({clouds.NEAR_THIN_KM:g}km 以下の区切りはうすい雲)、視点の高さをまたぐ雲の帯は 50km 先に置いた記号。"
             f"かすみ(視程)・木・格子より細かい雲・面の間の雲の高さは入っていません。{note_extra}")
-    svg, ch = render_v2(sky, peaks, az0=0.0, az1=360.0, px_per_deg=terrain.PX360, v_exag=1.5, title=title,
+    svg, ch = render_v2(sky, peaks, az0=0.0, az1=360.0, px_per_deg=terrain.PX360, v_exag=v_exag, title=title,
                             credit_extra="、" + weather.CREDIT35 + (terrain.OSM_CREDIT if parts["v"].get("osm_used") else ""),
                             note=note)
     svg = svg.replace(f">{CLIP_MARK}</text>", f">{clouds.NEAR_CLIP_TEXT}</text>")
     ch["near_peaks_clamped"] = clamped
-    px, v_ex = terrain.PX360, 1.5
+    px, v_ex = terrain.PX360, v_exag
     top_sky = 24 * ch["rows"] + 14 + 8
     amin, amax = ch["angle_range"]
     H, W = ch["height"], ch["width"]
@@ -1146,12 +1148,21 @@ ATTR_RE = r'{}="([\d.\-]+)"'
 
 TITLE_RE = re.compile(r" (\d+)m\)方位 [\d.]+° 距離 ([\d.]+)km")
 
-def credit_lines(osm_used: bool, gsi_partial: bool = False, weather: bool = True, extra=()):
-    """weather=False: 気象データの出典を外す(地形だけの図)。extra: 枠の中に足す行(既定は無し)。"""
+def exag_text(v_exag=1.5) -> str:
+    """縦の強調の書き方。既定(1.5)は従来の「縦は横の 1.5 倍」。"""
+    return f"縦は横の {v_exag:g} 倍" if v_exag != 1.0 else "縦と横は同じ縮尺(強調なし)"
+
+
+def credit_lines(osm_used: bool, gsi_partial: bool = False, weather: bool = True, extra=(), v_exag=1.5):
+    """weather=False: 気象データの出典を外す(地形だけの図)。extra: 枠の中に足す行(既定は無し)。
+    v_exag: 縦の強調(既定 1.5 のときは従来と同じ文)。"""
     a = [CREDIT_TILES, CREDIT_1003] + ([CREDIT_1003_PARTIAL] if gsi_partial else []) + ([CREDIT_WEATHER] if weather else [])
     if osm_used:
         a.append(CREDIT_OSM)
-    return [" / ".join(a), CREDIT_NOTE if weather else CREDIT_NOTE_TERRAIN] + list(extra)
+    note = CREDIT_NOTE if weather else CREDIT_NOTE_TERRAIN
+    if v_exag != 1.5:
+        note = note.replace(exag_text(1.5), exag_text(v_exag))
+    return [" / ".join(a), note] + list(extra)
 
 def _attr(s, name):
     m = re.search(ATTR_RE.format(name), s)
@@ -1366,7 +1377,7 @@ def time_bar(states, default, notes):
 
 def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_base, title_suffix, intro, legend_html,
                  osm_used, viewer_is_fuji=False, gsi_partial=False, terrain_key=None, extra_how="",
-                 open_override=None, weather=True, credit_extra=()):
+                 open_override=None, weather=True, credit_extra=(), v_exag=1.5):
     """返り値: ページの情報(大きさ・開いたときの方角・名前の置き方の数)。
     open_override: 開いたときの方角を外から決める({"az": 方位, "rule": 決まりの文})。省くと open_dirs(百名山・富士山)。
     weather=False: 地形だけの図(気象データの出典と雲の説明を出さない)。credit_extra: 図の枠の中の出典の下に足す行。
@@ -1390,7 +1401,7 @@ def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_b
             "landRows": LAND_MAX_ROWS, "freeZoom": FREE_HEIGHT_ZOOM, "fitMinRatio": FIT_MIN_RATIO,
             "fitMinRidge": FIT_MIN_RIDGE_PX, "wideFs": list(WIDE_FS), "wideRowH": WIDE_ROW_H,
             "wide": [[r, ANCHORS.index(a)] for r, a in zip(WL["rows"], WL["anc"])]}
-    lines = credit_lines(osm_used, gsi_partial, weather=weather, extra=credit_extra)
+    lines = credit_lines(osm_used, gsi_partial, weather=weather, extra=credit_extra, v_exag=v_exag)
     credit = "".join(f"<div>{html.escape(x)}</div>" for x in lines)
     vs = "".join(
         f'<p class="vstate wxt" data-st="{st}"{"" if st == default else " style=" + chr(34) + "display:none" + chr(34)}>'
@@ -1417,7 +1428,7 @@ def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_b
            f'山名と標高は「日本の主な山岳標高」(国土地理院)をもとに作成(百名山・76 座との対応づけと呼び名を加工)。'
            f'{"気象データは Open-Meteo(気象庁 MSM、無い時間は ECMWF IFS 0.25)。" if weather else ""}'
            f'{"展望地は © OpenStreetMap contributors(ODbL)。" if osm_used else ""}'
-           f'試作。縦は横の 1.5 倍に強調。計算で手前の山に隠れる山は名前を出していない。木・建物は計算に入らない。</p></details>')
+           f'試作。{"縦は横の " + format(v_exag, "g") + " 倍に強調" if v_exag != 1.0 else "縦と横は同じ縮尺(強調なし)"}。計算で手前の山に隠れる山は名前を出していない。木・建物は計算に入らない。</p></details>')
     head = (f'<!doctype html><html lang="ja"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title_base)}</title>'
             f'<style>{style(len(terrain.DEFAULT_BANDS))}{EXTRA_CSS}{CSS39}</style></head>')

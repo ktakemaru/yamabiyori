@@ -500,3 +500,22 @@ class TestPanoramaMustName(unittest.TestCase):
         L = draw.layout_names(items, 90, 390)
         self.assertGreaterEqual(L["rows"][0], 0)
         self.assertEqual(L["rows"][1], -1)
+
+
+class TestPanoramaVExag(unittest.TestCase):
+    """縦の強調は既定 1.5 のまま(76 座の図)。1.0 を渡したときだけ「強調なし」の文になる。"""
+
+    def test_default_text_unchanged(self):
+        from panorama import draw
+        self.assertEqual(draw.credit_lines(False)[1], draw.CREDIT_NOTE)
+        self.assertEqual(draw.credit_lines(False, weather=False)[1], draw.CREDIT_NOTE_TERRAIN)
+
+    def test_no_exaggeration_text(self):
+        from panorama import draw
+        self.assertIn("縦と横は同じ縮尺(強調なし)", draw.credit_lines(False, v_exag=1.0)[1])
+        self.assertNotIn("1.5", draw.credit_lines(False, v_exag=1.0)[1])
+
+    def test_render_figure_default_is_1_5(self):
+        import inspect
+        from panorama import draw
+        self.assertEqual(inspect.signature(draw.render_figure).parameters["v_exag"].default, 1.5)
