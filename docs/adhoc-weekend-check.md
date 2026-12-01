@@ -41,7 +41,7 @@
   --out out/panorama/adhoc_fumoto_2026-12-06_r1205.html --report out/panorama/adhoc_fumoto_2026-12-06_r1205.json
 ```
 
-武甲キャンプ場(12/1 に作った図と同じ引数):
+武甲キャンプ場(公開中のページに入れた図 `out/panorama/adhoc_bukou_2026-12-06_auto.html`(12/2 0:05 作成、縦の強調は案 A の auto で 1.0 倍・「広く」)と同じ引数):
 
 ```bash
 ./venv/Scripts/python.exe -X utf8 experiments/panorama_adhoc/adhoc_point.py --name 武甲キャンプ場 \
