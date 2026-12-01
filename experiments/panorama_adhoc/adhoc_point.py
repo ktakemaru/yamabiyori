@@ -35,7 +35,8 @@ TERRAIN_ONLY_TEXT = "地形だけの計算。木や建物は入っていない"
 NO_SEA_TEXT = "雲海の帯は出していない(視点が谷底のため)"
 HOURS = (6, 8, 10, 12)
 DEFAULT_HOUR = 8
-OPEN_ORDER = ("named_local", "skyline_window_high")   # 先に試す順(2026-12-01 利用者の決定)
+OPEN_ORDER = ("named_local", "skyline_window_high")
+STEEP_DEG = 8.0      # 案 A(2026-12-01 利用者の決定): 輪郭のいちばん高い所がこれ以上なら 1.0 倍・「広く」で開く(保存済みの 76 座 9 座は最大 5.5°)   # 先に試す順(2026-12-01 利用者の決定)
 WINDOW_DEG = 45.0     # 「標準」の幅(draw.open_dirs の "45" と同じ)
 
 
@@ -168,7 +169,10 @@ def main(argv=None):
     ap.add_argument("--lat", type=float, required=True)
     ap.add_argument("--lon", type=float, required=True)
     ap.add_argument("--elevation", type=float, required=True, help="渡された標高(m)。報告に並べるだけ")
-    ap.add_argument("--v-exag", type=float, default=1.5, help="縦の強調(縦は横の何倍か)。既定 1.5(76 座と同じ)")
+    ap.add_argument("--v-exag", default="auto",
+                    help="縦の強調(縦は横の何倍か)。auto(既定): 案 A(輪郭のいちばん高い所が 8° 以上なら 1.0 倍で「広く」で開く、"
+                         "それ未満は 1.5 倍で従来の開き方)。数を渡すとその倍率(開き方は従来)")
+    ap.add_argument("--open-deg", type=int, choices=(90, 45, 20), help="せまい画面で開く縮尺を決める(既定は上の auto に従う)")
     ap.add_argument("--date", help="天気を重ねる日(YYYY-MM-DD)。省くと地形だけ")
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", help="数値の報告(JSON)の保存先")
@@ -183,13 +187,23 @@ def main(argv=None):
     t1 = time.time()
     parts, forced_rows = figure_parts_adhoc(v, ctx, forced)
     parts_sec = time.time() - t1
+    sky_max = float(np.max(np.asarray(parts["sky"]["ang"])[:, -1]))
+    if a.v_exag == "auto":
+        steep = sky_max >= STEEP_DEG
+        v_exag, open_deg = (1.0, 90) if steep else (1.5, None)
+        exag_rule = (f"輪郭のいちばん高い所 {sky_max:.1f}° が {STEEP_DEG:g}° 以上なので、強調なし(1.0 倍)・「広く」で開く" if steep
+                     else f"輪郭のいちばん高い所 {sky_max:.1f}° が {STEEP_DEG:g}° 未満なので、76 座と同じ 1.5 倍")
+    else:
+        v_exag, open_deg, exag_rule = float(a.v_exag), None, f"縦の強調を {float(a.v_exag):g} 倍に指定"
+    if a.open_deg:
+        open_deg = a.open_deg
     cands = open_candidates(parts, forced_rows)
     used = next(k for k in OPEN_ORDER if k in cands)
     rule = cands[used]
     low = cands["skyline_window_low"]
     open_line = f"いちばん開けている方角: {draw.dir_name(low['az'])}(方位 {low['az']:.0f}°。{low['rule']})"
     tile_ele = float(parts["viewer"]["ele_m"])
-    extra = [TERRAIN_ONLY_TEXT, open_line]
+    extra = [TERRAIN_ONLY_TEXT, open_line, f"縦の強調: {exag_rule}"]
     wx = None
     if a.date:
         wx = weather_scenes(parts, forced_rows, ctx, a.date)
@@ -206,7 +220,7 @@ def main(argv=None):
         title = f"{a.name}からの展望(地形だけ)"
         suffix, notes, legend_html, fc_text = {weather.TERRAIN: ""}, {}, "", ""
     svg, ch, _st, banners = draw.render_figure(parts, ok, states, default, title,
-                                               seed_key=f"adhoc-{a.lat:.5f}-{a.lon:.5f}", v_exag=a.v_exag)
+                                               seed_key=f"adhoc-{a.lat:.5f}-{a.lon:.5f}", v_exag=v_exag)
     intro = (f"<p>一時的な地点(登録の山ではない。保存しない): 北緯 {a.lat:.5f}・東経 {a.lon:.5f}。"
              f"標高は、渡された値 {a.elevation:.0f}m と標高タイルの値 {tile_ele:.1f}m のうち、図には標高タイルの値(+ 目の高さ "
              f"{terrain.EYE_M}m)を使っています。{TERRAIN_ONLY_TEXT}。{fc_text}</p>")
@@ -214,14 +228,15 @@ def main(argv=None):
     info = draw.write_page(a.out, svg=svg, ch=ch, peaks=parts["peaks"], states=states, default=default,
                            notes=notes, banners=banners, title_base=title, title_suffix=suffix, intro=intro,
                            legend_html=legend_html, osm_used=False, gsi_partial=gsi_file is None,
-                           open_override=rule, weather=bool(a.date), credit_extra=tuple(extra), v_exag=a.v_exag)
+                           open_override=rule, weather=bool(a.date), credit_extra=tuple(extra), v_exag=v_exag,
+                           open_deg=open_deg)
     rep = {"point": {"name": a.name, "lat": a.lat, "lon": a.lon, "id": None},
            "elevation": {"given_m": a.elevation, "tile_m": round(tile_ele, 1), "used": "tile", "eye_m": terrain.EYE_M},
            "tiles": stats, "parts_sec": round(parts_sec, 1), "page_sec": round(time.time() - t2, 1),
            "sec": round(time.time() - t0, 1),
            "open_candidates": {k: {"az": round(x["az"], 1), "rule": x["rule"]} for k, x in cands.items()},
-           "open_used": used, "open_line": open_line, "v_exag": a.v_exag,
-           "skyline_max_deg": round(float(np.max(np.asarray(parts["sky"]["ang"])[:, -1])), 2),
+           "open_used": used, "open_line": open_line, "v_exag": v_exag, "open_deg": open_deg,
+           "exag_rule": exag_rule, "skyline_max_deg": round(sky_max, 2),
            "weather": None if wx is None else {"date": a.date, "summit": wx["summit"], "calls": wx["calls"],
                                                "sea_bands_removed": wx["sea_removed"]},
            "local_names": [{"display": r["display"], "class": r["class"], "az": round(r["az"], 1),

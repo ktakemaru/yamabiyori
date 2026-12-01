@@ -1291,7 +1291,7 @@ function layout(){
  if(m!==mode){mode=m;body.classList.toggle('wide',m==='wide');body.classList.toggle('narrow',m==='narrow');
   if(m==='wide'){restore();wideNames();omit(null);if(az===null)az=D.open.wide.az;go();return}
   svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('preserveAspectRatio','xMinYMin meet');
-  if(deg===null)deg=W>=D.openWideZoom?90:45;}
+  if(deg===null)deg=D.openDeg||(W>=D.openWideZoom?90:45);}
  if(mode==='wide'){go();return}
  if(az===null)az=D.open[String(deg)].az;
  var w=vw(),span=deg*PX,k=w/span,ldeg=deg,L,nr,bw=W;
@@ -1377,11 +1377,12 @@ def time_bar(states, default, notes):
 
 def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_base, title_suffix, intro, legend_html,
                  osm_used, viewer_is_fuji=False, gsi_partial=False, terrain_key=None, extra_how="",
-                 open_override=None, weather=True, credit_extra=(), v_exag=1.5):
+                 open_override=None, weather=True, credit_extra=(), v_exag=1.5, open_deg=None):
     """返り値: ページの情報(大きさ・開いたときの方角・名前の置き方の数)。
     open_override: 開いたときの方角を外から決める({"az": 方位, "rule": 決まりの文})。省くと open_dirs(百名山・富士山)。
     weather=False: 地形だけの図(気象データの出典と雲の説明を出さない)。credit_extra: 図の枠の中の出典の下に足す行。
-    3 つとも省いたときの出力は従来と同じ。"""
+    v_exag: 縦の強調(既定 1.5)。open_deg: せまい画面で開いたときの縮尺(90 =「広く」など。省くと画面の幅で決める従来の決まり)。
+    どれも省いたときの動きは従来と同じ。"""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     svg2, items = annotate_svg(svg)
     W = ch["width"]
@@ -1401,6 +1402,8 @@ def write_page(path, *, svg, ch, peaks, states, default, notes, banners, title_b
             "landRows": LAND_MAX_ROWS, "freeZoom": FREE_HEIGHT_ZOOM, "fitMinRatio": FIT_MIN_RATIO,
             "fitMinRidge": FIT_MIN_RIDGE_PX, "wideFs": list(WIDE_FS), "wideRowH": WIDE_ROW_H,
             "wide": [[r, ANCHORS.index(a)] for r, a in zip(WL["rows"], WL["anc"])]}
+    if open_deg is not None:
+        data["openDeg"] = int(open_deg)
     lines = credit_lines(osm_used, gsi_partial, weather=weather, extra=credit_extra, v_exag=v_exag)
     credit = "".join(f"<div>{html.escape(x)}</div>" for x in lines)
     vs = "".join(

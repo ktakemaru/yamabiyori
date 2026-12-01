@@ -519,3 +519,17 @@ class TestPanoramaVExag(unittest.TestCase):
         import inspect
         from panorama import draw
         self.assertEqual(inspect.signature(draw.render_figure).parameters["v_exag"].default, 1.5)
+
+
+class TestPanoramaOpenDeg(unittest.TestCase):
+    """open_deg を省いたときは、ページのデータに openDeg が入らない(76 座の図の開き方は従来どおり)。"""
+
+    def test_js_falls_back_without_open_deg(self):
+        from panorama import draw
+        self.assertIn("deg=D.openDeg||(W>=D.openWideZoom?90:45)", draw.JS39)
+
+    def test_auto_rule_threshold(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                        "experiments", "panorama_adhoc"))
+        import adhoc_point
+        self.assertEqual(adhoc_point.STEEP_DEG, 8.0)
