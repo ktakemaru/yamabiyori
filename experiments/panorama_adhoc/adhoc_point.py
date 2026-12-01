@@ -298,6 +298,113 @@ def judge(los, low_pct, viewer_m, target_m, low_top_m=LOW_CLOUD_TOP_M):
                    else "視線")}
 
 
+def facing_mid(parts, ctx, az, dist_m, summit_angle, step_m=25.0):
+    """こちら向きの斜面の、見上げる角度が山頂の半分あたりに見える地表の点(山の内部の点ではない)。
+    視点から山の方角に地形をたどり、見えている地表の点(手前のどの点より角度が高い点)のうち、角度が山頂の半分にいちばん近い点。
+    返り値: {"lat","lon","ele_m","dist_m","angle"} or None。"""
+    v = parts["viewer"]
+    obs = v["ele_m"] + terrain.EYE_M
+    el = terrain.DrawElev3(ctx["z11"], ctx["z14"])
+    ds = np.arange(step_m * 4, dist_m, step_m)
+    if len(ds) == 0:
+        return None
+    la, lo = terrain.dest_points(v["lat"], v["lon"], np.full(ds.shape, az), ds)
+    h = np.asarray(el.at(la, lo, ds), dtype=float)
+    ang = np.array([terrain.angle_deg(obs, float(hh), float(d)) for hh, d in zip(h, ds)])
+    run_max = np.maximum.accumulate(np.where(np.isfinite(ang), ang, -90.0))
+    vis = np.where(np.isfinite(ang) & (ang >= run_max - 1e-9))[0]
+    if len(vis) == 0:
+        return None
+    k = vis[int(np.argmin(np.abs(ang[vis] - summit_angle / 2.0)))]
+    return {"lat": float(la[k]), "lon": float(lo[k]), "ele_m": float(h[k]), "dist_m": float(ds[k]), "angle": float(ang[k])}
+
+
+def body_width_deg(parts, az, angle):
+    """その山の方位のまわりで、輪郭がその角度以上に続く方位の幅(山の見かけの幅。かたまりの大きさに使う)。"""
+    sky = parts["sky"]
+    azs = np.asarray(sky["az"])[:-1] % 360.0
+    top = np.asarray(sky["ang"])[:-1, -1]
+    step = float(azs[1] - azs[0]) if len(azs) > 1 else 1.0
+    j0 = int(np.argmin(np.abs(((azs - az) + 180.0) % 360.0 - 180.0)))
+    n = len(azs)
+    w = 1
+    for sgn in (1, -1):
+        k = 1
+        while k < n // 2 and top[(j0 + sgn * k) % n] >= angle:
+            k += 1
+        w += k - 1
+    return w * step
+
+
+def los_apply(parts, ctx, wx, day, names_):
+    """名前の出る山(予報の地点のある山)のうち names_ の山について、時刻ごとに山頂と中腹への視線の雲を判定し、
+    場面の行に、名前のうすさ(かすむ・隠れる)と「隠れる」のかたまり(los_clump)を書く。返り値: {山: {時刻: {...}}}。"""
+    from panorama import clouds
+    v = parts["viewer"]
+    obs = v["ele_m"] + terrain.EYE_M
+    camp_g = model_ground(v["lat"], v["lon"])["ground_m"]
+    out = {}
+    for p in parts["peaks"]:
+        if p["label"] not in names_:
+            continue
+        row = next(r for r in parts["rows"] if r["id"] == p["row_id"])
+        pt = (parts.get("points") or {}).get(p["row_id"])
+        if pt is None:
+            m = ctx["materials_by_id"][p["row_id"]]
+            pt = {"lat": m["lat"], "lon": m["lon"], "elev_m": float(m["ele_m"])}
+        dist_m = row["dist_km"] * 1000.0
+        mid = facing_mid(parts, ctx, row["az"], dist_m, row["summit_angle"])
+        top_g = model_ground(pt["lat"], pt["lon"])["ground_m"]
+        mid_g = model_ground(mid["lat"], mid["lon"])["ground_m"] if mid else None
+        res = {"summit_m": pt["elev_m"], "mid": mid, "model_ground": {"viewer": camp_g, "summit": top_g, "mid": mid_g}, "hours": {}}
+        for st, sc in wx["scenes"].items():
+            hour = next(h for s2, _, h in wx["states"] if s2 == st)
+            vf = weather.get_fc(v["lat"], v["lon"], day, [hour])
+            tf = weather.get_fc(pt["lat"], pt["lon"], day, [hour])
+            iv, it = weather.idx_of(vf, hour), weather.idx_of(tf, hour)
+            low = weather.point_summary(vf, iv)["low"]
+            lv_v = valid_levels(vf, iv, camp_g)
+            s_ = los_clouds(lv_v, valid_levels(tf, it, top_g), obs, pt["elev_m"])
+            js = judge(s_, low, obs, pt["elev_m"])
+            jm, m_ = None, None
+            if mid:
+                mf = weather.get_fc(mid["lat"], mid["lon"], day, [hour])
+                im = weather.idx_of(mf, hour)
+                m_ = los_clouds(lv_v, valid_levels(mf, im, mid_g), obs, mid["ele_m"])
+                jm = judge(m_, low, obs, mid["ele_m"])
+            worst = max([j for j in (js, jm) if j], key=lambda j: j["value"] if j["value"] is not None else -1)
+            res["hours"][hour[-5:]] = {"low": low, "summit": {"combined": s_["combined"], **js},
+                                       "mid": None if jm is None else {"combined": m_["combined"], **jm}}
+            srow = next((x for x in sc["rows"] if x["key"] == p["row_id"]), None)
+            if srow is None or worst["value"] is None:
+                continue
+            if worst["class"] in ("かすむ", "隠れる"):
+                srow["name_opacity"] = min(srow.get("name_opacity", 1.0), clouds.name_opacity(worst["value"]))
+            if worst["class"] == "隠れる":
+                a_lo = mid["angle"] if mid else row["summit_angle"] / 2.0
+                srow["los_clump"] = {"c": float(worst["value"]), "a_lo": a_lo, "a_hi": row["summit_angle"] + 0.6,
+                                     "w_deg": max(2.0, body_width_deg(parts, row["az"], a_lo)),
+                                     "tt": f"{p['label']}: 視線の途中の雲で隠れる見込み(判定の値 {worst['value']:.0f}%)"}
+        out[p["label"]] = res
+    return out
+
+
+def los_lines(los, name_, states):
+    """図の枠の中の 3 行(山の見え方・キャンプ場の低層雲・注意)。"""
+    r = los.get(name_)
+    if not r:
+        return []
+    hs = [h[-5:] for _, _, h in states if h]
+    def cls(j):
+        return "—" if j is None else j["class"]
+    a = "・".join(f"{int(h[:2])}時 山頂 {cls(r['hours'][h]['summit'])}/中腹 {cls(r['hours'][h]['mid'])}"
+                 for h in hs if h in r["hours"])
+    b = "・".join(f"{int(h[:2])}時 {r['hours'][h]['low']:.0f}%" for h in hs if h in r["hours"])
+    return [f"{name_}の見え方(視線の途中の雲から): {a}",
+            f"キャンプ場の低層雲(空全体の見た目): {b}",
+            f"高さの段のあいだの雲量は推定。しきい値({LOS_HAZY_PCT:g}%・{LOS_HIDDEN_PCT:g}%)は仮の値"]
+
+
 def skyline_max_info(parts):
     """輪郭のいちばん高い所の方位と見上げる角度、その方位(±2°)で輪郭を作っている山(見える山のうち、見上げる角度が輪郭に近い順)。"""
     sky = parts["sky"]
@@ -328,6 +435,8 @@ def main(argv=None):
     ap.add_argument("--date", help="天気を重ねる日(YYYY-MM-DD)。省くと地形だけ")
     ap.add_argument("--open-toward", help="開く方角をこの山(図に名前の出る山の呼び名)の方角にする。例: 富士山")
     ap.add_argument("--must", nargs="*", help="必ず名前を出す山の呼び名(76 座・百名山・一時的な辞書の山)。省くと一時的な辞書の山すべて")
+    ap.add_argument("--los", nargs="*", help="視線の途中の雲で見え方を判定する山(名前の出る山の呼び名)。例: 富士山 毛無山")
+    ap.add_argument("--los-line", help="見え方を図の枠の中に 1 行で書く山。例: 富士山")
     ap.add_argument("--summit-cloud", nargs="*", help="山頂の高さの雲量を 1 行で出す山の呼び名。省くと一時的な辞書の山")
     ap.add_argument("--no-sea-reason", default="視点が谷底のため", help="雲海の帯を出さない理由(図の枠の中の行に括弧で付ける)")
     ap.add_argument("--out", required=True)
@@ -375,6 +484,11 @@ def main(argv=None):
         wx = weather_scenes(parts, forced_rows, ctx, a.date, summit_names=a.summit_cloud)
         states, ok, default = wx["states"], wx["scenes"], wx["default"]
         extra += [NO_SEA_TEXT + (f"({a.no_sea_reason})" if a.no_sea_reason else "")] + wx["summit_lines"]
+        if a.los:
+            los = los_apply(parts, ctx, wx, a.date, a.los)
+            wx["los"] = los
+            if a.los_line:
+                extra += los_lines(los, a.los_line, states)
         title = f"{a.name}からの展望と雲({a.date})"
         suffix = {st: (f"・{int(h[-5:-3])} 時" if h else "・地形だけ") for st, _, h in states}
         notes = draw.state_notes(states, ok, weather.sunrise_from_main_cache(a.lat, a.lon, a.date))
@@ -406,7 +520,7 @@ def main(argv=None):
            "must": {n: next(({"shown": True, "tier": p["tier"], "az": round(p["az"], 1)} for p in parts["peaks"]
                              if p["label"] == n), {"shown": False}) for n in (a.must or [])},
            "weather": None if wx is None else {"date": a.date, "summit": wx["summit"], "calls": wx["calls"],
-                                               "sea_bands_removed": wx["sea_removed"]},
+                                               "sea_bands_removed": wx["sea_removed"], "los": wx.get("los")},
            "local_names": [{"display": r["display"], "class": r["class"], "az": round(r["az"], 1),
                             "dist_km": round(r["dist_km"], 2), "summit_angle": round(r["summit_angle"], 2),
                             "vh_deg": round(r["vh_deg"], 2)} for r in forced_rows],
