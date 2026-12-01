@@ -1050,25 +1050,6 @@ def render_figure(parts, scenes, states, default, title, start_pct=clouds.START_
                              f"約{gp['bottom']:.0f}〜{gp['top']:.0f}m 雲量 {weather.r0(gp['c'])}%")
             specs.append({"thin": False, "bi": weather.depth_index(d_m), "x": xx, "y": yc, "c": gp["c"], "w": wpx, "h": hpx,
                           "seed": clouds.seed_of("clump", seed_key, x["key"]), "key": x["key"], "tt": tt})
-        # 一時的な地点の図だけ: 行に los_clump があるときのかたまり(2026-12-02 から実験では使っていない。消すかは利用者の確認待ち)
-        for x in sc["rows"]:
-            lc = x.get("los_clump")
-            if not lc:
-                continue
-            fm = fig_mts.get(x["key"])
-            y_top, y_bot = Y(lc["a_hi"]), Y(lc["a_lo"])
-            x0, w_all, h_all = X(fm["fig_az"] if fm else x["az"]), lc["w_deg"] * px, max(8.0, y_bot - y_top)
-            # 山の見えている部分(中腹〜山頂)を覆うように、かたまりを格子に並べて重ねる(1 つの大きなかたまりは形が崩れるため)
-            n_rows = 2 if h_all > 40 else 1
-            n_cols = max(1, int(round(w_all / max(h_all / n_rows, 1.0))))
-            tw, th_ = w_all / n_cols * 1.6, h_all / n_rows * 1.6
-            for ri in range(n_rows):
-                for ci in range(n_cols):
-                    specs.append({"thin": False, "bi": weather.depth_index(x["dist_km"] * 1000.0),
-                                  "x": x0 - w_all / 2.0 + w_all * (ci + 0.5) / n_cols,
-                                  "y": y_top + h_all * (ri + 0.5) / n_rows, "c": lc["c"], "w": tw, "h": th_,
-                                  "seed": clouds.seed_of("los", seed_key, f"{x['key']}-{ri}-{ci}"), "key": x["key"],
-                                  "tt": html.escape(lc["tt"])})
         # 一時的な地点の図だけ: 空一面の低い雲(場面に overcast があるときだけ。76 座の場面には無い)。
         # 雲の底の高さは予報では分からないので、near_m より先の景色と空の全体に、雲量に応じた濃さの雲を一様に重ねる
         oc = sc.get("overcast")

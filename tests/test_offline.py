@@ -587,13 +587,3 @@ class TestPanoramaLineOfSight(unittest.TestCase):
         self.assertEqual(ap.judge(los, 96, 839.0, 3776.0)["class"], "隠れる")
         self.assertEqual(ap.judge(los, 96, 839.0, 1997.0)["class"], "かすむ")
 
-
-class TestPanoramaLosClumpOnlyWhenMarked(unittest.TestCase):
-    """視線の雲のかたまりは、行に los_clump があるときだけ(76 座の場面の行には付かない)。"""
-
-    def test_draw_reads_los_clump_key_only(self):
-        import inspect
-        from panorama import draw, weather
-        src = inspect.getsource(draw.render_figure)
-        self.assertIn('lc = x.get("los_clump")', src)
-        self.assertNotIn("los_clump", inspect.getsource(weather))

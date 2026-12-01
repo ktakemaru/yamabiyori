@@ -320,26 +320,9 @@ def facing_mid(parts, ctx, az, dist_m, summit_angle, step_m=25.0):
     return {"lat": float(la[k]), "lon": float(lo[k]), "ele_m": float(h[k]), "dist_m": float(ds[k]), "angle": float(ang[k])}
 
 
-def body_width_deg(parts, az, angle):
-    """その山の方位のまわりで、輪郭がその角度以上に続く方位の幅(山の見かけの幅。かたまりの大きさに使う)。"""
-    sky = parts["sky"]
-    azs = np.asarray(sky["az"])[:-1] % 360.0
-    top = np.asarray(sky["ang"])[:-1, -1]
-    step = float(azs[1] - azs[0]) if len(azs) > 1 else 1.0
-    j0 = int(np.argmin(np.abs(((azs - az) + 180.0) % 360.0 - 180.0)))
-    n = len(azs)
-    w = 1
-    for sgn in (1, -1):
-        k = 1
-        while k < n // 2 and top[(j0 + sgn * k) % n] >= angle:
-            k += 1
-        w += k - 1
-    return w * step
-
-
 def los_apply(parts, ctx, wx, day, names_):
     """名前の出る山(予報の地点のある山)のうち names_ の山について、時刻ごとに山頂と中腹への視線の雲を判定し、
-    場面の行に、名前のうすさ(かすむ・隠れる)と「隠れる」のかたまり(los_clump)を書く。返り値: {山: {時刻: {...}}}。"""
+    場面の行に名前のうすさ(かすむ・隠れる)を書き、視点の低層雲%が高い時刻は場面に空一面の低い雲(overcast)を書く。返り値: {山: {時刻: {...}}}。"""
     from panorama import clouds
     v = parts["viewer"]
     obs = v["ele_m"] + terrain.EYE_M
