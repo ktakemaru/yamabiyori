@@ -357,7 +357,7 @@ ChatGPT の無料枠でも試せるよう、Codex が読む量と試行回数を
 https://github.com/ktakemaru/yamabiyori.git をこのフォルダに clone して、AGENTS.md の手順どおりにセットアップし、軽量実行(--limit 3)で動作確認してください。
 ```
 
-途中でネットワーク(pip や天気データの取得)の許可を求められたら、許可する。
+通信や承認を求められたら、内容を確認してから許可する(ライブラリの導入 `pip install` は PyPI へ、天気データの取得は Open-Meteo への通信)。
 天気データの取得に失敗したときは、たいてい Open-Meteo 側の一時的な問題なので、時間をおいてやり直す。
 
 Codex は [AGENTS.md](AGENTS.md)(セットアップ・成功条件・変更してよい範囲)に従います。CLI・IDE拡張や macOS でも使えます(CLI ならフォルダに移動して `codex` を起動)。
