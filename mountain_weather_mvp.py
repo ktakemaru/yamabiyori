@@ -684,6 +684,7 @@ def select_pool(regions, limit):
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    core.reset_fetched_at()   # 2026-12-07: この回に使った予報の取得の時刻を数え直す
     regions = args.region or REGION_FILTER
     pool, error = select_pool(regions, args.limit)
     if error:
@@ -705,6 +706,7 @@ def main(argv=None) -> int:
         core.configure_open_meteo_pacing(enabled=False)
     json_out = getattr(args, "json_out", None)
     if code == 0 and json_out:
+        args.report_data["oldest_fetched_at"] = core.fetched_at_iso(core.oldest_fetched_at())   # 2026-12-07: 使った予報のいちばん古い取得の時刻
         return write_report_json(json_out, args.report_data)
     return code
 

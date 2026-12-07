@@ -421,6 +421,7 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 # 探索モードのレポートのランキングは、既定で1つの表(「行ける山」と「見送る山」(危険信号が警戒以上)の2つの表に分けるには --ranking-layout split)
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --ranking-layout split
 # --json-out の JSON には、各山の変わらない ID(`id`: m001〜。並べ替えても変わらない)が入る。76座に無い山(--name)は null
+# --json-out の JSON の oldest_fetched_at は、その回に使った予報のうち、いちばん古い取得の時刻(日本時間。予報の保存から読んだ分は保存したときの時刻。無ければ null)。generated は実行した日
 
 # テスト(オフライン)
 ./venv/Scripts/python.exe -X utf8 -m unittest
