@@ -1507,6 +1507,36 @@ def _save_cache(path: str, data: dict) -> None:
     os.replace(tmp_path, path)
 
 
+# ---------------------------------------------------------------------------
+# 2026-12-07: この回に使った予報の取得の時刻(--json-out の oldest_fetched_at)。
+# 予報の保存(キャッシュ)から読んだ分は、保存にある _fetched_at(取得したときの時刻)。足りない変数だけを取り足した
+# 保存は、前からある分の時刻(古いほう)。通信もスコアも変えない(使った値の時刻を覚えるだけ)。
+_USED_FETCHED_AT: list = []
+
+
+def note_fetched_at(ts) -> None:
+    """使った予報の取得の時刻(UNIX 秒)を覚える。数でない・0 以下は覚えない(時刻の無い保存)。"""
+    if isinstance(ts, (int, float)) and not isinstance(ts, bool) and ts > 0:
+        _USED_FETCHED_AT.append(float(ts))
+
+
+def reset_fetched_at() -> None:
+    _USED_FETCHED_AT.clear()
+
+
+def oldest_fetched_at():
+    """この回に使った予報のうち、いちばん古い取得の時刻(UNIX 秒)。無ければ None。"""
+    return min(_USED_FETCHED_AT) if _USED_FETCHED_AT else None
+
+
+def fetched_at_iso(ts):
+    """UNIX 秒 → 日本時間の ISO 8601(秒まで。例 2026-12-07T06:40:12+09:00)。None はそのまま。"""
+    if ts is None:
+        return None
+    from datetime import datetime, timedelta, timezone
+    return datetime.fromtimestamp(float(ts), timezone(timedelta(hours=9))).replace(microsecond=0).isoformat()
+
+
 def fetch_open_meteo(lat: float, lon: float, hourly: list = None, daily: list = None,
                       days: int = 14, model: str = None, force_refresh: bool = False,
                       past_days: int = 0) -> dict:
@@ -1553,6 +1583,7 @@ def fetch_open_meteo(lat: float, lon: float, hourly: list = None, daily: list = 
     missing_daily = [v for v in daily if v not in have_daily]
 
     if is_fresh and not missing_hourly and not missing_daily:
+        note_fetched_at(cached.get("_fetched_at"))   # 2026-12-07: 保存から読んだ分は、取得したときの時刻
         return cached
 
     fetch_hourly = missing_hourly if is_fresh else hourly
@@ -1611,7 +1642,10 @@ def fetch_open_meteo(lat: float, lon: float, hourly: list = None, daily: list = 
         merged.setdefault("hourly", {})
         merged.setdefault("daily", {})
 
+    if is_fresh:
+        note_fetched_at(cached.get("_fetched_at"))   # 2026-12-07: 取り足した保存は、前からある分の時刻(下で上書きする前に)
     merged["_fetched_at"] = time_module.time()
+    note_fetched_at(merged["_fetched_at"])
     _save_cache(path, merged)
     return merged
 

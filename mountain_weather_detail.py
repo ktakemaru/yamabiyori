@@ -52,6 +52,7 @@ from mountain_weather_core import (
     PRECIP_TIMING_BOUNDARY_HIGH, PRECIP_TIMING_NOTE,
     get_with_retry, CACHE_DIR, CACHE_TTL_SECONDS, _load_cache, _save_cache,
     fetch_open_meteo,
+    note_fetched_at, reset_fetched_at, oldest_fetched_at, fetched_at_iso,
     WET_HOUR_PRECIP_THRESHOLD_PCT, WET_HOUR_MSM_PRECIP_MM, WET_HOUR_RH_PCT, WET_HOUR_MOIST_CLOUD_PCT,
     LIFT_RULE_ENABLED, LIFT_MIN_WIND_MS, LIFT_MIN_RH_BOTTOM_PCT,
     MSM_PRECIP_VAR, wet_fraction,
@@ -2354,6 +2355,7 @@ def fetch_ensemble(lat: float, lon: float, hourly: list, days: int = FORECAST_DA
     missing = [v for v in hourly if f"{v}_member01" not in have]
 
     if is_fresh and not missing:
+        note_fetched_at(cached.get("_fetched_at"))   # 2026-12-07: 保存から読んだ分は、取得したときの時刻
         return cached
 
     fetch_vars = missing if is_fresh else hourly
@@ -2365,6 +2367,7 @@ def fetch_ensemble(lat: float, lon: float, hourly: list, days: int = FORECAST_DA
     fresh = resp.json()
 
     if is_fresh:
+        note_fetched_at(cached.get("_fetched_at"))   # 2026-12-07: 取り足した保存は、前からある分の時刻(上書きする前に)
         merged = cached
         merged.setdefault("hourly", {}).update(fresh.get("hourly", {}))
     else:
@@ -2372,6 +2375,7 @@ def fetch_ensemble(lat: float, lon: float, hourly: list, days: int = FORECAST_DA
         merged.setdefault("hourly", {})
 
     merged["_fetched_at"] = time_module.time()
+    note_fetched_at(merged["_fetched_at"])
     _save_cache(path, merged)
     return merged
 
@@ -3017,6 +3021,7 @@ def main(argv=None) -> int:
     """Exit code: 0 = done, 2 = bad arguments (unknown/ambiguous --mountain, --out without
     --mountain/--list) or the forecast fetch failed."""
     args = parse_args(argv)
+    reset_fetched_at()   # 2026-12-07: この回に使った予報の取得の時刻を数え直す
     custom_given = any(v is not None for v in (args.name, args.lat, args.lon, args.elevation))
     if custom_given and (args.mountain is not None or args.list):
         print("--name・--lat・--lon・--elevation(登録外の山)は --mountain・--list と一緒に使えません。")
@@ -3087,6 +3092,7 @@ def main(argv=None) -> int:
             return code
         code = run_with_output_file(args.out, run_single) if args.out else run_single()
         if code == 0 and args.json_out:
+            report["oldest_fetched_at"] = fetched_at_iso(oldest_fetched_at())   # 2026-12-07: 使った予報のいちばん古い取得の時刻
             return write_report_json(args.json_out, report)
         return code
 
