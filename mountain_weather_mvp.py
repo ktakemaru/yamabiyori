@@ -33,6 +33,7 @@ from datetime import date, datetime, timedelta
 import mountain_terrain as terrain
 from cli_output import run_with_output_file
 import cloud_grid   # 2026-12-08: 地図の全面の雲(--cloud-grid を付けたときだけ使う)
+import sky_above    # 2026-12-09: 頭の上の雲(--json-out の sky_above。見せるためだけの値。点数・順位には使わない)
 from report_data import access_label, hazard_class, rank_key, row_to_json, tie_note, write_report_json
 
 import mountain_weather_core as core
@@ -725,6 +726,7 @@ def run_ranking(args, regions, pool) -> int:
 
     # date -> list of per-mountain results for that date
     by_date: dict[str, list] = {d: [] for d in target_dates}
+    sky_block = sky_above.empty_block()   # 2026-12-09: 頭の上の雲(取った予報から数えるだけ。通信を増やさない)
 
     for mtn in pool:
         try:
@@ -740,6 +742,7 @@ def run_ranking(args, regions, pool) -> int:
             print(f"  ({mtn['name']}: 取得失敗のためスキップ - {e})")
             continue
         fetched += 1
+        sky_above.add_mountain(sky_block, mtn.get("id"), forecast, mtn["elevation_m"], target_dates)
         by_day = window_scores_by_day(forecast)
         for d in target_dates:
             if d in by_day:
@@ -832,6 +835,8 @@ def run_ranking(args, regions, pool) -> int:
         "precip_timing_note": PRECIP_TIMING_NOTE, "terrain_attribution": terrain.ATTRIBUTION, "days": [],
         # 2026-12-08: 対象の山の座標(レポートの地図 scripts/render_report.py --map 用。MOUNTAINS の値のまま。足しただけで、ほかの項目は変えていない)
         "mountains": [{k: m.get(k) for k in ("id", "name", "lat", "lon", "elevation_m", "region", "access")} for m in pool],
+        # 2026-12-09: 頭の上の雲(日 → 山の id → 日の値と段階。sky_above.py)。足しただけで、ほかの項目は変えていない
+        "sky_above": sky_block,
     }
 
     for week_label, day_range in (("=== 今週 (0-6日先) ===", range(0, 7)),

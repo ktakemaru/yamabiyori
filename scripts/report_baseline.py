@@ -26,6 +26,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 from report_data import access_label, hazard_severity, rank_key, shown_score, tie_note  # noqa: E402  同点の並び・同点の数は探索モードと同じ関数で決める
 sys.path.append(str(Path(__file__).resolve().parent))   # scripts/(report_map を読むため)
 import report_map  # noqa: E402  探索モードの地図(--map を付けたときだけ使う。2026-12-08)
+import sky_above  # noqa: E402  頭の上の雲の文(数値データに sky_above があるときだけ使う。2026-12-09)
 
 DATE_RE = re.compile(r"^\d{4}-(\d\d)-(\d\d)\((.)\)$")
 NAME_RE = re.compile(r"^(.*)\((\d+)m\)$")
@@ -547,13 +548,33 @@ def shown_text(n, total):
     return f"全{total}座のうち{n}座" if n < total else f"全{total}座"
 
 
+def sky_notes(data, date):
+    """その日の、山の id → 頭の上の雲の 1 行(sky_above.report_line)。数値データに sky_above が無ければ {}(今までと同じ表)。"""
+    block = data.get("sky_above")
+    if not isinstance(block, dict):
+        return {}
+    hours = tuple(block.get("hours") or sky_above.HOURS)
+    out = {}
+    for mid, v in ((block.get("days") or {}).get(date) or {}).items():
+        line = sky_above.report_line(v, hours)
+        if line:
+            out[mid] = line
+    return out
+
+
 def ranking_tables(day, data, marks, access, top, skip_top, layout, columns):
     """日ごとのランキングの表(見出しつき)のブロック。layout は RANKING_LAYOUTS のどちらか。"""
     def table(groups):
         return {"type": "table", "min_width": 1200, "columns": sized(columns), "groups": groups}
 
+    sky = sky_notes(data, day["date"])
+
     def marked(rows):
-        return [rank_cells(r, marks.get(r["mountain"])) for r in rows]
+        out = [rank_cells(r, marks.get(r["mountain"])) for r in rows]
+        for r, c in zip(rows, out):          # 2026-12-09: 頭の上の雲の 1 行(数値データに sky_above があり、段階が出る山だけ)
+            if sky.get(r.get("id")):
+                c["_note"] = sky[r.get("id")]
+        return out
 
     if layout == "single":
         shown = day["rows"][:top] if top else day["rows"]

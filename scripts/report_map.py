@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 import cloud_grid  # noqa: E402  地図の枠と出発地(雲の格子と同じ枠を使う)
+import sky_above  # noqa: E402  頭の上の雲の文(数値データに sky_above があるときだけ。2026-12-09)
 from biyori_map import base as B  # noqa: E402
 
 NAME = "登山レーダー"            # 地図の呼び名(利用者の決定 2026-12-08。ホシビヨリは「星空レーダー」、コンシェルは「週末レーダー」)
@@ -62,10 +63,14 @@ def payload(data, days, pick_labels=(), cloud=None):
               "cats": [None] * len(days), "info": [""] * len(days)} for m in mts if m.get("id") in by_id]
     pos = {m["id"]: k for k, m in enumerate(out_m)}
     picks = set(pick_labels or ())
+    sky = data.get("sky_above") if isinstance(data.get("sky_above"), dict) else {}
+    sky_hours = tuple(sky.get("hours") or sky_above.HOURS)
     out_d = []
     for di, d in enumerate(days):
         rows = {r.get("id"): r for r in d["rows"]}
+        sky_day = (sky.get("days") or {}).get(d["date"]) or {}
         n = {"go": 0, "skip": 0, "low": 0}
+        sky_go_overcast = 0
         label_ids = []
         for a in d["all"]:
             k = pos.get(a.get("id"))
@@ -88,12 +93,17 @@ def payload(data, days, pick_labels=(), cloud=None):
             hz = r["cells"]["hazard"] if a["hazard_class"] != "none" else "危険信号なし"
             wind = f"稜線の風 {r['ridge_wind_ms']:.1f} m/s。" if r.get("ridge_wind_ms") is not None else ""
             m["info"][di] = f"{head} — {kind}。{a['score']:.1f}点。{hz}。{wind}"
+            sv = sky_day.get(a.get("id"))
+            if sv:                             # 2026-12-09: 頭の上の雲(段階が出るときだけ 1 文)
+                m["info"][di] += sky_above.popup_sentence(sv, sky_hours)
+                if c in ("g", "c") and sv.get("stage") == "overcast":
+                    sky_go_overcast += 1
             if a.get("mountain") in picks:
                 label_ids.append(m["id"])
         if not picks:                          # おすすめが無いとき: 行ける山の、レポートの並びの上から
             label_ids = [r["id"] for r in d["rows"] if r.get("id") in pos and r["hazard_class"] != "warning"][:LABEL_TOP]
         date_text, wd = _md(d["label"])
-        out_d.append({"date": d["date"], "md": date_text, "wd": wd, "counts": n, "labels": label_ids})
+        out_d.append({"date": d["date"], "md": date_text, "wd": wd, "counts": n, "labels": label_ids, "sky_overcast": sky_go_overcast})
     return {"min_score": min_score, "origin": dict(ORIGIN), "rings_km": list(RINGS_KM), "days": out_d, "mountains": out_m,
             "picks": bool(picks), "cloud": cloud}
 
@@ -232,7 +242,7 @@ def render(p):
             "cnt": [count_line(d, min_score) for d in days], "emp": [empty_line(d, min_score) for d in days],
             "shown": [[n["go"], n["go"] + n["skip"], n["go"] + n["skip"] + n["low"]] for n in counts], "tiers": tiers, "hint": hint}
     if cloud_html:
-        data["cnote"] = [_cloud_day_note(cloud, d["date"]) for d in days]
+        data["cnote"] = [_cloud_day_note(cloud, d["date"]) + _sky_day_note(cloud, d) for d in days]
     chips = ""
     if len(days) > 1:
         chips = (f'<div class="ymap-chips" role="group" aria-label="日付" style="--ymap-n:{min(len(days), 7)}">'
@@ -303,6 +313,13 @@ def _cloud_day_note(cloud, date):
     if n == 0:
         return "この日は、雲の値がありません(斜線)。"
     return CLOUD_PARTIAL if n < len(cloud["cells"]) else ""
+
+
+def _sky_day_note(cloud, d):
+    """雲を塗っている日で、行ける山のうち頭の上が曇りがちの山が 1 座以上あるときの注(2026-12-09。案 c)。"""
+    if not d.get("sky_overcast") or not (cloud.get("days") or {}).get(d["date"]):
+        return ""
+    return sky_above.MAP_DAY_NOTE
 
 
 def _cloud_controls(cloud, note):

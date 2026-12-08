@@ -483,6 +483,9 @@ class Renderer:
                 body.append(f'<tr class="grouprow"><td colspan="{len(cols)}">{rich(g["label"])}</td></tr>')
             for row in g.get("rows", []):
                 body.append("<tr>" + "".join(self.cell(c, row.get(c["key"])) for c in cols) + "</tr>")
+                if row.get("_note"):     # 行に添える 1 行(探索の頭の上の雲。2026-12-09。無ければ今までと同じ)
+                    body.append(f'<tr class="rownote"><td colspan="{len(cols)}" style="color:var(--muted);font-size:12.5px;'
+                                f'padding-top:0;white-space:normal">{esc(row["_note"])}</td></tr>')
         min_w = f' style="min-width:{int(b["min_width"])}px"' if b.get("min_width") else ""
         return f'<div class="tablewrap"><table{min_w}><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
