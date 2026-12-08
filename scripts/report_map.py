@@ -108,6 +108,12 @@ def payload(data, days, pick_labels=(), cloud=None):
             "picks": bool(picks), "cloud": cloud}
 
 
+def start_day(days):
+    """最初に開く日: 行ける山が 1 座以上ある最初の日(どの日にも無ければ最初の日)。2026-12-09。
+    今日の行ける山が 0 座だと、開いた瞬間が「山が無く、全面が雲」の地図になるため(利用者の返事はまだ。要らなければこの関数を 0 を返す形に戻す)。"""
+    return next((i for i, d in enumerate(days) if d["counts"]["go"] > 0), 0)
+
+
 def count_line(d, min_score):
     n = d["counts"]
     return f"{d['md']}({d['wd']}): 行ける山 {n['go']} 座・見送る山 {n['skip']} 座・基準未満 {n['low']} 座"
@@ -180,7 +186,7 @@ def render(p):
     ox, oy = fr.xy(org["lat"], org["lon"])
     pos = [list(fr.xy(m["lat"], m["lon"])) for m in mts]
     B.spread(pos, [[ox, oy]], MIN_GAP_PX, (B.FX0 + 5, B.FX1 - 5, B.FY0 + 5, B.FY1 - 5))
-    start = 0
+    start = start_day(days)
     bg, land_d = B.background(B.load_land(), fr)
 
     svg = [f'<svg class="ymap-svg" data-t="{START_TIER}" viewBox="0 0 {B.W} {B.H}" width="100%" role="img" font-family="sans-serif">',
@@ -188,7 +194,7 @@ def render(p):
            f'<defs><g id="ymap-mm">{B.MARKS["mountain"]}</g></defs>',
            '<g clip-path="url(#ymapfc)">', bg]
     cloud = p.get("cloud")
-    cloud_html = _cloud_layers(cloud, days, fr) if cloud else ""
+    cloud_html = _cloud_layers(cloud, days, fr, start) if cloud else ""
     if cloud_html:
         svg.append(f'<g class="ymap-cw">{cloud_html}</g>')
         svg.append(B.coast_again(land_d))
@@ -293,7 +299,7 @@ def _cloud_usable(cloud):
         and any((cloud.get("days") or {}).values())
 
 
-def _cloud_layers(cloud, days, fr):
+def _cloud_layers(cloud, days, fr, start=0):
     """日ごとの雲のマス(その日だけ出す。値の無いマスは斜線)。使える値が無ければ ""。"""
     if not _cloud_usable(cloud):
         return ""
@@ -302,7 +308,7 @@ def _cloud_layers(cloud, days, fr):
     for di, d in enumerate(days):
         cells = B.cloud_cells((cloud["days"] or {}).get(d["date"]) or {}, index, fr, cloud.get("low_pct", B.CLOUD_LOW_PCT),
                               cloud.get("many_pct", B.CLOUD_MANY_PCT), cloud.get("cell_deg", B.CELL_DEG))
-        off = "" if di == 0 else ' style="display:none"'
+        off = "" if di == start else ' style="display:none"'
         out.append(f'<g data-d="{di}"{off}>{B.cloud_svg(cells)}</g>')
     return "".join(out)
 
