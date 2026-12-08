@@ -11,10 +11,11 @@ from html import escape
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
+import cloud_grid  # noqa: E402  地図の枠と出発地(雲の格子と同じ枠を使う)
 from biyori_map import base as B  # noqa: E402
 
-# 出発地(利用者の決定 2026-12-08: 東京駅。座標はホシビヨリ generate_report.py の TOKYO_LAT・TOKYO_LON と同じ値)
-ORIGIN = {"name": "東京駅", "lat": 35.681, "lon": 139.767}
+# 出発地(利用者の決定 2026-12-08: 東京駅。座標はホシビヨリ generate_report.py の TOKYO_LAT・TOKYO_LON と同じ値)。値は cloud_grid.py に置く
+ORIGIN = cloud_grid.MAP_ORIGIN
 RINGS_KM = (100, 200)          # 出発地からの輪(直線距離)
 LABEL_TOP = 5                  # おすすめ(picks)が無いときに名前を出す、行ける山の数(レポートの並びの上から)
 R_GO, R_SKIP, R_LOW = 7.0, 4.5, 2.2      # マークの半径(行ける山・見送る山・基準未満)
@@ -163,8 +164,7 @@ def render(p):
         return f'<div class="ref-note">※ {escape(NO_COORD_NOTE)}</div>'
     mts, days, min_score = p["mountains"], p["days"], p["min_score"]
     org = p["origin"]
-    margin = R_GO + 1
-    fr = B.Frame([(m["lat"], m["lon"]) for m in mts] + [(org["lat"], org["lon"])], margin=margin)
+    fr = cloud_grid.map_frame(mts, org)          # 雲の格子と同じ枠(対象の山の全部と出発地が入る枠)
     ox, oy = fr.xy(org["lat"], org["lon"])
     pos = [list(fr.xy(m["lat"], m["lon"])) for m in mts]
     B.spread(pos, [[ox, oy]], MIN_GAP_PX, (B.FX0 + 5, B.FX1 - 5, B.FY0 + 5, B.FY1 - 5))
@@ -268,22 +268,58 @@ def render(p):
     return "".join(x for x in parts if x)
 
 
-# ---- 雲(全面の雲の格子。数値データに cloud_grid があるときだけ。指示書 第3部で中身を入れる) ----
+# ---- 雲(全面の雲の格子。数値データに cloud_grid があるときだけ。cloud_grid.py) ----
+CLOUD_TEXT = ("雲の色は、下層の雲(山を隠す低い雲)の予報を、{h0}〜{h1} 時で平均したものです({deg} 度のマスごと。ECMWF)。"
+              "山ごとの点数に使う雲量とは別の値です。")
+CLOUD_PARTIAL = "雲の値を取れなかったマスがあります(斜線)。"
+CLOUD_NONE = "雲の値がありません(探索モードに --cloud-grid を付けて実行すると出ます)。"
+CLOUD_FAILED = "雲の値を取れませんでした。"
+
+
+def _cloud_usable(cloud):
+    return isinstance(cloud, dict) and cloud.get("status") in ("ok", "partial") and isinstance(cloud.get("cells"), list) \
+        and any((cloud.get("days") or {}).values())
+
+
 def _cloud_layers(cloud, days, fr):
-    return ""
+    """日ごとの雲のマス(その日だけ出す。値の無いマスは斜線)。使える値が無ければ ""。"""
+    if not _cloud_usable(cloud):
+        return ""
+    index = {c["id"]: c for c in cloud["cells"]}
+    out = []
+    for di, d in enumerate(days):
+        cells = B.cloud_cells((cloud["days"] or {}).get(d["date"]) or {}, index, fr, cloud.get("low_pct", B.CLOUD_LOW_PCT),
+                              cloud.get("many_pct", B.CLOUD_MANY_PCT), cloud.get("cell_deg", B.CELL_DEG))
+        off = "" if di == 0 else ' style="display:none"'
+        out.append(f'<g data-d="{di}"{off}>{B.cloud_svg(cells)}</g>')
+    return "".join(out)
 
 
 def _cloud_day_note(cloud, date):
-    return ""
+    """その日の雲の注記(取れなかったマスがある日だけ)。"""
+    n = len((cloud.get("days") or {}).get(date) or {})
+    if n == 0:
+        return "この日は、雲の値がありません(斜線)。"
+    return CLOUD_PARTIAL if n < len(cloud["cells"]) else ""
 
 
 def _cloud_controls(cloud, note):
-    return ""
+    low, many = cloud.get("low_pct", B.CLOUD_LOW_PCT), cloud.get("many_pct", B.CLOUD_MANY_PCT)
+    h0, h1 = cloud.get("hours") or (6, 15)
+    legend = (f'<span>{B.swatch(0)} 雲が少ない({low} % 未満)</span><span>{B.swatch(1)} 半分ほど</span>'
+              f'<span>{B.swatch(2)} 多い({many} % 以上)</span><span>{B.swatch(None)} 値が無い</span>')
+    return ('<label class="ymap-ck"><input type="checkbox" class="ymap-cc" checked> 雲を表示する</label>'
+            f'<div class="ymap-cl"><div class="ymap-lg">{legend}</div>'
+            f'<p class="ymap-sub" style="margin-top:4px">{escape(CLOUD_TEXT.format(h0=h0, h1=h1, deg=cloud.get("cell_deg", B.CELL_DEG)))}'
+            f'<span class="ymap-cn">{escape(note)}</span></p></div>')
 
 
 def _cloud_missing(cloud):
-    return ""
+    if not cloud:
+        return f'<p class="ymap-sub" style="margin-top:8px">{escape(CLOUD_NONE)}</p>'
+    why = f"({cloud['stopped']})" if cloud.get("stopped") else ""
+    return f'<p class="ymap-sub" style="margin-top:8px">{escape(CLOUD_FAILED + why)}</p>'
 
 
 def _cloud_source(cloud):
-    return ""
+    return "雲は Open-Meteo(ECMWF IFS 0.25 度)の下層の雲の予報。"

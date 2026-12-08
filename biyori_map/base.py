@@ -219,12 +219,15 @@ def cloud_cells(values, index, fr, low=CLOUD_LOW_PCT, many=CLOUD_MANY_PCT, cell=
 
 
 def cloud_svg(cells):
-    """雲のマス → SVG(値の無いマスは斜線、少ないマスは塗らない)。斜線の模様 #bmhx は defs() が入れる。"""
-    hatch = "".join(f"M{f1(x)},{f1(y)}h{f1(w + 0.4)}v{f1(h + 0.4)}h-{f1(w + 0.4)}z" for x, y, w, h, lv in cells if lv is None)
-    out = [f'<path class="bm-hx" d="{hatch}" fill="url(#bmhx)"/>'] if hatch else []
-    for x, y, w, h, lv in cells:
-        if lv:
-            out.append(f'<rect x="{f1(x)}" y="{f1(y)}" width="{f1(w + 0.4)}" height="{f1(h + 0.4)}" fill="{CLOUD}" fill-opacity="{CLOUD_OPACITY[lv]}"/>')
+    """雲のマス → SVG(値の無いマスは斜線、少ないマスは塗らない)。段階ごとに 1 つの path にまとめる。斜線の模様 #bmhx は defs() が入れる。"""
+    def d(want):
+        return "".join(f"M{f1(x)},{f1(y)}h{f1(w + 0.4)}v{f1(h + 0.4)}h-{f1(w + 0.4)}z" for x, y, w, h, lv in cells if lv == want)
+    out = []
+    if d(None):
+        out.append(f'<path class="bm-hx" d="{d(None)}" fill="url(#bmhx)"/>')
+    for lv in (1, 2):
+        if d(lv):
+            out.append(f'<path d="{d(lv)}" fill="{CLOUD}" fill-opacity="{CLOUD_OPACITY[lv]}"/>')
     return "".join(out)
 
 
