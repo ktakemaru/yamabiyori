@@ -34,6 +34,7 @@
    - **山の名前とファイル名は `"` で囲む**(`大山(伊勢原)` のように括弧の入る山がある。囲まないと Git Bash も PowerShell も構文エラーで止まる。2026-11-29 に確かめた)。下の手順のコマンドも同じ。
    - 探索: `mountain_weather_mvp.py <従来の引数> --out out/explore.txt --json-out out/explore.json`
      - 地図に雲も出すときは `--cloud-grid` を足す(山の予報のあとに、地図の全面の下層の雲を取る。通信が増える。失敗しても探索の結果は変わらない)。
+     - 時間の目安(`AGENTS.md` の表): 全 76 座 + 雲の格子は約 4 分(2026-12-09 の 1 回の実測 253.3 秒。格子の保存が一部あるとき。格子の保存が無いときは未実測)。
 2. **天気図・衛星画像**: `scripts/fetch_synoptic.py --mountain "<山>" --out out/synoptic.json`(1診断につき1回。気象庁サイトへの節度あるアクセス)。
    実況・+24h・+48h の天気図とひまわり画像が `out/images/` に保存される。探索モードは `--lat 36 --lon 138 --tile-span 5`(本州全体)。
 3. **読み取り**: 保存された画像を実際に開いて見る。`references/weather_map_reading.md` に従い、次の3点を書く
