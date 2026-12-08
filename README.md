@@ -418,7 +418,7 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 # HTMLレポート: 数値をJSONで保存 → 解説を足して変換(手順は skills/yamabiyori/references/report_style.md)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain 富士山 --json-out out/fuji.json
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/fuji.json --out out/fuji.html
-# 探索モードのレポートに「行ける山の地図」を足す(山域サマリーのすぐ下。行ける山・見送る山・基準未満の山を日ごとに置いた図。説明は docs/report-map.md)
+# 探索モードのレポートに「登山レーダー」(行ける山の地図)を足す(山域サマリーのすぐ下。行ける山・見送る山・基準未満の山を日ごとに置いた図。説明は docs/report-map.md)
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --map
 # 地図の全面に下層の雲(山を隠す低い雲)も塗るときは、探索を --cloud-grid つきで実行する(山の予報のあとに雲の格子を取る。通信が増える)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --json-out out/explore.json --cloud-grid

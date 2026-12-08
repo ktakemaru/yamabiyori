@@ -225,6 +225,7 @@ class TestMapWithCloud(unittest.TestCase):
         self.assertNotIn('class="bm-hx"', part)                             # 全部のマスに値がある → 斜線なし
         self.assertIn('class="ymap-cc" checked', part)
         self.assertIn("下層の雲(山を隠す低い雲)の予報を、6〜15 時で平均", part)
+        self.assertIn("雲は予報です(今の観測ではありません)。", part)
         self.assertIn("雲は Open-Meteo(ECMWF IFS 0.25 度)の下層の雲の予報。", part)
         self.assertEqual(map_data(page)["cnote"], [""] * len(data["days"]))
 

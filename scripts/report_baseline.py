@@ -623,12 +623,12 @@ def pick_table_section(data, sel, names, sec_id, title, note):
 
 
 def map_section(data, sel, cm, marks):
-    """「行ける山の地図」の節(--map を付けたときだけ。山域サマリーのすぐ下)。置くものは report_map.payload が数値データから集める。"""
+    """「登山レーダー」(行ける山の地図)の節(--map を付けたときだけ。山域サマリーのすぐ下)。置くものは report_map.payload が数値データから集める。"""
     picks = [m for m, kind in marks.items() if kind == "pick"]
     payload = report_map.payload(data, sel, picks, data.get("cloud_grid"))
-    note = (f"その日に {data['min_score']:.0f} 点以上で、危険信号が警戒より軽い山を「行ける山」としてマークにしました。"
+    note = (f"{report_map.TAGLINE}その日に {data['min_score']:.0f} 点以上で、危険信号が警戒より軽い山を「行ける山」としてマークにしました。"
             "マークが集まっている所が、その日の候補の山域です。")
-    return {"type": "section", "id": "map", "title": "行ける山の地図", "note": note if payload else "",
+    return {"type": "section", "id": "map", "title": report_map.NAME, "note": note if payload else "",
             "content": [{"type": "explore_map", "map": payload}]}
 
 
