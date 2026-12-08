@@ -137,7 +137,9 @@ class TestTexts(unittest.TestCase):
 
     def test_report_line(self):
         self.assertEqual(S.report_line(self.v("overcast", 8)), "頭の上: 曇りがち(6〜15 時のうち 8 時間。雲は山頂より上)")
-        self.assertEqual(S.report_line(self.v("some", 4)), "頭の上: 雲が出る時間あり(6〜15 時のうち 4 時間。雲は山頂より上)")
+        self.assertEqual(S.report_line(self.v("some", 4)), "")      # 2026-12-09 昼: 「雲が出る時間あり」はランキングの行に出さない(地図の吹き出しだけ)
+        self.assertEqual(S.report_line(self.v("some", 4, sea=True, sea_hours=3)), "雲海の見込み(山頂より下に雲 3 時間)")
+        self.assertEqual(S.popup_sentence(self.v("some", 4)), "山頂は雲の外の見込みですが、頭の上に雲が出る時間があります(6〜15 時のうち 4 時間)。")
         self.assertEqual(S.report_line(self.v("overcast", 7, sea=True, sea_hours=3)),
                          "頭の上: 曇りがち(6〜15 時のうち 7 時間。雲は山頂より上) / 雲海の見込み(山頂より下に雲 3 時間)")
         self.assertEqual(S.report_line(self.v("none", 2)), "")
@@ -220,6 +222,11 @@ class TestReport(unittest.TestCase):
         _, _, page = page_of_data(data_with_sky(load(DATA), 0, stage="none"))
         self.assertNotIn("rownote", page)
         _, _, page = page_of_data(load(DATA))
+        self.assertNotIn("rownote", page)
+
+    def test_some_stage_is_not_in_the_ranking(self):
+        """2026-12-09 昼: 「雲が出る時間あり」は、ランキングの行には出さない(地図の吹き出しだけ)。"""
+        _, _, page = page_of_data(data_with_sky(load(DATA), 0, stage="some"))
         self.assertNotIn("rownote", page)
 
     def test_scores_and_order_are_the_same(self):

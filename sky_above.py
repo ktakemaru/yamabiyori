@@ -22,6 +22,7 @@ HOURS = (6, 15)              # 日の値の時間帯(両端を含む。地図の
 OVERCAST_HOURS = 6           # 「上」の時間がこれ以上 → 曇りがち(仮置き)
 SOME_HOURS = 3               # 「上」の時間がこれ以上 → 雲が出る時間あり(仮置き)
 SEA_HOURS = 3                # 雲海(山頂より下だけ + 両方)の時間がこれ以上 → 雲海の見込みの 1 行(仮置き)
+REPORT_STAGES = ("overcast",)  # レポートのランキングの行に 1 行を出す段階(仮置き。2026-12-09 昼。「雲が出る時間あり」は地図の吹き出しだけ)
 
 # 区分(数値データのキー。利用者に見える文には出さない)
 ABOVE_ONLY, IN_CLOUD, BELOW_ONLY, BOTH, CLEAR = "above_only", "in_cloud", "below_only", "both", "clear"
@@ -138,8 +139,8 @@ def _hours_text(v, hours):
 
 
 def report_line(v, hours=HOURS):
-    """ランキングの行に添える 1 行。段階が出ない日・none の日は ""。"""
-    if not v or v.get("stage") not in ("overcast", "some"):
+    """ランキングの行に添える 1 行。段階が REPORT_STAGES に無い日は、雲海の 1 行だけ(それも無ければ "")。"""
+    if not v or v.get("stage") not in REPORT_STAGES:
         sea = sea_line(v, hours)
         return sea
     what = "高い雲がかかりがち" if v.get("high_cloud") else "曇りがち"
