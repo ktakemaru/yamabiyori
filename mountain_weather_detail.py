@@ -2939,7 +2939,7 @@ def parse_args(argv=None):
     parser.add_argument("--json-out", metavar="ファイル",
                         help="画面に出す表と同じ数値を、列も行も省かずに JSON で保存する(レポートHTML用。--mountain / --name と一緒にだけ使える)")
     parser.add_argument("--panorama", action="store_true",
-                        help="診断のあとに、その山の山頂から見た天気入りの展望図(HTML)を書く(76 座だけ。翌日(--panorama-date で変えられる)の 6・8・10・12 時。"
+                        help="診断のあとに、その山の山頂から見た天気入り360°パノラマ(展望図。HTML)を書く(76 座だけ。翌日(--panorama-date で変えられる)の 6・8・10・12 時。"
                              "初回は標高タイルの取得に数分かかる。--mountain と一緒にだけ使える)")
     parser.add_argument("--panorama-date", metavar="YYYY-MM-DD",
                         help="展望図の日付(既定は翌日)。今日から予報の最終日まで。--panorama か --panorama-estimate と一緒に使う。"
