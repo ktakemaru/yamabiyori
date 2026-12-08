@@ -258,14 +258,28 @@ def coast_again(d):
     return f'<path d="{d}" fill="none" stroke="{COAST}" stroke-width="0.7"/>' if d else ""
 
 
-def rings_svg(fr, ox, oy, kms):
-    """出発地からの輪(点線)と、輪の北側の距離の文字。"""
+def rings_svg(fr, ox, oy, kms, taken=()):
+    """出発地からの輪(点線)と、距離の文字。文字は輪の北 → 北西 → 北東 → 南 → 南西 → 南東 → 西 → 東の順に、枠の中で、taken の箱(都市の名前・マークなど)と重ならない所へ置く
+    (どこにも置けなければ文字は出さない)。"""
     out = []
     for km in kms:
         r = km * fr.km_px()
         out.append(f'<circle cx="{f1(ox)}" cy="{f1(oy)}" r="{f1(r)}" fill="none" stroke="{RING}" stroke-width="0.8" stroke-dasharray="4 4"/>')
-        if oy - r - 3 > FY0 + 10:
-            out.append(f'<text class="bm-rl" x="{f1(ox)}" y="{f1(oy - r - 3)}" text-anchor="middle" font-size="10" fill="{INK}">{km}km</text>')
+        label = f"{km}km"
+        w = text_w(label, 10)
+        d = r * 0.7071
+        cands = [(ox, oy - r - 3, "middle", (ox - w / 2, oy - r - 13, ox + w / 2, oy - r - 1)),   # 北
+                 (ox - d - 3, oy - d - 3, "end", (ox - d - 3 - w, oy - d - 13, ox - d - 3, oy - d - 1)),   # 北西
+                 (ox + d + 3, oy - d - 3, "start", (ox + d + 3, oy - d - 13, ox + d + 3 + w, oy - d - 1)),   # 北東
+                 (ox, oy + r + 11, "middle", (ox - w / 2, oy + r + 1, ox + w / 2, oy + r + 13)),   # 南
+                 (ox - d - 3, oy + d + 11, "end", (ox - d - 3 - w, oy + d + 1, ox - d - 3, oy + d + 13)),   # 南西
+                 (ox + d + 3, oy + d + 11, "start", (ox + d + 3, oy + d + 1, ox + d + 3 + w, oy + d + 13)),   # 南東
+                 (ox - r - 3, oy + 3.5, "end", (ox - r - 3 - w, oy - 6, ox - r - 3, oy + 6)),   # 西
+                 (ox + r + 3, oy + 3.5, "start", (ox + r + 3, oy - 6, ox + r + 3 + w, oy + 6))]   # 東
+        for x, y, anchor, box in cands:
+            if FX0 + 2 <= box[0] and box[2] <= FX1 - 2 and FY0 + 2 <= box[1] and box[3] <= FY1 - 2 and not any(overlap(box, t) for t in taken):
+                out.append(f'<text class="bm-rl" x="{f1(x)}" y="{f1(y)}" text-anchor="{anchor}" font-size="10" fill="{INK}">{label}</text>')
+                break
     return "".join(out)
 
 

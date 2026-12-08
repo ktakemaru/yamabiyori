@@ -24,6 +24,8 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from report_data import access_label, hazard_severity, rank_key, shown_score, tie_note  # noqa: E402  同点の並び・同点の数は探索モードと同じ関数で決める
+sys.path.append(str(Path(__file__).resolve().parent))   # scripts/(report_map を読むため)
+import report_map  # noqa: E402  探索モードの地図(--map を付けたときだけ使う。2026-12-08)
 
 DATE_RE = re.compile(r"^\d{4}-(\d\d)-(\d\d)\((.)\)$")
 NAME_RE = re.compile(r"^(.*)\((\d+)m\)$")
@@ -620,7 +622,17 @@ def pick_table_section(data, sel, names, sec_id, title, note):
             "content": [{"type": "table", "min_width": 1050, "columns": sized(cols), "groups": groups}]}
 
 
-def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT, skip_top=SKIP_TOP_DEFAULT):
+def map_section(data, sel, cm, marks):
+    """「行ける山の地図」の節(--map を付けたときだけ。山域サマリーのすぐ下)。置くものは report_map.payload が数値データから集める。"""
+    picks = [m for m, kind in marks.items() if kind == "pick"]
+    payload = report_map.payload(data, sel, picks, data.get("cloud_grid"))
+    note = (f"その日に {data['min_score']:.0f} 点以上で、危険信号が警戒より軽い山を「行ける山」としてマークにしました。"
+            "マークが集まっている所が、その日の候補の山域です。")
+    return {"type": "section", "id": "map", "title": "行ける山の地図", "note": note if payload else "",
+            "content": [{"type": "explore_map", "map": payload}]}
+
+
+def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT, skip_top=SKIP_TOP_DEFAULT, map_on=False):
     if layout not in RANKING_LAYOUTS:
         raise ValueError(f"ランキングの形は {RANKING_LAYOUTS} のいずれか: {layout!r}")
     days = data["days"]
@@ -657,6 +669,12 @@ def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT,
                    "note": f"{len(rows)}の山域について、日ごとの平均スコア(全{data['pool_size']}座の集計)を平均の高い順に並べました。"
                            "色は95点以上が緑、85〜94点が黄、それ未満が灰です。",
                    "content": [{"type": "table", "min_width": 480, "columns": cols, "rows": rows}]})
+    if map_on:
+        shown = {d["date"] for d in sel}
+        for c in cols:                              # 表の日付を押すと、下の地図がその日に変わる(地図に出している日だけ)
+            if c["key"] in shown:
+                c["day"] = c["key"]
+        blocks.append(map_section(data, sel, cm, marks))
 
     rank_cols = [
         {"key": "rank", "label": "#", "kind": "muted"}, {"key": "name", "label": "山", "kind": "strong"},
@@ -706,7 +724,7 @@ def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT,
 
 
 def build_spec(data, commentary=None, synoptic=None, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT,
-               skip_top=SKIP_TOP_DEFAULT):
+               skip_top=SKIP_TOP_DEFAULT, map_on=False):
     """数値データ(+任意の解説・天気図取得結果)→ render_report.py のレポート仕様。"""
     cm = commentary or {}
     if data.get("schema", "").split("/")[0] != "yamabiyori-report-data":
@@ -714,5 +732,5 @@ def build_spec(data, commentary=None, synoptic=None, n_days=7, top=15, layout=RA
     if data.get("mode") == "diagnosis":
         return diagnosis_spec(data, cm, synoptic)
     if data.get("mode") == "explore":
-        return explore_spec(data, cm, synoptic, n_days=n_days, top=top, layout=layout, skip_top=skip_top)
+        return explore_spec(data, cm, synoptic, n_days=n_days, top=top, layout=layout, skip_top=skip_top, map_on=map_on)
     raise ValueError(f"未対応の mode: {data.get('mode')!r}")

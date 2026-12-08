@@ -418,6 +418,8 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 # HTMLレポート: 数値をJSONで保存 → 解説を足して変換(手順は skills/yamabiyori/references/report_style.md)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain 富士山 --json-out out/fuji.json
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/fuji.json --out out/fuji.html
+# 探索モードのレポートに「行ける山の地図」を足す(山域サマリーのすぐ下。行ける山・見送る山・基準未満の山を日ごとに置いた図。説明は docs/report-map.md)
+./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --map
 # 探索モードのレポートのランキングは、既定で1つの表(「行ける山」と「見送る山」(危険信号が警戒以上)の2つの表に分けるには --ranking-layout split)
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --ranking-layout split
 # --json-out の JSON には、各山の変わらない ID(`id`: m001〜。並べ替えても変わらない)が入る。76座に無い山(--name)は null
@@ -467,6 +469,7 @@ claude --plugin-dir .
 | `skills/yamabiyori/references/weather_map_reading.md` | 天気図読解の手引き(概況説明用) |
 | `skills/yamabiyori/references/report_style.md` / `recommend_guide.md` | HTMLレポートの作り方(手順・必須要素)と、山・山域をすすめるときの指針 |
 | `scripts/render_report.py` / `report_baseline.py` / `fetch_synoptic.py` | HTMLレポートの生成(数値JSON+解説 → 自己完結HTML)と、気象庁の天気図・ひまわり画像の取得。`--json-out` は診断・探索モード共通 |
+| `scripts/report_map.py` / `biyori_map/` / `tools/build_map_land.py`・`build_map_cities.py` | 探索モードのレポートの地図(`scripts/render_report.py --map`。`docs/report-map.md`)。`biyori_map/` はビヨリコンシェルの地図を描く部品の写しと、海岸線・都市のデータ(Natural Earth。出典は `biyori_map/data/README.md`)。`tools/` の 2 つは、そのデータを作り直す道具 |
 | `scripts/candidate_check.py` | おすすめの候補の山を、診断モードの `--json-out` から対象日 1 日分まとめて読む(確信度・降水確率・雨と判定された時間・降水量。通信しない) |
 | `.claude-plugin/plugin.json`, `marketplace.json` | Claude Codeプラグインのマニフェストとプライベートマーケットプレイス定義 |
 | `CHANGELOG.md` | 仕様・スコア式の変更履歴(日付・内容・理由) |

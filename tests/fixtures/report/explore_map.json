@@ -1,0 +1,1659 @@
+{
+ "schema": "yamabiyori-report-data/1",
+ "mode": "explore",
+ "generated": "2026-12-08",
+ "region_label": "全地域",
+ "pool_size": 12,
+ "fetched": 12,
+ "min_score": 70.0,
+ "top_n_per_day": null,
+ "precip_timing_note": "※この先の降水タイミングは日によって変わりやすいため、直前に再確認することをおすすめします。",
+ "terrain_attribution": "出典: 国土地理院 (地理院タイル 標高タイル, cyberjapandata.gsi.go.jp)",
+ "days": [
+  {
+   "index": 0,
+   "date": "2026-12-08",
+   "label": "2026-12-08(火)",
+   "rows": [
+    {
+     "rank": 1,
+     "mountain": "棒ノ折山(棒ノ嶺)(969m)",
+     "region": "関東甲信",
+     "access": "登山",
+     "score": 92.3,
+     "ridge_wind_ms": 9.7,
+     "cape": 40.0,
+     "cloud_pct": 12.3,
+     "cloud_pct_raw": 1.8,
+     "ridge_visibility": 47315,
+     "precip_wet_pct": 9.1,
+     "precip_wet_hours": 1.0,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 11,
+     "precip_moist_hours": 1,
+     "precip_prob_hours": 0,
+     "precip_total_mm": 1.1,
+     "chill": 13.4,
+     "day_peak_wind_ms": 11.4,
+     "day_peak_wind_hour": 13,
+     "hazards": {
+      "thunder": "-",
+      "wind": "注意",
+      "cold": "-",
+      "any": true
+     },
+     "day_total_precip_mm": 11.6,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 7,
+      "neutral_hours": 4,
+      "mean_w_ms": 0.3,
+      "max_w_ms": 0.47,
+      "label": "風下",
+      "from": "北西"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 6,
+      "neutral_hours": 5,
+      "mean_w_ms": 0.1,
+      "max_w_ms": 0.18,
+      "label": "風下",
+      "from": "北西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠強風注意(13時11.4m/s)",
+      "wet": "9.1(1/11h M 湿1) 1.1mm",
+      "cloud": "12.3/1.8",
+      "terrain": "頂:風下(北西) 底:風下(北西)6h w0.1"
+     },
+     "id": "m032"
+    },
+    {
+     "rank": 2,
+     "mountain": "高尾山(599m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 88.5,
+     "ridge_wind_ms": 5.1,
+     "cape": 0.0,
+     "cloud_pct": 8.2,
+     "cloud_pct_raw": 0.8,
+     "ridge_visibility": 37405,
+     "precip_wet_pct": 18.2,
+     "precip_wet_hours": 2.0,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 11,
+     "precip_moist_hours": 1,
+     "precip_prob_hours": 0,
+     "precip_total_mm": 0.7,
+     "chill": 14.7,
+     "day_peak_wind_ms": 6.1,
+     "day_peak_wind_hour": 11,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "-",
+      "any": false
+     },
+     "day_total_precip_mm": 15.0,
+     "terrain": {
+      "windward_hours": 4,
+      "lee_hours": 5,
+      "neutral_hours": 2,
+      "mean_w_ms": 0.14,
+      "max_w_ms": 0.19,
+      "label": "風下",
+      "from": "北北西"
+     },
+     "terrain_base": {
+      "windward_hours": 7,
+      "lee_hours": 1,
+      "neutral_hours": 3,
+      "mean_w_ms": 0.04,
+      "max_w_ms": 0.08,
+      "label": "風上",
+      "from": "東"
+     },
+     "hazard_class": "none",
+     "cells": {
+      "hazard": "-",
+      "wet": "18.2(2/11h M 湿1) 0.7mm",
+      "cloud": "8.2/0.8",
+      "terrain": "頂:風下(北北西) 底:風上(東)7h w0.0"
+     },
+     "id": "m029"
+    },
+    {
+     "rank": 3,
+     "mountain": "天上山(カチカチ山)(1140m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 78.3,
+     "ridge_wind_ms": 5.7,
+     "cape": 20.0,
+     "cloud_pct": 33.3,
+     "cloud_pct_raw": 14.6,
+     "ridge_visibility": 41195,
+     "precip_wet_pct": 25.0,
+     "precip_wet_hours": 3.0,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 12,
+     "precip_moist_hours": 2,
+     "precip_prob_hours": 0,
+     "precip_total_mm": 1.4,
+     "chill": 15.0,
+     "day_peak_wind_ms": 11.1,
+     "day_peak_wind_hour": 6,
+     "hazards": {
+      "thunder": "-",
+      "wind": "注意",
+      "cold": "-",
+      "any": true
+     },
+     "day_total_precip_mm": 10.0,
+     "terrain": {
+      "windward_hours": 8,
+      "lee_hours": 3,
+      "neutral_hours": 1,
+      "mean_w_ms": 0.07,
+      "max_w_ms": 0.14,
+      "label": "風上",
+      "from": "西"
+     },
+     "terrain_base": {
+      "windward_hours": 8,
+      "lee_hours": 3,
+      "neutral_hours": 1,
+      "mean_w_ms": 0.02,
+      "max_w_ms": 0.04,
+      "label": "風上",
+      "from": "西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠強風注意(06時11.1m/s)",
+      "wet": "25.0(3/12h M 湿2) 1.4mm",
+      "cloud": "33.3/14.6",
+      "terrain": "頂:風上(西) 底:風上(西)8h w0.0"
+     },
+     "id": "m013"
+    }
+   ],
+   "all": [
+    {
+     "mountain": "谷川岳(1977m)",
+     "region": "関東甲信",
+     "score": 0.0,
+     "hazard_class": "warning",
+     "id": "m001"
+    },
+    {
+     "mountain": "天上山(カチカチ山)(1140m)",
+     "region": "関東甲信",
+     "score": 78.3,
+     "hazard_class": "caution",
+     "id": "m013"
+    },
+    {
+     "mountain": "毛無山(天子山地)(1964m)",
+     "region": "関東甲信",
+     "score": 59.8,
+     "hazard_class": "warning",
+     "id": "m020"
+    },
+    {
+     "mountain": "高尾山(599m)",
+     "region": "関東甲信",
+     "score": 88.5,
+     "hazard_class": "none",
+     "id": "m029"
+    },
+    {
+     "mountain": "棒ノ折山(棒ノ嶺)(969m)",
+     "region": "関東甲信",
+     "score": 92.3,
+     "hazard_class": "caution",
+     "id": "m032"
+    },
+    {
+     "mountain": "槍ヶ岳(3180m)",
+     "region": "関東甲信",
+     "score": 0.0,
+     "hazard_class": "warning",
+     "id": "m037"
+    },
+    {
+     "mountain": "美ヶ原(王ヶ頭)(2034m)",
+     "region": "関東甲信",
+     "score": 0.0,
+     "hazard_class": "warning",
+     "id": "m042"
+    },
+    {
+     "mountain": "霧ヶ峰(車山)(1925m)",
+     "region": "関東甲信",
+     "score": 0.0,
+     "hazard_class": "warning",
+     "id": "m043"
+    },
+    {
+     "mountain": "入笠山(1955m)",
+     "region": "関東甲信",
+     "score": 32.6,
+     "hazard_class": "warning",
+     "id": "m048"
+    },
+    {
+     "mountain": "筑波山(女体山)(877m)",
+     "region": "関東甲信",
+     "score": 68.0,
+     "hazard_class": "caution",
+     "id": "m057"
+    },
+    {
+     "mountain": "天城山(万三郎岳)(1406m)",
+     "region": "伊豆",
+     "score": 60.2,
+     "hazard_class": "warning",
+     "id": "m064"
+    },
+    {
+     "mountain": "蔵王山(熊野岳)(1841m)",
+     "region": "東北南部",
+     "score": 0.0,
+     "hazard_class": "warning",
+     "id": "m075"
+    }
+   ],
+   "timing_note": null,
+   "tie_note": null
+  },
+  {
+   "index": 2,
+   "date": "2026-12-10",
+   "label": "2026-12-10(木)",
+   "rows": [],
+   "all": [
+    {
+     "mountain": "谷川岳(1977m)",
+     "region": "関東甲信",
+     "score": 30.2,
+     "hazard_class": "warning",
+     "id": "m001"
+    },
+    {
+     "mountain": "天上山(カチカチ山)(1140m)",
+     "region": "関東甲信",
+     "score": 26.0,
+     "hazard_class": "caution",
+     "id": "m013"
+    },
+    {
+     "mountain": "毛無山(天子山地)(1964m)",
+     "region": "関東甲信",
+     "score": 21.2,
+     "hazard_class": "caution",
+     "id": "m020"
+    },
+    {
+     "mountain": "高尾山(599m)",
+     "region": "関東甲信",
+     "score": 50.0,
+     "hazard_class": "caution",
+     "id": "m029"
+    },
+    {
+     "mountain": "棒ノ折山(棒ノ嶺)(969m)",
+     "region": "関東甲信",
+     "score": 14.9,
+     "hazard_class": "caution",
+     "id": "m032"
+    },
+    {
+     "mountain": "槍ヶ岳(3180m)",
+     "region": "関東甲信",
+     "score": 18.3,
+     "hazard_class": "warning",
+     "id": "m037"
+    },
+    {
+     "mountain": "美ヶ原(王ヶ頭)(2034m)",
+     "region": "関東甲信",
+     "score": 24.3,
+     "hazard_class": "warning",
+     "id": "m042"
+    },
+    {
+     "mountain": "霧ヶ峰(車山)(1925m)",
+     "region": "関東甲信",
+     "score": 22.5,
+     "hazard_class": "caution",
+     "id": "m043"
+    },
+    {
+     "mountain": "入笠山(1955m)",
+     "region": "関東甲信",
+     "score": 26.9,
+     "hazard_class": "caution",
+     "id": "m048"
+    },
+    {
+     "mountain": "筑波山(女体山)(877m)",
+     "region": "関東甲信",
+     "score": 48.3,
+     "hazard_class": "caution",
+     "id": "m057"
+    },
+    {
+     "mountain": "天城山(万三郎岳)(1406m)",
+     "region": "伊豆",
+     "score": 34.8,
+     "hazard_class": "caution",
+     "id": "m064"
+    },
+    {
+     "mountain": "蔵王山(熊野岳)(1841m)",
+     "region": "東北南部",
+     "score": 42.9,
+     "hazard_class": "warning",
+     "id": "m075"
+    }
+   ],
+   "timing_note": null,
+   "tie_note": null
+  },
+  {
+   "index": 4,
+   "date": "2026-12-12",
+   "label": "2026-12-12(土)",
+   "rows": [
+    {
+     "rank": 1,
+     "mountain": "槍ヶ岳(3180m)",
+     "region": "関東甲信",
+     "access": "登山",
+     "score": 96.7,
+     "ridge_wind_ms": 16.8,
+     "cape": 0.0,
+     "cloud_pct": 5.4,
+     "cloud_pct_raw": 0.0,
+     "ridge_visibility": 10195,
+     "precip_wet_pct": 3.8,
+     "precip_wet_hours": 0.5,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -16.8,
+     "day_peak_wind_ms": 17.4,
+     "day_peak_wind_hour": 9,
+     "hazards": {
+      "thunder": "-",
+      "wind": "危険",
+      "cold": "危険",
+      "any": true
+     },
+     "day_total_precip_mm": 0.1,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 2.01,
+      "max_w_ms": 2.37,
+      "label": "並",
+      "from": "西"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 1.31,
+      "max_w_ms": 1.53,
+      "label": "並",
+      "from": "西"
+     },
+     "hazard_class": "warning",
+     "cells": {
+      "hazard": "⚠強風危険(09時17.4m/s)・低体温症危険(体感-16.8℃)",
+      "wet": "3.8(0.5/12h 確12)",
+      "cloud": "5.4/0.0",
+      "terrain": "頂:並(西) 底:並(西)0h w1.3"
+     },
+     "id": "m037"
+    },
+    {
+     "rank": 2,
+     "mountain": "毛無山(天子山地)(1964m)",
+     "region": "関東甲信",
+     "access": "登山",
+     "score": 95.1,
+     "ridge_wind_ms": 6.1,
+     "cape": 0.0,
+     "cloud_pct": 5.4,
+     "cloud_pct_raw": 0.0,
+     "ridge_visibility": 3430,
+     "precip_wet_pct": 6.9,
+     "precip_wet_hours": 0.8,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -1.8,
+     "day_peak_wind_ms": 6.3,
+     "day_peak_wind_hour": 12,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.0,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 0.79,
+      "max_w_ms": 0.9,
+      "label": "並",
+      "from": "南南西"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 0.23,
+      "max_w_ms": 0.36,
+      "label": "並",
+      "from": "南南西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感-1.8℃)",
+      "wet": "6.9(0.8/12h 確12)",
+      "cloud": "5.4/0.0",
+      "terrain": "頂:並(南南西) 底:並(南南西)0h w0.2"
+     },
+     "id": "m020"
+    },
+    {
+     "rank": 3,
+     "mountain": "筑波山(女体山)(877m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 89.3,
+     "ridge_wind_ms": 3.1,
+     "cape": 0.0,
+     "cloud_pct": 34.2,
+     "cloud_pct_raw": 1.5,
+     "ridge_visibility": 43985,
+     "precip_wet_pct": 1.6,
+     "precip_wet_hours": 0.2,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 11,
+     "precip_total_mm": 0.0,
+     "chill": 3.3,
+     "day_peak_wind_ms": 3.6,
+     "day_peak_wind_hour": 16,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.0,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 2,
+      "neutral_hours": 9,
+      "mean_w_ms": 0.25,
+      "max_w_ms": 0.3,
+      "label": "並",
+      "from": "北"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 8,
+      "neutral_hours": 3,
+      "mean_w_ms": 0.27,
+      "max_w_ms": 0.4,
+      "label": "風下",
+      "from": "北東"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感3.3℃)",
+      "wet": "1.6(0.2/11h 確11)",
+      "cloud": "34.2/1.5",
+      "terrain": "頂:並(北) 底:風下(北東)8h w0.3"
+     },
+     "id": "m057"
+    },
+    {
+     "rank": 4,
+     "mountain": "美ヶ原(王ヶ頭)(2034m)",
+     "region": "関東甲信",
+     "access": "バス/車",
+     "score": 88.0,
+     "ridge_wind_ms": 5.5,
+     "cape": 20.0,
+     "cloud_pct": 33.7,
+     "cloud_pct_raw": 6.0,
+     "ridge_visibility": 58540,
+     "precip_wet_pct": 4.8,
+     "precip_wet_hours": 0.6,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -4.4,
+     "day_peak_wind_ms": 5.8,
+     "day_peak_wind_hour": 11,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.0,
+     "terrain": {
+      "windward_hours": 4,
+      "lee_hours": 1,
+      "neutral_hours": 7,
+      "mean_w_ms": 0.54,
+      "max_w_ms": 0.78,
+      "label": "並",
+      "from": "北"
+     },
+     "terrain_base": {
+      "windward_hours": 4,
+      "lee_hours": 1,
+      "neutral_hours": 7,
+      "mean_w_ms": 0.16,
+      "max_w_ms": 0.36,
+      "label": "並",
+      "from": "北"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感-4.4℃)",
+      "wet": "4.8(0.6/12h 確12)",
+      "cloud": "33.7/6.0",
+      "terrain": "頂:並(北) 底:並(北)4h w0.2"
+     },
+     "id": "m042"
+    },
+    {
+     "rank": 5,
+     "mountain": "霧ヶ峰(車山)(1925m)",
+     "region": "関東甲信",
+     "access": "バス/車",
+     "score": 87.9,
+     "ridge_wind_ms": 4.6,
+     "cape": 0.0,
+     "cloud_pct": 34.2,
+     "cloud_pct_raw": 0.5,
+     "ridge_visibility": 68550,
+     "precip_wet_pct": 4.7,
+     "precip_wet_hours": 0.6,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -2.4,
+     "day_peak_wind_ms": 5.3,
+     "day_peak_wind_hour": 12,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.0,
+     "terrain": {
+      "windward_hours": 9,
+      "lee_hours": 1,
+      "neutral_hours": 2,
+      "mean_w_ms": 0.4,
+      "max_w_ms": 0.52,
+      "label": "風上",
+      "from": "南西"
+     },
+     "terrain_base": {
+      "windward_hours": 9,
+      "lee_hours": 1,
+      "neutral_hours": 2,
+      "mean_w_ms": 0.11,
+      "max_w_ms": 0.2,
+      "label": "風上",
+      "from": "南西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感-2.4℃)",
+      "wet": "4.7(0.6/12h 確12)",
+      "cloud": "34.2/0.5",
+      "terrain": "頂:風上(南西) 底:風上(南西)9h w0.1"
+     },
+     "id": "m043"
+    },
+    {
+     "rank": 6,
+     "mountain": "入笠山(1955m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 87.9,
+     "ridge_wind_ms": 4.9,
+     "cape": 0.0,
+     "cloud_pct": 34.2,
+     "cloud_pct_raw": 0.5,
+     "ridge_visibility": 78160,
+     "precip_wet_pct": 4.7,
+     "precip_wet_hours": 0.6,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -2.7,
+     "day_peak_wind_ms": 5.5,
+     "day_peak_wind_hour": 12,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.0,
+     "terrain": {
+      "windward_hours": 8,
+      "lee_hours": 0,
+      "neutral_hours": 4,
+      "mean_w_ms": 0.46,
+      "max_w_ms": 0.55,
+      "label": "風上",
+      "from": "南西"
+     },
+     "terrain_base": {
+      "windward_hours": 8,
+      "lee_hours": 0,
+      "neutral_hours": 4,
+      "mean_w_ms": 0.12,
+      "max_w_ms": 0.22,
+      "label": "風上",
+      "from": "南西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感-2.7℃)",
+      "wet": "4.7(0.6/12h 確12)",
+      "cloud": "34.2/0.5",
+      "terrain": "頂:風上(南西) 底:風上(南西)8h w0.1"
+     },
+     "id": "m048"
+    },
+    {
+     "rank": 7,
+     "mountain": "高尾山(599m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 74.0,
+     "ridge_wind_ms": 1.2,
+     "cape": 0.0,
+     "cloud_pct": 67.7,
+     "cloud_pct_raw": 22.6,
+     "ridge_visibility": 1515,
+     "precip_wet_pct": 3.8,
+     "precip_wet_hours": 0.4,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 11,
+     "precip_total_mm": 0.2,
+     "chill": 7.3,
+     "day_peak_wind_ms": 2.3,
+     "day_peak_wind_hour": 13,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "-",
+      "any": false
+     },
+     "day_total_precip_mm": 0.6,
+     "terrain": {
+      "windward_hours": 11,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 0.09,
+      "max_w_ms": 0.13,
+      "label": "風上",
+      "from": "南東"
+     },
+     "terrain_base": {
+      "windward_hours": 9,
+      "lee_hours": 1,
+      "neutral_hours": 1,
+      "mean_w_ms": 0.06,
+      "max_w_ms": 0.09,
+      "label": "風上",
+      "from": "東南東"
+     },
+     "hazard_class": "none",
+     "cells": {
+      "hazard": "-",
+      "wet": "3.8(0.4/11h 確11) 0.2mm",
+      "cloud": "67.7/22.6",
+      "terrain": "頂:風上(南東) 底:風上(東南東)9h w0.1"
+     },
+     "id": "m029"
+    },
+    {
+     "rank": 8,
+     "mountain": "蔵王山(熊野岳)(1841m)",
+     "region": "東北南部",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 73.8,
+     "ridge_wind_ms": 11.1,
+     "cape": 0.0,
+     "cloud_pct": 60.9,
+     "cloud_pct_raw": 10.1,
+     "ridge_visibility": 4105,
+     "precip_wet_pct": 12.8,
+     "precip_wet_hours": 1.4,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 11,
+     "precip_total_mm": 0.2,
+     "chill": -12.0,
+     "day_peak_wind_ms": 11.4,
+     "day_peak_wind_hour": 9,
+     "hazards": {
+      "thunder": "-",
+      "wind": "注意",
+      "cold": "警戒",
+      "any": true
+     },
+     "day_total_precip_mm": 0.7,
+     "terrain": {
+      "windward_hours": 11,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 1.57,
+      "max_w_ms": 1.67,
+      "label": "風上",
+      "from": "西北西"
+     },
+     "terrain_base": {
+      "windward_hours": 11,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 1.05,
+      "max_w_ms": 1.17,
+      "label": "風上",
+      "from": "西北西"
+     },
+     "hazard_class": "warning",
+     "cells": {
+      "hazard": "⚠強風注意(09時11.4m/s)・低体温症警戒(体感-12.0℃)",
+      "wet": "12.8(1.4/11h 確11) 0.2mm",
+      "cloud": "60.9/10.1",
+      "terrain": "頂:風上(西北西) 底:風上(西北西)11h w1.1"
+     },
+     "id": "m075"
+    }
+   ],
+   "all": [
+    {
+     "mountain": "谷川岳(1977m)",
+     "region": "関東甲信",
+     "score": 64.1,
+     "hazard_class": "caution",
+     "id": "m001"
+    },
+    {
+     "mountain": "天上山(カチカチ山)(1140m)",
+     "region": "関東甲信",
+     "score": 67.4,
+     "hazard_class": "caution",
+     "id": "m013"
+    },
+    {
+     "mountain": "毛無山(天子山地)(1964m)",
+     "region": "関東甲信",
+     "score": 95.1,
+     "hazard_class": "caution",
+     "id": "m020"
+    },
+    {
+     "mountain": "高尾山(599m)",
+     "region": "関東甲信",
+     "score": 74.0,
+     "hazard_class": "none",
+     "id": "m029"
+    },
+    {
+     "mountain": "棒ノ折山(棒ノ嶺)(969m)",
+     "region": "関東甲信",
+     "score": 57.7,
+     "hazard_class": "none",
+     "id": "m032"
+    },
+    {
+     "mountain": "槍ヶ岳(3180m)",
+     "region": "関東甲信",
+     "score": 96.7,
+     "hazard_class": "warning",
+     "id": "m037"
+    },
+    {
+     "mountain": "美ヶ原(王ヶ頭)(2034m)",
+     "region": "関東甲信",
+     "score": 88.0,
+     "hazard_class": "caution",
+     "id": "m042"
+    },
+    {
+     "mountain": "霧ヶ峰(車山)(1925m)",
+     "region": "関東甲信",
+     "score": 87.9,
+     "hazard_class": "caution",
+     "id": "m043"
+    },
+    {
+     "mountain": "入笠山(1955m)",
+     "region": "関東甲信",
+     "score": 87.9,
+     "hazard_class": "caution",
+     "id": "m048"
+    },
+    {
+     "mountain": "筑波山(女体山)(877m)",
+     "region": "関東甲信",
+     "score": 89.3,
+     "hazard_class": "caution",
+     "id": "m057"
+    },
+    {
+     "mountain": "天城山(万三郎岳)(1406m)",
+     "region": "伊豆",
+     "score": 68.5,
+     "hazard_class": "caution",
+     "id": "m064"
+    },
+    {
+     "mountain": "蔵王山(熊野岳)(1841m)",
+     "region": "東北南部",
+     "score": 73.8,
+     "hazard_class": "warning",
+     "id": "m075"
+    }
+   ],
+   "timing_note": "※この先の降水タイミングは日によって変わりやすいため、直前に再確認することをおすすめします。",
+   "tie_note": null
+  },
+  {
+   "index": 5,
+   "date": "2026-12-13",
+   "label": "2026-12-13(日)",
+   "rows": [
+    {
+     "rank": 1,
+     "mountain": "霧ヶ峰(車山)(1925m)",
+     "region": "関東甲信",
+     "access": "バス/車",
+     "score": 88.9,
+     "ridge_wind_ms": 6.0,
+     "cape": 0.0,
+     "cloud_pct": 31.5,
+     "cloud_pct_raw": 0.0,
+     "ridge_visibility": 27270,
+     "precip_wet_pct": 4.5,
+     "precip_wet_hours": 0.5,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -4.3,
+     "day_peak_wind_ms": 7.7,
+     "day_peak_wind_hour": 15,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.2,
+     "terrain": {
+      "windward_hours": 12,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 0.65,
+      "max_w_ms": 0.74,
+      "label": "風上",
+      "from": "南南西"
+     },
+     "terrain_base": {
+      "windward_hours": 12,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 0.29,
+      "max_w_ms": 0.36,
+      "label": "風上",
+      "from": "南南西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感-4.3℃)",
+      "wet": "4.5(0.5/12h 確12)",
+      "cloud": "31.5/0.0",
+      "terrain": "頂:風上(南南西) 底:風上(南南西)12h w0.3"
+     },
+     "id": "m043"
+    },
+    {
+     "rank": 2,
+     "mountain": "入笠山(1955m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 88.9,
+     "ridge_wind_ms": 6.3,
+     "cape": 0.0,
+     "cloud_pct": 31.5,
+     "cloud_pct_raw": 0.0,
+     "ridge_visibility": 62455,
+     "precip_wet_pct": 4.5,
+     "precip_wet_hours": 0.5,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -4.6,
+     "day_peak_wind_ms": 8.0,
+     "day_peak_wind_hour": 14,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.2,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 10,
+      "neutral_hours": 2,
+      "mean_w_ms": 0.36,
+      "max_w_ms": 0.48,
+      "label": "風下",
+      "from": "南南西"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 10,
+      "neutral_hours": 2,
+      "mean_w_ms": 0.16,
+      "max_w_ms": 0.2,
+      "label": "風下",
+      "from": "南南西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感-4.6℃)",
+      "wet": "4.5(0.5/12h 確12)",
+      "cloud": "31.5/0.0",
+      "terrain": "頂:風下(南南西) 底:風下(南南西)10h w0.2"
+     },
+     "id": "m048"
+    },
+    {
+     "rank": 3,
+     "mountain": "美ヶ原(王ヶ頭)(2034m)",
+     "region": "関東甲信",
+     "access": "バス/車",
+     "score": 87.2,
+     "ridge_wind_ms": 9.7,
+     "cape": 0.0,
+     "cloud_pct": 40.7,
+     "cloud_pct_raw": 3.0,
+     "ridge_visibility": 19395,
+     "precip_wet_pct": 1.3,
+     "precip_wet_hours": 0.2,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.2,
+     "chill": -6.9,
+     "day_peak_wind_ms": 11.9,
+     "day_peak_wind_hour": 13,
+     "hazards": {
+      "thunder": "-",
+      "wind": "注意",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.2,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 0.94,
+      "max_w_ms": 1.09,
+      "label": "並",
+      "from": "南南西"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 0.64,
+      "max_w_ms": 0.8,
+      "label": "並",
+      "from": "南南西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠強風注意(13時11.9m/s)・低体温症注意(体感-6.9℃)",
+      "wet": "1.3(0.2/12h 確12) 0.2mm",
+      "cloud": "40.7/3.0",
+      "terrain": "頂:並(南南西) 底:並(南南西)0h w0.6"
+     },
+     "id": "m042"
+    },
+    {
+     "rank": 4,
+     "mountain": "槍ヶ岳(3180m)",
+     "region": "関東甲信",
+     "access": "登山",
+     "score": 85.2,
+     "ridge_wind_ms": 14.7,
+     "cape": 0.0,
+     "cloud_pct": 43.7,
+     "cloud_pct_raw": 0.2,
+     "ridge_visibility": 11735,
+     "precip_wet_pct": 3.2,
+     "precip_wet_hours": 0.4,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.0,
+     "chill": -16.1,
+     "day_peak_wind_ms": 18.9,
+     "day_peak_wind_hour": 12,
+     "hazards": {
+      "thunder": "-",
+      "wind": "危険",
+      "cold": "危険",
+      "any": true
+     },
+     "day_total_precip_mm": 0.3,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 2.19,
+      "max_w_ms": 2.56,
+      "label": "並",
+      "from": "西南西"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 1.52,
+      "max_w_ms": 1.81,
+      "label": "並",
+      "from": "西南西"
+     },
+     "hazard_class": "warning",
+     "cells": {
+      "hazard": "⚠強風危険(12時18.9m/s)・低体温症危険(体感-16.1℃)",
+      "wet": "3.2(0.4/12h 確12)",
+      "cloud": "43.7/0.2",
+      "terrain": "頂:並(西南西) 底:並(西南西)0h w1.5"
+     },
+     "id": "m037"
+    },
+    {
+     "rank": 5,
+     "mountain": "蔵王山(熊野岳)(1841m)",
+     "region": "東北南部",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 84.1,
+     "ridge_wind_ms": 9.2,
+     "cape": 0.0,
+     "cloud_pct": 43.7,
+     "cloud_pct_raw": 1.6,
+     "ridge_visibility": 56950,
+     "precip_wet_pct": 5.8,
+     "precip_wet_hours": 0.6,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 11,
+     "precip_total_mm": 0.0,
+     "chill": -10.9,
+     "day_peak_wind_ms": 10.4,
+     "day_peak_wind_hour": 16,
+     "hazards": {
+      "thunder": "-",
+      "wind": "注意",
+      "cold": "警戒",
+      "any": true
+     },
+     "day_total_precip_mm": 0.0,
+     "terrain": {
+      "windward_hours": 3,
+      "lee_hours": 0,
+      "neutral_hours": 8,
+      "mean_w_ms": 1.31,
+      "max_w_ms": 1.45,
+      "label": "並",
+      "from": "西南西"
+     },
+     "terrain_base": {
+      "windward_hours": 3,
+      "lee_hours": 0,
+      "neutral_hours": 8,
+      "mean_w_ms": 0.63,
+      "max_w_ms": 0.72,
+      "label": "並",
+      "from": "西南西"
+     },
+     "hazard_class": "warning",
+     "cells": {
+      "hazard": "⚠強風注意(16時10.4m/s)・低体温症警戒(体感-10.9℃)",
+      "wet": "5.8(0.6/11h 確11)",
+      "cloud": "43.7/1.6",
+      "terrain": "頂:並(西南西) 底:並(西南西)3h w0.6"
+     },
+     "id": "m075"
+    },
+    {
+     "rank": 6,
+     "mountain": "毛無山(天子山地)(1964m)",
+     "region": "関東甲信",
+     "access": "登山",
+     "score": 82.9,
+     "ridge_wind_ms": 5.5,
+     "cape": 0.0,
+     "cloud_pct": 43.7,
+     "cloud_pct_raw": 4.1,
+     "ridge_visibility": 40500,
+     "precip_wet_pct": 8.3,
+     "precip_wet_hours": 1.0,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.2,
+     "chill": -3.4,
+     "day_peak_wind_ms": 6.2,
+     "day_peak_wind_hour": 13,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.8,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 0.78,
+      "max_w_ms": 0.87,
+      "label": "並",
+      "from": "南西"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 12,
+      "mean_w_ms": 0.3,
+      "max_w_ms": 0.38,
+      "label": "並",
+      "from": "南西"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感-3.4℃)",
+      "wet": "8.3(1/12h 確12) 0.2mm",
+      "cloud": "43.7/4.1",
+      "terrain": "頂:並(南西) 底:並(南西)0h w0.3"
+     },
+     "id": "m020"
+    },
+    {
+     "rank": 7,
+     "mountain": "高尾山(599m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 78.7,
+     "ridge_wind_ms": 1.6,
+     "cape": 0.0,
+     "cloud_pct": 57.7,
+     "cloud_pct_raw": 37.0,
+     "ridge_visibility": 40490,
+     "precip_wet_pct": 4.8,
+     "precip_wet_hours": 0.5,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 11,
+     "precip_total_mm": 0.0,
+     "chill": 5.1,
+     "day_peak_wind_ms": 2.3,
+     "day_peak_wind_hour": 14,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "-",
+      "any": false
+     },
+     "day_total_precip_mm": 0.2,
+     "terrain": {
+      "windward_hours": 11,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 0.1,
+      "max_w_ms": 0.13,
+      "label": "風上",
+      "from": "南東"
+     },
+     "terrain_base": {
+      "windward_hours": 9,
+      "lee_hours": 1,
+      "neutral_hours": 1,
+      "mean_w_ms": 0.04,
+      "max_w_ms": 0.08,
+      "label": "風上",
+      "from": "東北東"
+     },
+     "hazard_class": "none",
+     "cells": {
+      "hazard": "-",
+      "wet": "4.8(0.5/11h 確11)",
+      "cloud": "57.7/37.0",
+      "terrain": "頂:風上(南東) 底:風上(東北東)9h w0.0"
+     },
+     "id": "m029"
+    },
+    {
+     "rank": 8,
+     "mountain": "天上山(カチカチ山)(1140m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 76.3,
+     "ridge_wind_ms": 2.9,
+     "cape": 10.0,
+     "cloud_pct": 59.5,
+     "cloud_pct_raw": 39.6,
+     "ridge_visibility": 13280,
+     "precip_wet_pct": 8.5,
+     "precip_wet_hours": 1.0,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 1.2,
+     "chill": 2.7,
+     "day_peak_wind_ms": 3.4,
+     "day_peak_wind_hour": 15,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 1.5,
+     "terrain": {
+      "windward_hours": 12,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 0.06,
+      "max_w_ms": 0.08,
+      "label": "風上",
+      "from": "東南東"
+     },
+     "terrain_base": {
+      "windward_hours": 12,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 0.03,
+      "max_w_ms": 0.04,
+      "label": "風上",
+      "from": "南東"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感2.7℃)",
+      "wet": "8.5(1/12h 確12) 1.2mm",
+      "cloud": "59.5/39.6",
+      "terrain": "頂:風上(東南東) 底:風上(南東)12h w0.0"
+     },
+     "id": "m013"
+    },
+    {
+     "rank": 9,
+     "mountain": "筑波山(女体山)(877m)",
+     "region": "関東甲信",
+     "access": "ロープウェイ/ゴンドラ",
+     "score": 72.4,
+     "ridge_wind_ms": 3.8,
+     "cape": 0.0,
+     "cloud_pct": 68.5,
+     "cloud_pct_raw": 63.0,
+     "ridge_visibility": 43745,
+     "precip_wet_pct": 6.5,
+     "precip_wet_hours": 0.7,
+     "precip_total_hours": 11,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 11,
+     "precip_total_mm": 0.0,
+     "chill": 1.9,
+     "day_peak_wind_ms": 5.8,
+     "day_peak_wind_hour": 16,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 0.0,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 11,
+      "mean_w_ms": 0.37,
+      "max_w_ms": 0.5,
+      "label": "並",
+      "from": "南南東"
+     },
+     "terrain_base": {
+      "windward_hours": 0,
+      "lee_hours": 0,
+      "neutral_hours": 11,
+      "mean_w_ms": 0.34,
+      "max_w_ms": 0.38,
+      "label": "並",
+      "from": "東北東"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感1.9℃)",
+      "wet": "6.5(0.7/11h 確11)",
+      "cloud": "68.5/63.0",
+      "terrain": "頂:並(南南東) 底:並(東北東)0h w0.3"
+     },
+     "id": "m057"
+    },
+    {
+     "rank": 10,
+     "mountain": "天城山(万三郎岳)(1406m)",
+     "region": "伊豆",
+     "access": "登山",
+     "score": 72.4,
+     "ridge_wind_ms": 6.2,
+     "cape": 0.0,
+     "cloud_pct": 65.1,
+     "cloud_pct_raw": 47.3,
+     "ridge_visibility": 1275,
+     "precip_wet_pct": 11.3,
+     "precip_wet_hours": 1.4,
+     "precip_total_hours": 12,
+     "precip_msm_hours": 0,
+     "precip_moist_hours": 0,
+     "precip_prob_hours": 12,
+     "precip_total_mm": 0.5,
+     "chill": 1.6,
+     "day_peak_wind_ms": 7.2,
+     "day_peak_wind_hour": 12,
+     "hazards": {
+      "thunder": "-",
+      "wind": "-",
+      "cold": "注意",
+      "any": true
+     },
+     "day_total_precip_mm": 1.3,
+     "terrain": {
+      "windward_hours": 0,
+      "lee_hours": 2,
+      "neutral_hours": 10,
+      "mean_w_ms": 0.67,
+      "max_w_ms": 0.8,
+      "label": "並",
+      "from": "南南西"
+     },
+     "terrain_base": {
+      "windward_hours": 12,
+      "lee_hours": 0,
+      "neutral_hours": 0,
+      "mean_w_ms": 0.53,
+      "max_w_ms": 0.77,
+      "label": "風上",
+      "from": "東南東"
+     },
+     "hazard_class": "caution",
+     "cells": {
+      "hazard": "⚠低体温症注意(体感1.6℃)",
+      "wet": "11.3(1.4/12h 確12) 0.5mm",
+      "cloud": "65.1/47.3",
+      "terrain": "頂:並(南南西) 底:風上(東南東)12h w0.5"
+     },
+     "id": "m064"
+    }
+   ],
+   "all": [
+    {
+     "mountain": "谷川岳(1977m)",
+     "region": "関東甲信",
+     "score": 65.7,
+     "hazard_class": "warning",
+     "id": "m001"
+    },
+    {
+     "mountain": "天上山(カチカチ山)(1140m)",
+     "region": "関東甲信",
+     "score": 76.3,
+     "hazard_class": "caution",
+     "id": "m013"
+    },
+    {
+     "mountain": "毛無山(天子山地)(1964m)",
+     "region": "関東甲信",
+     "score": 82.9,
+     "hazard_class": "caution",
+     "id": "m020"
+    },
+    {
+     "mountain": "高尾山(599m)",
+     "region": "関東甲信",
+     "score": 78.7,
+     "hazard_class": "none",
+     "id": "m029"
+    },
+    {
+     "mountain": "棒ノ折山(棒ノ嶺)(969m)",
+     "region": "関東甲信",
+     "score": 67.8,
+     "hazard_class": "caution",
+     "id": "m032"
+    },
+    {
+     "mountain": "槍ヶ岳(3180m)",
+     "region": "関東甲信",
+     "score": 85.2,
+     "hazard_class": "warning",
+     "id": "m037"
+    },
+    {
+     "mountain": "美ヶ原(王ヶ頭)(2034m)",
+     "region": "関東甲信",
+     "score": 87.2,
+     "hazard_class": "caution",
+     "id": "m042"
+    },
+    {
+     "mountain": "霧ヶ峰(車山)(1925m)",
+     "region": "関東甲信",
+     "score": 88.9,
+     "hazard_class": "caution",
+     "id": "m043"
+    },
+    {
+     "mountain": "入笠山(1955m)",
+     "region": "関東甲信",
+     "score": 88.9,
+     "hazard_class": "caution",
+     "id": "m048"
+    },
+    {
+     "mountain": "筑波山(女体山)(877m)",
+     "region": "関東甲信",
+     "score": 72.4,
+     "hazard_class": "caution",
+     "id": "m057"
+    },
+    {
+     "mountain": "天城山(万三郎岳)(1406m)",
+     "region": "伊豆",
+     "score": 72.4,
+     "hazard_class": "caution",
+     "id": "m064"
+    },
+    {
+     "mountain": "蔵王山(熊野岳)(1841m)",
+     "region": "東北南部",
+     "score": 84.1,
+     "hazard_class": "warning",
+     "id": "m075"
+    }
+   ],
+   "timing_note": "※この先の降水タイミングは日によって変わりやすいため、直前に再確認することをおすすめします。",
+   "tie_note": null
+  }
+ ],
+ "oldest_fetched_at": "2026-12-08T06:04:06+09:00",
+ "mountains": [
+  {
+   "id": "m001",
+   "name": "谷川岳",
+   "lat": 36.837,
+   "lon": 138.9297,
+   "elevation_m": 1977,
+   "region": "関東甲信",
+   "access": "ロープウェイ/ゴンドラ"
+  },
+  {
+   "id": "m013",
+   "name": "天上山(カチカチ山)",
+   "lat": 35.5033,
+   "lon": 138.7806,
+   "elevation_m": 1140,
+   "region": "関東甲信",
+   "access": "ロープウェイ/ゴンドラ"
+  },
+  {
+   "id": "m020",
+   "name": "毛無山(天子山地)",
+   "lat": 35.4158,
+   "lon": 138.5439,
+   "elevation_m": 1964,
+   "region": "関東甲信",
+   "access": "登山"
+  },
+  {
+   "id": "m029",
+   "name": "高尾山",
+   "lat": 35.6253,
+   "lon": 139.2436,
+   "elevation_m": 599,
+   "region": "関東甲信",
+   "access": "ロープウェイ/ゴンドラ"
+  },
+  {
+   "id": "m032",
+   "name": "棒ノ折山(棒ノ嶺)",
+   "lat": 35.85861,
+   "lon": 139.155,
+   "elevation_m": 969,
+   "region": "関東甲信",
+   "access": "登山"
+  },
+  {
+   "id": "m037",
+   "name": "槍ヶ岳",
+   "lat": 36.3419,
+   "lon": 137.6469,
+   "elevation_m": 3180,
+   "region": "関東甲信",
+   "access": "登山"
+  },
+  {
+   "id": "m042",
+   "name": "美ヶ原(王ヶ頭)",
+   "lat": 36.2261,
+   "lon": 138.1075,
+   "elevation_m": 2034,
+   "region": "関東甲信",
+   "access": "バス/車"
+  },
+  {
+   "id": "m043",
+   "name": "霧ヶ峰(車山)",
+   "lat": 36.10289,
+   "lon": 138.19667,
+   "elevation_m": 1925,
+   "region": "関東甲信",
+   "access": "バス/車"
+  },
+  {
+   "id": "m048",
+   "name": "入笠山",
+   "lat": 35.8964,
+   "lon": 138.1717,
+   "elevation_m": 1955,
+   "region": "関東甲信",
+   "access": "ロープウェイ/ゴンドラ"
+  },
+  {
+   "id": "m057",
+   "name": "筑波山(女体山)",
+   "lat": 36.2253,
+   "lon": 140.1069,
+   "elevation_m": 877,
+   "region": "関東甲信",
+   "access": "ロープウェイ/ゴンドラ"
+  },
+  {
+   "id": "m064",
+   "name": "天城山(万三郎岳)",
+   "lat": 34.8628,
+   "lon": 139.0017,
+   "elevation_m": 1406,
+   "region": "伊豆",
+   "access": "登山"
+  },
+  {
+   "id": "m075",
+   "name": "蔵王山(熊野岳)",
+   "lat": 38.1447,
+   "lon": 140.4406,
+   "elevation_m": 1841,
+   "region": "東北南部",
+   "access": "ロープウェイ/ゴンドラ"
+  }
+ ]
+}

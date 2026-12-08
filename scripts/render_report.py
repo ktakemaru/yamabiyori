@@ -416,6 +416,11 @@ class Renderer:
             f'<div class="cap">{esc(b.get("cap", ""))}</div></div>'
         )
 
+    def block_explore_map(self, b):
+        """探索モードの地図(--map。scripts/report_map.py)。置くものは数値データから集めた b["map"]。"""
+        import report_map
+        return report_map.render(b.get("map"))
+
     def block_analysis(self, b):
         out = ['<div class="analysis">']
         for p in b.get("items", []):
@@ -468,7 +473,8 @@ class Renderer:
         def th(c):
             w = c.get("width")  # 列の最小幅(px)。長い文字列の列が1文字ずつ折り返して行が縦に伸びるのを防ぐ
             style = f' style="min-width:{int(w)}px"' if w else ""
-            return f'<th class="{"num" if c.get("kind") in ("num", "score") else ""}"{style}>{rich(c.get("label", ""))}</th>'
+            day = f' data-day="{esc(c["day"])}"' if c.get("day") else ""   # 地図(--map)があるときだけ付く。押すと地図がその日に変わる
+            return f'<th class="{"num" if c.get("kind") in ("num", "score") else ""}"{style}{day}>{rich(c.get("label", ""))}</th>'
         head = "".join(th(c) for c in cols)
         groups = b.get("groups") or [{"rows": b.get("rows", [])}]
         body = []
@@ -614,6 +620,8 @@ def main(argv=None):
                          f"(既定 {RANKING_LAYOUT_DEFAULT})")
     ap.add_argument("--skip-top", type=int, default=SKIP_TOP_DEFAULT,
                     help=f"--ranking-layout split で「見送る山」に出す座数(既定{SKIP_TOP_DEFAULT}、0=全件)")
+    ap.add_argument("--map", action="store_true",
+                    help="--data(探索)で、山域サマリーのすぐ下に「行ける山の地図」を足す(既定は足さない。数値データに山の座標 mountains が要る)")
     ap.add_argument("--out", required=True, help="出力する HTML のパス")
     ap.add_argument("--embed-images", action="store_true", help="画像を base64 で埋め込み、HTML 1ファイルで完結させる")
     ap.add_argument("--base-dir", help="画像の相対パスの基準(既定: JSON のあるフォルダ)")
@@ -633,7 +641,7 @@ def main(argv=None):
                               commentary=_load_json(args.commentary) if args.commentary else None,
                               synoptic=_load_json(args.synoptic) if args.synoptic else None,
                               n_days=args.days or 999, top=args.top or 9999,
-                              layout=args.ranking_layout, skip_top=args.skip_top)
+                              layout=args.ranking_layout, skip_top=args.skip_top, map_on=args.map)
         else:
             spec = _load_json(args.spec)
         panorama = None  # 載せるのは1枚だけ。展望地の図があればそれを、無ければ山頂の図を

@@ -824,6 +824,8 @@ def run_ranking(args, regions, pool) -> int:
         "pool_size": len(pool), "fetched": fetched,
         "min_score": MIN_SCORE_THRESHOLD, "top_n_per_day": TOP_N_PER_DAY,
         "precip_timing_note": PRECIP_TIMING_NOTE, "terrain_attribution": terrain.ATTRIBUTION, "days": [],
+        # 2026-12-08: 対象の山の座標(レポートの地図 scripts/render_report.py --map 用。MOUNTAINS の値のまま。足しただけで、ほかの項目は変えていない)
+        "mountains": [{k: m.get(k) for k in ("id", "name", "lat", "lon", "elevation_m", "region", "access")} for m in pool],
     }
 
     for week_label, day_range in (("=== 今週 (0-6日先) ===", range(0, 7)),
