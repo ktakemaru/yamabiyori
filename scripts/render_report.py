@@ -102,6 +102,15 @@ def check_completeness(spec):
         raise SpecError("レポートの必須要素が足りません:\n  - " + "\n  - ".join(problems))
 
 
+def note_indent(cols, pad=12):
+    """行に添える 1 行の字下げ(px)。山の名前の列(key "name")より前の列の幅(width と左右の余白)の合計 + 余白。
+    名前の列が無ければ余白だけ。列の幅は最小の幅なので、目安(2026-12-09 昼)。"""
+    keys = [c.get("key") for c in cols]
+    if "name" not in keys:
+        return pad
+    return sum(int(c.get("width") or 0) + 2 * pad for c in cols[:keys.index("name")]) + pad
+
+
 def esc(value):
     return html.escape("" if value is None else str(value), quote=True)
 
@@ -484,8 +493,11 @@ class Renderer:
             for row in g.get("rows", []):
                 body.append("<tr>" + "".join(self.cell(c, row.get(c["key"])) for c in cols) + "</tr>")
                 if row.get("_note"):     # 行に添える 1 行(探索の頭の上の雲。2026-12-09。無ければ今までと同じ)
+                    # 2026-12-09 昼: 同じ山の続きに見えるように、山の行との間の線を消し(表は border-collapse なので
+                    # 上の線を hidden にすると、山の行の下の線も消える)、山の名前の列の位置まで字下げする
                     body.append(f'<tr class="rownote"><td colspan="{len(cols)}" style="color:var(--muted);font-size:12.5px;'
-                                f'padding-top:0;white-space:normal">{esc(row["_note"])}</td></tr>')
+                                f'padding-top:0;padding-left:{note_indent(cols)}px;border-top:hidden;white-space:normal">'
+                                f'{esc(row["_note"])}</td></tr>')
         min_w = f' style="min-width:{int(b["min_width"])}px"' if b.get("min_width") else ""
         return f'<div class="tablewrap"><table{min_w}><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
