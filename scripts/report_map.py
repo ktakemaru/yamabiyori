@@ -1,4 +1,4 @@
-"""探索モードのレポートの地図(「行ける山の地図」)。scripts/render_report.py --map を付けたときだけ使う(2026-12-08)。
+"""探索モードのレポートの地図「登山レーダー」(行ける山の地図。呼び名は利用者の決定 2026-12-08)。scripts/render_report.py --map を付けたときだけ使う(2026-12-08)。
 
 - payload(...): 数値データ(--json-out)から、地図に置くものを集める(scripts/report_baseline.py が呼ぶ)。数字は数値データのまま。
 - render(payload): 1 つで完結した HTML の部品(図・ボタン・つまみ・押したときの文・凡例。外のファイルを読まない)。
@@ -13,6 +13,8 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from biyori_map import base as B  # noqa: E402
 
+NAME = "登山レーダー"            # 地図の呼び名(利用者の決定 2026-12-08。ホシビヨリは「星空レーダー」、コンシェルは「週末レーダー」)
+TAGLINE = "予報から、行ける山を探す地図です。"      # 「レーダー」が今の観測と読まれないように、名前のすぐ下に出す
 # 出発地(利用者の決定 2026-12-08: 東京駅。座標はホシビヨリ generate_report.py の TOKYO_LAT・TOKYO_LON と同じ値)
 ORIGIN = {"name": "東京駅", "lat": 35.681, "lon": 139.767}
 RINGS_KM = (100, 200)          # 出発地からの輪(直線距離)
@@ -172,7 +174,7 @@ def render(p):
     bg, land_d = B.background(B.load_land(), fr)
 
     svg = [f'<svg class="ymap-svg" data-t="{START_TIER}" viewBox="0 0 {B.W} {B.H}" width="100%" role="img" font-family="sans-serif">',
-           "<title>行ける山の地図</title>", B.defs("ymapfc"),
+           f"<title>{NAME}</title>", B.defs("ymapfc"),
            f'<defs><g id="ymap-mm">{B.MARKS["mountain"]}</g></defs>',
            '<g clip-path="url(#ymapfc)">', bg]
     cloud = p.get("cloud")

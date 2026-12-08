@@ -621,7 +621,7 @@ def main(argv=None):
     ap.add_argument("--skip-top", type=int, default=SKIP_TOP_DEFAULT,
                     help=f"--ranking-layout split で「見送る山」に出す座数(既定{SKIP_TOP_DEFAULT}、0=全件)")
     ap.add_argument("--map", action="store_true",
-                    help="--data(探索)で、山域サマリーのすぐ下に「行ける山の地図」を足す(既定は足さない。数値データに山の座標 mountains が要る)")
+                    help="--data(探索)で、山域サマリーのすぐ下に「登山レーダー」(行ける山の地図)を足す(既定は足さない。数値データに山の座標 mountains が要る)")
     ap.add_argument("--out", required=True, help="出力する HTML のパス")
     ap.add_argument("--embed-images", action="store_true", help="画像を base64 で埋め込み、HTML 1ファイルで完結させる")
     ap.add_argument("--base-dir", help="画像の相対パスの基準(既定: JSON のあるフォルダ)")

@@ -63,7 +63,7 @@ class TestDefaultUnchanged(unittest.TestCase):
             self.assertEqual(code, 0, err)
             self.assertNotIn("ymap", page)
             self.assertNotIn("data-day", page)
-            self.assertNotIn("行ける山の地図", page)
+            self.assertNotIn("登山レーダー", page)
 
     def test_spec_without_map_is_the_same_with_or_without_coordinates(self):
         data = load(DATA)
@@ -74,7 +74,7 @@ class TestDefaultUnchanged(unittest.TestCase):
     def test_old_data_without_coordinates_gets_a_note(self):
         code, err, page = page_of(os.path.join(FIX, "explore.json"), ["--map"])
         self.assertEqual(code, 0, err)
-        self.assertIn("行ける山の地図", page)
+        self.assertIn("登山レーダー", page)
         self.assertIn(report_map.NO_COORD_NOTE, page)
         self.assertNotIn('<div class="ymap"', page)
 
@@ -91,8 +91,8 @@ class TestMapSection(unittest.TestCase):
         spec = report_baseline.build_spec(self.data, map_on=True)
         ids = [b.get("id") for b in spec["blocks"]]
         self.assertEqual(ids[ids.index("regions") + 1], "map")
-        self.assertLess(self.page.index("山域サマリー"), self.page.index("行ける山の地図"))
-        self.assertLess(self.page.index("行ける山の地図"), self.page.index("日ごとのランキング"))
+        self.assertLess(self.page.index("山域サマリー"), self.page.index("登山レーダー"))
+        self.assertLess(self.page.index("登山レーダー"), self.page.index("日ごとのランキング"))
 
     def test_counts_match_the_numbers(self):
         self.assertEqual(self.d["dates"], ["2026-12-08", "2026-12-10", "2026-12-12", "2026-12-13"])
@@ -156,6 +156,13 @@ class TestMapSection(unittest.TestCase):
     def test_table_headers_carry_the_day(self):
         for date in self.d["dates"]:
             self.assertIn(f'data-day="{date}"', self.page)
+
+    def test_name_and_tagline(self):
+        """呼び名は「登山レーダー」(利用者の決定 2026-12-08)。予報であることを、名前のすぐ下に書く。"""
+        self.assertEqual(report_map.NAME, "登山レーダー")
+        self.assertIn("<h2>登山レーダー</h2>", self.page)
+        self.assertIn("予報から、行ける山を探す地図です。", self.page)
+        self.assertIn("<title>登山レーダー</title>", map_part(self.page))
 
     def test_origin_is_tokyo_station(self):
         self.assertEqual(report_map.ORIGIN, {"name": "東京駅", "lat": 35.681, "lon": 139.767})
