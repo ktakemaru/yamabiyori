@@ -103,12 +103,12 @@ def check_completeness(spec):
 
 
 def note_indent(cols, pad=12):
-    """行に添える 1 行の字下げ(px)。山の名前の列(key "name")より前の列の幅(width と左右の余白)の合計 + 余白。
-    名前の列が無ければ余白だけ。列の幅は最小の幅なので、目安(2026-12-09 昼)。"""
+    """行に添える 1 行の字下げ(px)。山の名前の列(key "name")より前の列の幅(width。余白を含む幅として数える)の合計 + 余白。
+    名前の列が無ければ余白だけ。列の幅は最小の幅なので、目安(2026-12-09 昼。この PC の Chrome で、名前の列と 2 px ほどの差)。"""
     keys = [c.get("key") for c in cols]
     if "name" not in keys:
         return pad
-    return sum(int(c.get("width") or 0) + 2 * pad for c in cols[:keys.index("name")]) + pad
+    return sum(int(c.get("width") or 0) for c in cols[:keys.index("name")]) + pad
 
 
 def esc(value):

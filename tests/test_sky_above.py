@@ -229,7 +229,7 @@ class TestReport(unittest.TestCase):
         _, _, page = page_of_data(data_with_sky(load(DATA), 0, which={"m029"}))
         td = re.search(r'<tr class="rownote">(<td [^>]*>)', page).group(1)
         self.assertIn("border-top:hidden", td)
-        self.assertIn("padding-left:72px", td)                       # 順位の列(36 + 余白 24)+ 余白 12
+        self.assertIn("padding-left:48px", td)                       # 順位の列(36。余白を含む)+ 余白 12
 
     def test_some_stage_is_not_in_the_ranking(self):
         """2026-12-09 昼: 「雲が出る時間あり」は、ランキングの行には出さない(地図の吹き出しだけ)。"""
