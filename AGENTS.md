@@ -30,7 +30,7 @@
 - シリーズ共通の開発方針は biyori-concierge の `docs/series-principles.md`。
 - このファイルと README.md の「Codexで試す」「3つのモード」節で足りる。`skills/yamabiyori/SKILL.md`(長い)は**スコア式・閾値・較正に関わる変更をするときだけ**読む。 レポート(HTML)を出すときは `skills/yamabiyori/references/report_style.md`(手順・必須要素)と `weather_map_reading.md` を読む。
 - 山・山域をすすめるとき(「家族向け」「デート向け」「初心者向け」など)は `skills/yamabiyori/references/recommend_guide.md` に従う。
-- 点数は山頂が雲の中かを見た値で、頭の上の雲は数えない。行ける山の `--json-out` の `sky_above` が「曇りがち」(`overcast`)なら、すすめるときに「山頂はガスの外の見込みですが、空は曇りがちです」と添え、「快晴」「青空」と言い切らない(2026-12-09。`recommend_guide.md` の 2)。
+- 点数は山頂が雲の中かを見た値で、頭の上の雲は数えない。行ける山の `--json-out` の `sky_above` が「曇りがち」(`overcast`)なら、すすめるときに「山頂はガスの外の見込みですが、空は曇りがちです」(`high_cloud` が true なら「…ですが、高い雲がかかりがちです」)と添え、「快晴」「青空」と言い切らない(2026-12-09。`recommend_guide.md` の 2)。
 - 版ごとの経緯と数値の根拠は `CHANGELOG.md`。山数・閾値などの**数値はここに書かない。コードと CHANGELOG を正とする**(例: `python -X utf8 -c "import mountain_weather_core as c; print(len(c.MOUNTAINS))"`)。
 
 ## セットアップ(Python 3.10 以上)
