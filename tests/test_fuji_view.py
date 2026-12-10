@@ -30,7 +30,7 @@ class FactsFile(unittest.TestCase):
     def test_same_as_rebuilt_from_the_experiment(self):
         with open(os.path.join(ROOT, build_fuji_view.SRC), encoding="utf-8") as f:
             body = build_fuji_view.text(build_fuji_view.build(json.load(f)))
-        with open(fuji_view.PATH, encoding="utf-8", newline="") as f:
+        with open(fuji_view.PATH, encoding="utf-8") as f:   # 改行は読み替える(Windows の取り出しは CRLF)
             self.assertEqual(f.read(), body)
 
     def test_counts_and_ids(self):

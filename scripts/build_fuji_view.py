@@ -55,7 +55,7 @@ def main(argv=None) -> int:
         body = text(build(json.load(f)))
     path = os.path.join(ROOT, OUT)
     if a.check:
-        with open(path, encoding="utf-8", newline="") as f:
+        with open(path, encoding="utf-8") as f:   # 改行は読み替える(Windows の取り出しは CRLF)
             same = f.read() == body
         print("同じ" if same else "違う(作り直してください)")
         return 0 if same else 1
