@@ -23,12 +23,13 @@ RINGS_KM = (100, 200)          # 出発地からの輪(直線距離)
 LABEL_TOP = 5                  # おすすめ(picks)が無いときに名前を出す、行ける山の数(レポートの並びの上から)
 # マーク(2026-12-11。利用者が 2026-12-10 に見本で決めた見た目): 白い丸の中に緑の山マーク 1〜3 つ。大きさで良し悪しを表さない
 # (行ける山・見送る山は同じ大きさ。小さい山が「低い山」に読めるため)。数の決まりは仮置き: 3 つ = g、2 つ = c、1 つ = s、基準未満 l は点
-R_MARK = 8.0                   # 山マーク 1〜3 つの丸の半径(行ける山・見送る山で同じ)
-R_GO, R_SKIP, R_LOW = R_MARK, R_MARK, 2.2  # マークの半径(行ける山・見送る山・基準未満)
+R_MARK = 7.0                   # 山マーク 1〜3 つの丸の半径(行ける山・見送る山で同じ)
+R_TOP = 9.5                    # 名前を出す山(おすすめ・その日の上位)のマークの半径(2026-12-11)
+R_GO, R_SKIP, R_LOW = R_MARK, 4.5, 2.2  # マークの半径(行ける山・見送る山・基準未満)
 GREEN = "#3B6D11"              # 陸地と山マークの緑(利用者の決定 2026-12-10)
 PEAK = "M-3.6,2.9L0,-3.3L3.6,2.9Z"        # 山マーク 1 つ(丸の半径 12 の座標で、幅 7.2)
 PEAK_AT = {1: ((0, 0),), 2: ((-4.2, 0.4), (4.2, 0.4)), 3: ((0, -3.9), (-4.4, 3.6), (4.4, 3.6))}   # 1 つは中央、2 つは横並び、3 つは三角
-MIN_GAP_PX = 6.0               # 近すぎる山を離す間(中心の間。押しやすさのため)
+MIN_GAP_PX = 9.0               # 近すぎる山を離す間(中心の間。押しやすさのため)
 START_TIER = 2                 # つまみの最初の位置(1 = 行ける山だけ、2 = 見送る山も、3 = 基準未満の山も)
 LOW_DOT = "#8E8C84"
 NO_COORD_NOTE = "この数値データには山の座標が無いため、地図は出していません。"
@@ -178,7 +179,9 @@ JS = (
     "svg.querySelectorAll('.mk').forEach(function(g){var c=D.c[+g.getAttribute('data-k')][day],v=g.getAttribute('data-v');"
     "g.style.display=(c===v||(v==='g'&&c==='c'))?'':'none';"
     "if(v==='g'){var r=g.querySelector('.rc');if(r)r.style.display=(c==='c')?'':'none';"
-    "var m3=g.querySelector('.m3'),m2=g.querySelector('.m2');if(m3)m3.style.display=(c==='c')?'none':'';if(m2)m2.style.display=(c==='c')?'':'none';}});"
+    "var m3=g.querySelector('.m3'),m2=g.querySelector('.m2');if(m3)m3.style.display=(c==='c')?'none':'';if(m2)m2.style.display=(c==='c')?'':'none';"
+    "var top=D.top[day].indexOf(+g.getAttribute('data-k'))>=0,z=g.querySelector('.sz');if(z)z.setAttribute('transform','scale('+(top?D.sz[1]:D.sz[0])+')');}});"
+    "D.top[day].forEach(function(k){var g=svg.querySelector('.ly-g .mk[data-k=\"'+k+'\"]');if(g)g.parentNode.appendChild(g);});"
     "svg.querySelectorAll('[data-d]').forEach(function(e){e.style.display=(+e.getAttribute('data-d')===day)?'':'none';});"
     "root.querySelectorAll('.ymap-chip').forEach(function(b){b.setAttribute('aria-pressed',(+b.getAttribute('data-day')===day)?'true':'false');});"
     "document.querySelectorAll('th.ymap-th').forEach(function(t){t.classList.toggle('ymap-sel',t.getAttribute('data-day')===D.dates[day]);});"
@@ -214,6 +217,9 @@ def render(p):
 
     svg = [f'<svg class="ymap-svg" data-t="{START_TIER}" viewBox="0 0 {B.W} {B.H}" width="100%" role="img" font-family="sans-serif">',
            f"<title>{NAME}</title>", B.defs("ymapfc"),
+           # 値が無いマスの斜線(緑の地面の上で見えるように白い線。biyori_map の #bmhx は暗い線なので使わない)
+           '<defs><pattern id="ymaphx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+           '<line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.2"/></pattern></defs>',
            f'<defs><g id="ymap-m3">{peaks_svg(3)}</g><g id="ymap-m2">{peaks_svg(2)}</g><g id="ymap-m1">{peaks_svg(1)}</g></defs>',
            '<g clip-path="url(#ymapfc)">', bg]
     cloud = p.get("cloud")
@@ -228,6 +234,9 @@ def render(p):
     svg.append(_on_green(cities))
 
     sg = R_MARK / 12
+    ss = R_SKIP / 12
+    st = R_TOP / 12
+    top0 = set(days[start]["labels"])            # 最初に開く日の、名前を出す山(大きく描く)
     hit = '<circle r="11" fill="#fff" fill-opacity="0"/>'
 
     def shown(k, v):
@@ -238,18 +247,20 @@ def render(p):
     for k, (x, y) in enumerate(pos):
         at = f'data-k="{k}" transform="translate({B.f1(x)},{B.f1(y)})"'
         lo.append(f'<g class="mk" data-v="l" {at}{shown(k, "l")}>{hit}<circle r="{R_LOW}" fill="{LOW_DOT}"/></g>')
-        sk.append(f'<g class="mk" data-v="s" {at}{shown(k, "s")}>{hit}<g transform="scale({sg:.3f})"><use href="#ymap-m1"/>'
-                  f'<circle r="{12 + 1.2 / sg:.1f}" fill="none" stroke="{B.RIM["警戒"]}" stroke-width="{2 / sg:.2f}"/></g></g>')
+        sk.append(f'<g class="mk" data-v="s" {at}{shown(k, "s")}>{hit}<g transform="scale({ss:.3f})"><use href="#ymap-m1"/>'
+                  f'<circle r="{12 + 1.2 / ss:.1f}" fill="none" stroke="{B.RIM["警戒"]}" stroke-width="{2 / ss:.2f}"/></g></g>')
         is_c = mts[k]["cats"][start] == "c"
         rim_off = "" if is_c else ' style="display:none"'
         m3_off, m2_off = (' style="display:none"', "") if is_c else ("", ' style="display:none"')
-        go.append(f'<g class="mk" data-v="g" {at}{shown(k, "g")}>{hit}<g transform="scale({sg:.3f})">'
+        s0 = st if mts[k]["id"] in top0 else sg
+        go.append(f'<g class="mk" data-v="g" {at}{shown(k, "g")}>{hit}<g class="sz" transform="scale({s0:.3f})">'
                   f'<use class="m3" href="#ymap-m3"{m3_off}/><use class="m2" href="#ymap-m2"{m2_off}/>'
-                  f'<circle class="rc" r="{12 + 1.2 / sg:.1f}" fill="none" stroke="{B.RIM["注意"]}" stroke-width="{2 / sg:.2f}"{rim_off}/></g></g>')
+                  f'<circle class="rc" r="13.4" fill="none" stroke="{B.RIM["注意"]}" stroke-width="2.6"{rim_off}/></g></g>')
     svg.append(f'<g class="ly-l">{"".join(lo)}</g><g class="ly-s">{"".join(sk)}</g><g class="ly-g">{"".join(go)}</g>')
     svg.append(B.origin_svg(ox, oy, org["name"]))
 
     idx = {m["id"]: k for k, m in enumerate(mts)}
+    top_k = [[idx[mid] for mid in d["labels"] if mid in idx and mts[idx[mid]]["cats"][di] in ("g", "c")] for di, d in enumerate(days)]
     for di, d in enumerate(days):                 # 日ごとの名前のラベル(重なって置けない名前は出さない。押せば出る)
         taken = [obox] + city_boxes + [(pos[k][0] - R_GO, pos[k][1] - R_GO, pos[k][0] + R_GO, pos[k][1] + R_GO)
                                        for k, m in enumerate(mts) if m["cats"][di] in ("g", "c")]
@@ -260,7 +271,7 @@ def render(p):
                 continue
             x, y = pos[k]
             own = (x - R_GO, y - R_GO, x + R_GO, y + R_GO)
-            got = B.place_label(x, y, _short(mts[k]["name"]), R_GO, [b for b in taken if b != own])
+            got = B.place_label(x, y, _short(mts[k]["name"]), R_TOP, [b for b in taken if b != own])
             if got is None:
                 continue
             taken.append(got[3])
@@ -272,7 +283,8 @@ def render(p):
     hint = "マークを押すと、山の名前と予報が出ます。"
     data = {"start": start, "dates": [d["date"] for d in days], "c": [m["cats"] for m in mts], "i": [m["info"] for m in mts],
             "cnt": [count_line(d, min_score) for d in days], "emp": [empty_line(d, min_score) for d in days],
-            "shown": [[n["go"], n["go"] + n["skip"], n["go"] + n["skip"] + n["low"]] for n in counts], "tiers": tiers, "hint": hint}
+            "shown": [[n["go"], n["go"] + n["skip"], n["go"] + n["skip"] + n["low"]] for n in counts], "tiers": tiers, "hint": hint,
+            "top": top_k, "sz": [round(sg, 3), round(st, 3)]}
     hmode = bool(cloud_html) and _height_usable(cloud)
     if cloud_html:
         data["cnote"] = [_cloud_day_note(cloud, d["date"], hmode) + _sky_day_note(cloud, d) for d in days]
@@ -288,12 +300,13 @@ def render(p):
     rim_s = f'<circle r="13" fill="none" stroke="{B.RIM["警戒"]}" stroke-width="2"/>'
     legend = (f'<span>{B.legend_mark(peaks_svg(3))} 行ける山(山 3 つ)</span>'
               f'<span>{B.legend_mark(peaks_svg(2) + rim_c)} 行ける山・危険信号が注意(山 2 つ)</span>'
-              f'<span>{B.legend_mark(peaks_svg(1) + rim_s)} 見送る山・警戒以上(山 1 つ)</span>'
+              f'<span>{B.legend_mark(peaks_svg(1) + rim_s)} 見送る山・警戒以上(小さい印)</span>'
               f'<span>{B.legend_mark(f"""<circle r="4" fill="{LOW_DOT}"/>""")} 基準未満</span>'
               f'<span>{B.legend_mark(B.MARKS["origin"], 10)} 出発地</span>')
     e0 = data["emp"][start]
     label_rule = ("名前を出しているのは、おすすめの山です。" if p.get("picks")
                   else f"名前を出しているのは、その日の行ける山のうち、ランキングの上から {LABEL_TOP} 座までです。")
+    label_rule += "名前を出す山は、マークを大きくしています。"
     parts = [f"<style>{CSS}</style>", '<div class="ymap" id="ymap">', chips,
              f'<p class="ymap-cnt">{escape(data["cnt"][start])}</p>',
              f'<p class="ymap-emp"{"" if e0 else " hidden"}>{escape(e0)}</p>',
@@ -326,7 +339,7 @@ def _json_for_script(data):
 # ---- 雲(全面の雲の格子。数値データに cloud_grid があるときだけ。cloud_grid.py) ----
 # 2026-12-11: 高さ別の雲(cloud_grid の height_days)があれば、「見る高さ」のつまみで、その高さの雲の段階を塗る(利用者が 2026-12-10 に見本で決めた色)。
 # height_days が無い・空の数値データでは、つまみを出さず、今までの下層の雲を「この高さは雲の中」の色で塗る(説明の文も今までの文)。
-CLOUD_TEXT = ("雲の色は、見る高さごとの雲の予報を、{h0}〜{h1} 時で平均したものです({deg} 度のマスごと。ECMWF)。"
+CLOUD_TEXT = ("白い所は、選んだ高さにある雲の予報です。{h0}〜{h1} 時で平均したものです({deg} 度のマスごと。ECMWF)。"
               "気圧面の値から高さを補っているので、高さは目安です。"
               "雲は予報です(今の観測ではありません)。山ごとの点数に使う雲量とは別の値です。")
 CLOUD_TEXT_LOW = ("雲の色は、下層の雲(山を隠す低い雲)の予報を、{h0}〜{h1} 時で平均したものです({deg} 度のマスごと。ECMWF)。"
@@ -336,10 +349,10 @@ CLOUD_NONE = "雲の値がありません(探索モードに --cloud-grid を付
 CLOUD_FAILED = "雲の値を取れませんでした。"
 START_HEIGHT_M = 2000                      # 「見る高さ」のつまみの最初の位置(仮置き)
 SEA_COLOR, COAST_COLOR = B.SEA, "#24420A"  # 海は今のまま。海岸線は緑の地面の上で見える濃い緑(2026-12-11)
-CLOUD_IN, CLOUD_ABOVE, CLOUD_BELOW = "#F1EFE8", "#888780", "#F1EFE8"
-# 段階の 1 文字 → (色, 不透明度)。「半分ほど」の不透明度は仮置き(緑の地面の上で 3 つの種類が見分けられることを優先)
-STAGE_STYLE = {"1": (CLOUD_IN, 0.55), "2": (CLOUD_IN, 0.9), "3": (CLOUD_ABOVE, 0.5), "4": (CLOUD_ABOVE, 0.85),
-               "5": (CLOUD_BELOW, 0.18), "6": (CLOUD_BELOW, 0.3)}
+CLOUD_IN = "#F1EFE8"                       # その高さの雲の色(白いほど多い)
+# 段階の 1 文字 → (色, 不透明度)。利用者の決定(2026-12-11): 「頭の上に雲」「足もとに雲」は塗らない(SCW のような単純な雲の表示にする)。
+# 数値データの段階 3〜6(頭の上・足もと)は残っているが、地図では雲なしと同じに扱う
+STAGE_STYLE = {"1": (CLOUD_IN, 0.55), "2": (CLOUD_IN, 0.9)}   # 塗るのは、その高さの雲だけ(頭の上・足もとの雲は塗らない。SCW と同じ見方)
 LOW_STYLE = {1: STAGE_STYLE["1"], 2: STAGE_STYLE["2"]}      # 古い数値データ(下層の雲だけ)の 2 段階
 
 
@@ -407,7 +420,7 @@ def _paint(rects, style_of):
         st = style_of(lv)
         if st:
             groups.setdefault(st, []).append(r)
-    out = [f'<path class="bm-hx" d="{"".join(hatch)}" fill="url(#bmhx)"/>'] if hatch else []
+    out = [f'<path class="bm-hx" d="{"".join(hatch)}" fill="url(#ymaphx)"/>'] if hatch else []
     for (color, op) in sorted(groups, key=lambda st: (st[0], st[1])):
         out.append(f'<path d="{"".join(groups[(color, op)])}" fill="{color}" fill-opacity="{op}"/>')
     return "".join(out)
@@ -466,7 +479,7 @@ def _swatch(fill=None, op=None, hatch=False):
     inner = f'<rect width="14" height="14" fill="{GREEN}"/>'
     if hatch:
         inner = ('<defs><pattern id="ymaphx2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-                 f'<line x1="0" y1="0" x2="0" y2="6" stroke="{B.HATCH}" stroke-opacity="0.45" stroke-width="0.9"/></pattern></defs>'
+                 f'<line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.2"/></pattern></defs>'
                  + inner + '<rect width="14" height="14" fill="url(#ymaphx2)"/>')
     elif fill:
         inner += f'<rect width="14" height="14" fill="{fill}" fill-opacity="{op}"/>'
@@ -487,10 +500,8 @@ def _cloud_controls(cloud, note, hmode=False):
     h0, h1 = cloud.get("hours") or (6, 15)
     deg = cloud.get("cell_deg", B.CELL_DEG)
     if hmode:
-        legend = (f'<span>{_swatch(*STAGE_STYLE["2"])}{_swatch(*STAGE_STYLE["1"])} この高さは雲の中</span>'
-                  f'<span>{_swatch(*STAGE_STYLE["4"])}{_swatch(*STAGE_STYLE["3"])} 頭の上に雲</span>'
-                  f'<span>{_swatch(*STAGE_STYLE["6"])}{_swatch(*STAGE_STYLE["5"])} 足もとに雲(雲海)</span>'
-                  f'<span>{_swatch()} 雲なし</span><span>{_swatch(hatch=True)} 値が無い</span>')
+        legend = (f'<span>{_swatch(*STAGE_STYLE["2"])}{_swatch(*STAGE_STYLE["1"])} この高さの雲(白いほど多い)</span>'
+                                    f'<span>{_swatch()} 雲なし</span><span>{_swatch(hatch=True)} 値が無い</span>')
         sub = (f'<p class="ymap-sub" style="margin-top:2px">左が多い({many} % 以上)、右が半分ほど({low}〜{many} %)。'
                "「見る高さ」のつまみで、その高さから見た雲に変わります。</p>")
         text = CLOUD_TEXT
