@@ -102,6 +102,15 @@ def check_completeness(spec):
         raise SpecError("レポートの必須要素が足りません:\n  - " + "\n  - ".join(problems))
 
 
+def note_indent(cols, pad=12):
+    """行に添える 1 行の字下げ(px)。山の名前の列(key "name")より前の列の幅(width。余白を含む幅として数える)の合計 + 余白。
+    名前の列が無ければ余白だけ。列の幅は最小の幅なので、目安(2026-12-09 昼。この PC の Chrome で、名前の列と 2 px ほどの差)。"""
+    keys = [c.get("key") for c in cols]
+    if "name" not in keys:
+        return pad
+    return sum(int(c.get("width") or 0) for c in cols[:keys.index("name")]) + pad
+
+
 def esc(value):
     return html.escape("" if value is None else str(value), quote=True)
 
@@ -416,6 +425,11 @@ class Renderer:
             f'<div class="cap">{esc(b.get("cap", ""))}</div></div>'
         )
 
+    def block_explore_map(self, b):
+        """探索モードの地図(--map。scripts/report_map.py)。置くものは数値データから集めた b["map"]。"""
+        import report_map
+        return report_map.render(b.get("map"))
+
     def block_analysis(self, b):
         out = ['<div class="analysis">']
         for p in b.get("items", []):
@@ -468,7 +482,8 @@ class Renderer:
         def th(c):
             w = c.get("width")  # 列の最小幅(px)。長い文字列の列が1文字ずつ折り返して行が縦に伸びるのを防ぐ
             style = f' style="min-width:{int(w)}px"' if w else ""
-            return f'<th class="{"num" if c.get("kind") in ("num", "score") else ""}"{style}>{rich(c.get("label", ""))}</th>'
+            day = f' data-day="{esc(c["day"])}"' if c.get("day") else ""   # 地図(--map)があるときだけ付く。押すと地図がその日に変わる
+            return f'<th class="{"num" if c.get("kind") in ("num", "score") else ""}"{style}{day}>{rich(c.get("label", ""))}</th>'
         head = "".join(th(c) for c in cols)
         groups = b.get("groups") or [{"rows": b.get("rows", [])}]
         body = []
@@ -477,6 +492,12 @@ class Renderer:
                 body.append(f'<tr class="grouprow"><td colspan="{len(cols)}">{rich(g["label"])}</td></tr>')
             for row in g.get("rows", []):
                 body.append("<tr>" + "".join(self.cell(c, row.get(c["key"])) for c in cols) + "</tr>")
+                if row.get("_note"):     # 行に添える 1 行(探索の頭の上の雲。2026-12-09。無ければ今までと同じ)
+                    # 2026-12-09 昼: 同じ山の続きに見えるように、山の行との間の線を消し(表は border-collapse なので
+                    # 上の線を hidden にすると、山の行の下の線も消える)、山の名前の列の位置まで字下げする
+                    body.append(f'<tr class="rownote"><td colspan="{len(cols)}" style="color:var(--muted);font-size:12.5px;'
+                                f'padding-top:0;padding-left:{note_indent(cols)}px;border-top:hidden;white-space:normal">'
+                                f'{esc(row["_note"])}</td></tr>')
         min_w = f' style="min-width:{int(b["min_width"])}px"' if b.get("min_width") else ""
         return f'<div class="tablewrap"><table{min_w}><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
@@ -614,6 +635,8 @@ def main(argv=None):
                          f"(既定 {RANKING_LAYOUT_DEFAULT})")
     ap.add_argument("--skip-top", type=int, default=SKIP_TOP_DEFAULT,
                     help=f"--ranking-layout split で「見送る山」に出す座数(既定{SKIP_TOP_DEFAULT}、0=全件)")
+    ap.add_argument("--map", action="store_true",
+                    help="--data(探索)で、山域サマリーのすぐ下に「登山レーダー」(行ける山の地図)を足す(既定は足さない。数値データに山の座標 mountains が要る)")
     ap.add_argument("--out", required=True, help="出力する HTML のパス")
     ap.add_argument("--embed-images", action="store_true", help="画像を base64 で埋め込み、HTML 1ファイルで完結させる")
     ap.add_argument("--base-dir", help="画像の相対パスの基準(既定: JSON のあるフォルダ)")
@@ -633,7 +656,7 @@ def main(argv=None):
                               commentary=_load_json(args.commentary) if args.commentary else None,
                               synoptic=_load_json(args.synoptic) if args.synoptic else None,
                               n_days=args.days or 999, top=args.top or 9999,
-                              layout=args.ranking_layout, skip_top=args.skip_top)
+                              layout=args.ranking_layout, skip_top=args.skip_top, map_on=args.map)
         else:
             spec = _load_json(args.spec)
         panorama = None  # 載せるのは1枚だけ。展望地の図があればそれを、無ければ山頂の図を

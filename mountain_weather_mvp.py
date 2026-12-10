@@ -32,6 +32,8 @@ from datetime import date, datetime, timedelta
 
 import mountain_terrain as terrain
 from cli_output import run_with_output_file
+import cloud_grid   # 2026-12-08: 地図の全面の雲(--cloud-grid を付けたときだけ使う)
+import sky_above    # 2026-12-09: 頭の上の雲(--json-out の sky_above。見せるためだけの値。点数・順位には使わない)
 from report_data import access_label, hazard_class, rank_key, row_to_json, tie_note, write_report_json
 
 import mountain_weather_core as core
@@ -665,6 +667,9 @@ def parse_args(argv=None):
                         help="出力を UTF-8(BOM付き)でファイルに保存し、画面には保存先と行数だけを出す")
     parser.add_argument("--json-out", metavar="ファイル",
                         help="画面に出す表と同じ数値を、列も行も省かずに JSON で保存する(レポートHTML用。scripts/render_report.py --data)")
+    parser.add_argument("--cloud-grid", action="store_true",
+                        help="山の予報のあとに、地図の全面の雲(下層の雲の格子。cloud_grid.py)も取って --json-out に入れる"
+                             "(レポートの地図 scripts/render_report.py --map 用。既定は取らない。通信が増える)")
     return parser.parse_args(argv)
 
 
@@ -706,7 +711,9 @@ def main(argv=None) -> int:
         core.configure_open_meteo_pacing(enabled=False)
     json_out = getattr(args, "json_out", None)
     if code == 0 and json_out:
-        args.report_data["oldest_fetched_at"] = core.fetched_at_iso(core.oldest_fetched_at())   # 2026-12-07: 使った予報のいちばん古い取得の時刻
+        # 2026-12-07: 使った予報のいちばん古い取得の時刻(--cloud-grid を付けたときも、山の予報だけの時刻。格子の時刻は cloud_grid.fetched_at)
+        mountains_oldest = getattr(args, "mountains_oldest_fetched_at", None)
+        args.report_data["oldest_fetched_at"] = core.fetched_at_iso(mountains_oldest if mountains_oldest is not None else core.oldest_fetched_at())
         return write_report_json(json_out, args.report_data)
     return code
 
@@ -719,6 +726,7 @@ def run_ranking(args, regions, pool) -> int:
 
     # date -> list of per-mountain results for that date
     by_date: dict[str, list] = {d: [] for d in target_dates}
+    sky_block = sky_above.empty_block()   # 2026-12-09: 頭の上の雲(取った予報から数えるだけ。通信を増やさない)
 
     for mtn in pool:
         try:
@@ -734,6 +742,7 @@ def run_ranking(args, regions, pool) -> int:
             print(f"  ({mtn['name']}: 取得失敗のためスキップ - {e})")
             continue
         fetched += 1
+        sky_above.add_mountain(sky_block, mtn.get("id"), forecast, mtn["elevation_m"], target_dates)
         by_day = window_scores_by_day(forecast)
         for d in target_dates:
             if d in by_day:
@@ -824,6 +833,10 @@ def run_ranking(args, regions, pool) -> int:
         "pool_size": len(pool), "fetched": fetched,
         "min_score": MIN_SCORE_THRESHOLD, "top_n_per_day": TOP_N_PER_DAY,
         "precip_timing_note": PRECIP_TIMING_NOTE, "terrain_attribution": terrain.ATTRIBUTION, "days": [],
+        # 2026-12-08: 対象の山の座標(レポートの地図 scripts/render_report.py --map 用。MOUNTAINS の値のまま。足しただけで、ほかの項目は変えていない)
+        "mountains": [{k: m.get(k) for k in ("id", "name", "lat", "lon", "elevation_m", "region", "access")} for m in pool],
+        # 2026-12-09: 頭の上の雲(日 → 山の id → 日の値と段階。sky_above.py)。足しただけで、ほかの項目は変えていない
+        "sky_above": sky_block,
     }
 
     for week_label, day_range in (("=== 今週 (0-6日先) ===", range(0, 7)),
@@ -846,6 +859,17 @@ def run_ranking(args, regions, pool) -> int:
             if note:
                 print(note)
     args.report_data = report
+    if getattr(args, "cloud_grid", False):
+        # 2026-12-08: 地図の全面の雲(下層の雲の格子)。山の予報を全部取り終えたあとに取る。失敗しても、探索の結果・終了コードは変えない
+        args.mountains_oldest_fetched_at = core.oldest_fetched_at()
+        core.reset_fetched_at()
+        stats = core.open_meteo_run_stats()
+        before_requests, before_sec, grid_started = stats.requests, stats.fetch_sec + stats.wait_sec, core._clock()
+        time_estimates.announce(time_estimates.start_line(f"雲の格子 {len(cloud_grid.grid_cells(pool))} マスの予報を取ります", None, ""))
+        grid = cloud_grid.fetch(pool, target_dates, forecast_days=len(target_dates))
+        grid["fetched_at"] = core.fetched_at_iso(core.oldest_fetched_at())
+        report["cloud_grid"] = grid
+        print("\n" + cloud_grid.summary_line(grid, stats.requests - before_requests, core._clock() - grid_started))
     print("\n" + core.timing_breakdown_line(core._clock() - started))   # 2026-11-16: 探索モードの最後に1行
     return 0
 

@@ -14,8 +14,8 @@ Open-Meteoの無料APIだけで動き、気象庁MSM(5km格子・3日先まで)�
 > 一般の天気予報が「甲府市は晴れ」と言う日でも、北岳の稜線は湿った南西風でガスに巻かれていることがある。ヤマビヨリはその差を、気圧面データと山岳気象の基本則(逆転層の蓋・強制上昇・地形の風上風下)で読む。
 
 > **v1.10.0 (2026-11-20) のお知らせ**
-> - **天気入りの展望図**: 診断モードに `--panorama` を付けると、山頂から見える山と翌日(`--panorama-date` で別の日)の雲を重ねた図(HTML)ができます
->   ([天気入りの展望図](#天気入りの展望図--panorama))。76座だけ。
+> - **天気入り360°パノラマ**: 診断モードに `--panorama` を付けると、山頂から見える山と翌日(`--panorama-date` で別の日)の雲を重ねた図(HTML)ができます
+>   ([天気入り360°パノラマ](#panorama))。76座だけ。
 > - **山の ID**: 76座に変わらない ID(`m001`〜)を付けました。`--mountain m012` のように ID でも選べ、`--json-out` に `id` が入ります。
 > - **14座の座標を直したので、その14座は点数が変わることがあります。** 唐松岳・金峰山・瑞牆山・榛名山・霧ヶ峰・塔ノ岳・赤城山・雲取山・
 >   常念岳・安達太良山・男体山・木曽駒ヶ岳・妙高山・八ヶ岳(赤岳)の座標を、国土地理院の山頂の点に直しました。予報を取る地点が変わるため、
@@ -28,7 +28,7 @@ Open-Meteoの無料APIだけで動き、気象庁MSM(5km格子・3日先まで)�
 
 - [ヤマビヨリの特徴](#ヤマビヨリの特徴)
 - [3つのモード](#3つのモード)
-  - [天気入りの展望図(`--panorama`)](#天気入りの展望図--panorama)
+  - [天気入り360°パノラマ(`--panorama`)](#panorama)
 - [スコアの仕組み](#スコアの仕組み)
 - [データソース](#データソース)
 - [精度と限界(正直なところ)](#精度と限界正直なところ)
@@ -71,7 +71,7 @@ Open-Meteoの降水確率は山では当たりにくい。そこでMSM範囲内�
 
 **8. 山頂からの眺めと、翌日の雲を1枚の図で見られる。**
 診断モードに `--panorama` を付けると、山頂から見える山(日本百名山と76座の名前付き)に、翌日(`--panorama-date` で別の日も)の6・8・10・12時の雲を重ねた展望図を作る。
-「あの山に雲がかかりそうか」を、数字ではなく絵で確かめられる([天気入りの展望図](#天気入りの展望図--panorama))。
+「あの山に雲がかかりそうか」を、数字ではなく絵で確かめられる([天気入り360°パノラマ](#panorama))。
 
 **9. 自分で測って、直している。**
 予報を実際の観測と1時間ごとに突き合わせるバックテスト基盤
@@ -166,7 +166,11 @@ Open-Meteoの降水確率は山では当たりにくい。そこでMSM範囲内�
 このほか雲海・快晴チャンス(日の出前後に稜線が晴れて下層に雲がある時刻)、MSM範囲内の日は気象庁天気図・ひまわり画像つきの概況説明を出す。
 日の出・日没の時刻も出す(平らな地平線での目安。`--json-out` では `sun_times`、HTMLレポートでは先頭の数値)。
 
-#### 天気入りの展望図(`--panorama`)
+<a id="panorama"></a>
+
+#### 天気入り360°パノラマ(`--panorama`)
+
+呼び名は「**天気入り360°パノラマ**」(2026-12-08。それまでは「天気入りの展望図」。図そのものを指すときは、今までどおり「展望図」とも書く)。
 
 山頂に立ったときに**どの山が見えて、翌日(日付を指定すればその日)の朝〜昼にどこに雲がかかりそうか**を、1枚の図で見られる。
 診断モードに `--panorama` を付けるだけで、診断のあとに図(HTML)ができ、最後に「展望図: <パス>」と出る。76座だけ。
@@ -408,7 +412,7 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain 富士山
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain m012   # 山の変わらない ID でも選べる(ID は --json-out の JSON にある)
 
-# 診断モード + 天気入りの展望図(76座だけ。時間は --panorama-estimate で先に見積もれる。上の「天気入りの展望図」)
+# 診断モード + 天気入り360°パノラマ(76座だけ。時間は --panorama-estimate で先に見積もれる。上の「天気入り360°パノラマ」)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain 大菩薩嶺 --panorama-estimate
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain 大菩薩嶺 --panorama
 
@@ -418,6 +422,11 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 # HTMLレポート: 数値をJSONで保存 → 解説を足して変換(手順は skills/yamabiyori/references/report_style.md)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain 富士山 --json-out out/fuji.json
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/fuji.json --out out/fuji.html
+# 探索モードのレポートに「登山レーダー」(行ける山の地図)を足す(山域サマリーのすぐ下。行ける山・見送る山・基準未満の山を日ごとに置いた図。説明は docs/report-map.md)
+./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --map
+# 地図の全面に下層の雲(山を隠す低い雲)も塗るときは、探索を --cloud-grid つきで実行する(山の予報のあとに雲の格子を取る。通信が増える)
+./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --json-out out/explore.json --cloud-grid
+# 頭の上の雲(山頂は雲の外だが、空は曇りがちの日)は、引数なしで --json-out の sky_above に入り、レポートのランキングの行の下と、地図のマークを押した文に 1 行出る(点数・順位は変えない)
 # 探索モードのレポートのランキングは、既定で1つの表(「行ける山」と「見送る山」(危険信号が警戒以上)の2つの表に分けるには --ranking-layout split)
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --ranking-layout split
 # --json-out の JSON には、各山の変わらない ID(`id`: m001〜。並べ替えても変わらない)が入る。76座に無い山(--name)は null
@@ -454,7 +463,7 @@ claude --plugin-dir .
 | `mountain_weather_detail.py` | 診断モード(山選択・GPXルート診断)本体。天気図取得・ルート地図PNG・アンサンブル確信度もここ |
 | `mountain_terrain.py` / `precompute_terrain.py` / `terrain_profiles.json` | 地形レイヤー。地理院DEMから76座分を事前計算済み(`terrain_cache/` はタイルキャッシュ、自動生成) |
 | `sun_times.py` | 日の出・日没の時刻の計算(診断モードの表示だけ。平らな地平線での目安) |
-| `panorama/` | 天気入りの展望図(`--panorama`)。地形・山名・雲・図(HTML)の部品。`panorama/data/` に山名の辞書と、百名山・76座の山頂の点(`summits.json`) |
+| `panorama/` | 天気入り360°パノラマ(`--panorama`)。地形・山名・雲・図(HTML)の部品。`panorama/data/` に山名の辞書と、百名山・76座の山頂の点(`summits.json`) |
 | `tools/build_panorama_summits.py` | `panorama/data/summits.json` を作り直すスクリプト(国土地理院「日本の主な山岳標高」の表が手元にあるときだけ動く) |
 | `time_estimates.py` | 時間の目安(実測の値)と、作業の始まりに標準エラーへ出す1行 |
 | `cli_output.py` | `--out`(出力を UTF-8 BOM付きでファイルに保存)の共通処理 |
@@ -467,6 +476,9 @@ claude --plugin-dir .
 | `skills/yamabiyori/references/weather_map_reading.md` | 天気図読解の手引き(概況説明用) |
 | `skills/yamabiyori/references/report_style.md` / `recommend_guide.md` | HTMLレポートの作り方(手順・必須要素)と、山・山域をすすめるときの指針 |
 | `scripts/render_report.py` / `report_baseline.py` / `fetch_synoptic.py` | HTMLレポートの生成(数値JSON+解説 → 自己完結HTML)と、気象庁の天気図・ひまわり画像の取得。`--json-out` は診断・探索モード共通 |
+| `sky_above.py` | 頭の上の雲(山頂より上の雲。6〜15 時の時間の数と段階)。探索の `--json-out` の `sky_above`。見せるためだけで、スコア・順位には使わない(`docs/report-map.md`) |
+| `cloud_grid.py` | 地図の全面の雲(下層の雲の格子。探索モード `--cloud-grid`)。スコアには使わない。`--check <数値データ>` で、行ける山のマスの雲の段階を数える(通信なし) |
+| `scripts/report_map.py` / `biyori_map/` / `tools/build_map_land.py`・`build_map_cities.py` | 探索モードのレポートの地図(`scripts/render_report.py --map`。`docs/report-map.md`)。`biyori_map/` はビヨリコンシェルの地図を描く部品の写しと、海岸線・都市のデータ(Natural Earth。出典は `biyori_map/data/README.md`)。`tools/` の 2 つは、そのデータを作り直す道具 |
 | `scripts/candidate_check.py` | おすすめの候補の山を、診断モードの `--json-out` から対象日 1 日分まとめて読む(確信度・降水確率・雨と判定された時間・降水量。通信しない) |
 | `.claude-plugin/plugin.json`, `marketplace.json` | Claude Codeプラグインのマニフェストとプライベートマーケットプレイス定義 |
 | `CHANGELOG.md` | 仕様・スコア式の変更履歴(日付・内容・理由) |

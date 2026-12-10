@@ -1,0 +1,162 @@
+{
+ "source": {
+  "name": "Natural Earth 1:10m Cultural Vectors「Populated Places」(ne_10m_populated_places)",
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson",
+  "fetched_on": "2026-12-08",
+  "sha256": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/"
+ },
+ "bbox": [
+  135.5,
+  32.8,
+  142.8,
+  39.0
+ ],
+ "classes": [
+  "Admin-0 capital",
+  "Admin-1 capital",
+  "Admin-1 region capital"
+ ],
+ "cities": [
+  {
+   "name": "山形市",
+   "name_en": "Yamagata",
+   "lat": 38.2705,
+   "lon": 140.32,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "仙台市",
+   "name_en": "Sendai",
+   "lat": 38.2684,
+   "lon": 140.8697,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "新潟市",
+   "name_en": "Niigata",
+   "lat": 37.92,
+   "lon": 139.04,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "福島市",
+   "name_en": "Fukushima",
+   "lat": 37.74,
+   "lon": 140.47,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "富山市",
+   "name_en": "Toyama",
+   "lat": 36.7,
+   "lon": 137.23,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "長野市",
+   "name_en": "Nagano",
+   "lat": 36.65,
+   "lon": 138.17,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "金沢市",
+   "name_en": "Kanazawa",
+   "lat": 36.56,
+   "lon": 136.64,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "宇都宮市",
+   "name_en": "Utsunomiya",
+   "lat": 36.55,
+   "lon": 139.87,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "前橋市",
+   "name_en": "Maebashi",
+   "lat": 36.3927,
+   "lon": 139.0727,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "水戸市",
+   "name_en": "Mito",
+   "lat": 36.3704,
+   "lon": 140.48,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "福井市",
+   "name_en": "Fukui",
+   "lat": 36.0704,
+   "lon": 136.22,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "東京都",
+   "name_en": "Tokyo",
+   "lat": 35.687,
+   "lon": 139.7495,
+   "kind": "capital"
+  },
+  {
+   "name": "甲府市",
+   "name_en": "Kōfu",
+   "lat": 35.6504,
+   "lon": 138.5833,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "横浜市",
+   "name_en": "Yokohama",
+   "lat": 35.4307,
+   "lon": 139.602,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "岐阜市",
+   "name_en": "Gifu",
+   "lat": 35.4231,
+   "lon": 136.7628,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "名古屋市",
+   "name_en": "Nagoya",
+   "lat": 35.1569,
+   "lon": 136.913,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "大津市",
+   "name_en": "Ōtsu",
+   "lat": 35.0064,
+   "lon": 135.8674,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "静岡市",
+   "name_en": "Shizuoka",
+   "lat": 34.9858,
+   "lon": 138.3854,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "津市",
+   "name_en": "Tsu",
+   "lat": 34.7171,
+   "lon": 136.5167,
+   "kind": "prefecture_capital"
+  },
+  {
+   "name": "大阪市",
+   "name_en": "Ōsaka",
+   "lat": 34.6911,
+   "lon": 135.5038,
+   "kind": "prefecture_capital"
+  }
+ ]
+}

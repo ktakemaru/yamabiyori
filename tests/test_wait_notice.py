@@ -80,6 +80,15 @@ class TestTimeText(unittest.TestCase):
         self.assertIn(f"すべて保存済みで{te.about(te.PANORAMA_SAVED_SEC)}", row)
         self.assertIn(f"予報は保存なしで{te.about(te.PANORAMA_FORECAST_SEC)}", row)
 
+    def test_agents_table_matches_cloud_grid_constants(self):
+        """雲の格子(--cloud-grid)の行の目安と、コードの定数が食い違わない(2026-12-09 の実測)。"""
+        with open(os.path.join(ROOT, "AGENTS.md"), encoding="utf-8") as f:
+            text = f.read()
+        row = re.search(r"^\| 探索モード 全 76 座 \+ 雲の格子[^|]*\|[^|]*\| ([^|]*) \|", text, re.M)
+        self.assertEqual(row.group(1), te.about(te.EXPLORE_ALL_CLOUD_GRID_SEC))
+        row = re.search(r"^\| 探索モード `--limit 3` \+ 雲の格子 \|[^|]*\| ([^|]*) \|", text, re.M)
+        self.assertEqual(row.group(1), te.about(te.EXPLORE_LIMIT3_CLOUD_GRID_SEC))
+
 
 class TestEstimate(NoNetwork):
     def test_no_tiles(self):
