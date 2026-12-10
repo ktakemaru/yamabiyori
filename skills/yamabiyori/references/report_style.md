@@ -30,7 +30,7 @@
 (写し間違い・列の抜けが起きない。解説を何も書かなくても、数値部分が揃った基本ページになる)。
 
 1. **数値**: `--json-out` を付けて実行する(画面・`--out` のテキスト出力は従来どおり)。
-   - 診断: `mountain_weather_detail.py --mountain "<山>" --out "out/<山>.txt" --json-out "out/<山>.json"`
+   - 診断: `mountain_weather_detail.py --mountain "<山>" --out "out/<山>.txt" --json-out "out/<山>.json" --panorama`(レポートにする診断は、天気入り360°パノラマを付けるのが基本。先に同じ山で `--panorama-estimate` を実行して時間を伝える。付けないときは手順5の「天気入り360°パノラマ」)
    - **山の名前とファイル名は `"` で囲む**(`大山(伊勢原)` のように括弧の入る山がある。囲まないと Git Bash も PowerShell も構文エラーで止まる。2026-11-29 に確かめた)。下の手順のコマンドも同じ。
    - 探索: `mountain_weather_mvp.py <従来の引数> --out out/explore.txt --json-out out/explore.json`
      - 地図に雲も出すときは `--cloud-grid` を足す(山の予報のあとに、地図の全面の下層の雲を取る。通信が増える。失敗しても探索の結果は変わらない)。
@@ -92,7 +92,9 @@
      点数・順位は変えていない。解説で行ける山を「快晴」「青空」と書かない(段階が「曇りがち」の山・日。「高い雲がかかりがち」の山・日も同じ。添える一言は `recommend_guide.md` の 2)。
    - 解説・天気図が無いときは、その旨がページ上に表示される(黙って抜けない)。`fetch_synoptic.py` の `failed` はそのままページに出る。
    - **必須要素が足りないとエラーで止まる**(メッセージに従う)。
-   - **展望図を入れるとき(任意)**: 展望図を頼まれたときだけ、手順1を `--panorama` 付きで実行する(`mountain_weather_detail.py --mountain "<山>" --out … --json-out … --panorama`)。図は翌日のもの。レポートの日付が翌日でないときは `--panorama-date YYYY-MM-DD` を足す(ファイル名は `<ID>_<日付>.html`・展望地は `<ID>v_<日付>.html`)。「展望地の図: なし(理由)」の行が出たら(`--json-out` では `panorama.viewpoint`)、答えと解説に理由を 1 行書く。
+   - **天気入り360°パノラマ(展望図)は、診断モードのレポートに頼まれなくても付ける**(2026-12-10 利用者の決定。登山レーダーの `--map` と同じく、プログラムの既定は変えず手順で付ける)。1座の診断をレポート(HTML・artifact)にして見せるときは、手順1を `--panorama` 付きで実行する(`mountain_weather_detail.py --mountain "<山>" --out … --json-out … --panorama`)。その前に必ず同じ山で `--panorama-estimate`(通信しない)を実行し、出た時間を1行で伝えてから作る(初めての山は標高タイルを取るので長い。長くても聞き返さずに予告して進める)。
+     付けないのは次のときだけ: 利用者が「パノラマなしで」「展望図は要らない」「速く」と言ったとき/76座に無い山(`--name`・`--lat`… で渡す山)/展望図が作れなかったとき(下に書く)/文だけで答える診断・おすすめの流れで候補を確かめる診断(`recommend_guide.md`)/探索モードのレポート(こちらは登山レーダー)。付けないときの変換は、下の例から `--panorama-html`・`--panorama-viewpoint-html` を外した形(手順5の最初の例)。
+     図は翌日のもの。レポートの日付が翌日でないときは `--panorama-date YYYY-MM-DD` を足す(ファイル名は `<ID>_<日付>.html`・展望地は `<ID>v_<日付>.html`)。「展望地の図: なし(理由)」の行が出たら(`--json-out` では `panorama.viewpoint`)、答えと解説に理由を 1 行書く。
      出力の最後の「展望図: パス」の行が展望図の HTML(山頂の図。展望地がある山は、名前の後ろに `v` の付く展望地の図がもう1行)。その HTML を変換に渡す:
      ```powershell
      ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data "out/<山>.json" --synoptic out/synoptic.json --commentary out/commentary.json --embed-images --panorama-html out/panorama/<ID>.html --panorama-viewpoint-html out/panorama/<ID>v.html --out "out/<山>.html"
@@ -111,6 +113,7 @@
 
 ### 今の自動化の範囲
 - 診断: スコア表(全日・地形・MSM/ECMWF 区分)、雲海、天候の変わり目、ECMWF 確信度、出典、数値からの自動要約。
+- 診断のレポート: 上に加えて、天気入り360°パノラマの展望の節(`--panorama` の図を `--panorama-html`・`--panorama-viewpoint-html` で渡す。標準で付ける)。
 - 探索: 山域サマリー、登山レーダー(`--map`)、日別ランキング(全列)、出典。探索モードの山ごとの確信度・雲海・1時間ごとの表は JSON に未収録(テキスト出力で確認する)。
 
 ## 手でJSONを書く場合(計画モード・独自構成)
