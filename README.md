@@ -428,7 +428,7 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/fuji.json --out out/fuji.html
 # 探索モードのレポートに「登山レーダー」(行ける山の地図)を足す(山域サマリーのすぐ下。行ける山・見送る山・基準未満の山を日ごとに置いた図。説明は docs/report-map.md)
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --map
-# 地図の全面に下層の雲(山を隠す低い雲)も塗るときは、探索を --cloud-grid つきで実行する(山の予報のあとに雲の格子を取る。通信が増える)
+# 地図の雲: 探索は --cloud-grid つきで実行するのが基本(2026-12-11。山の予報のあとに雲の格子を取る。通信が増える。「見る高さ」のつまみで、その高さの雲の中・頭の上・足もとが出る)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --json-out out/explore.json --cloud-grid
 # 頭の上の雲(山頂は雲の外だが、空は曇りがちの日)は、引数なしで --json-out の sky_above に入り、レポートのランキングの行の下と、地図のマークを押した文に 1 行出る(点数・順位は変えない)
 # 探索モードのレポートのランキングは、既定で1つの表(「行ける山」と「見送る山」(危険信号が警戒以上)の2つの表に分けるには --ranking-layout split)
@@ -481,7 +481,7 @@ claude --plugin-dir .
 | `skills/yamabiyori/references/report_style.md` / `recommend_guide.md` | HTMLレポートの作り方(手順・必須要素)と、山・山域をすすめるときの指針 |
 | `scripts/render_report.py` / `report_baseline.py` / `fetch_synoptic.py` | HTMLレポートの生成(数値JSON+解説 → 自己完結HTML)と、気象庁の天気図・ひまわり画像の取得。`--json-out` は診断・探索モード共通 |
 | `sky_above.py` | 頭の上の雲(山頂より上の雲。6〜15 時の時間の数と段階)。探索の `--json-out` の `sky_above`。見せるためだけで、スコア・順位には使わない(`docs/report-map.md`) |
-| `cloud_grid.py` | 地図の全面の雲(下層の雲の格子。探索モード `--cloud-grid`)。スコアには使わない。`--check <数値データ>` で、行ける山のマスの雲の段階を数える(通信なし) |
+| `cloud_grid.py` | 地図の全面の雲(下層の雲と、見る高さごとの雲の段階の格子。探索モード `--cloud-grid`)。スコアには使わない。`--check <数値データ>` で、行ける山のマスの雲の段階を数える(通信なし) |
 | `scripts/report_map.py` / `biyori_map/` / `tools/build_map_land.py`・`build_map_cities.py` | 探索モードのレポートの地図(`scripts/render_report.py --map`。`docs/report-map.md`)。`biyori_map/` はビヨリコンシェルの地図を描く部品の写しと、海岸線・都市のデータ(Natural Earth。出典は `biyori_map/data/README.md`)。`tools/` の 2 つは、そのデータを作り直す道具 |
 | `scripts/candidate_check.py` | おすすめの候補の山を、診断モードの `--json-out` から対象日 1 日分まとめて読む(確信度・降水確率・雨と判定された時間・降水量。通信しない) |
 | `.claude-plugin/plugin.json`, `marketplace.json` | Claude Codeプラグインのマニフェストとプライベートマーケットプレイス定義 |
