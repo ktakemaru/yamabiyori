@@ -281,9 +281,15 @@ def render(p):
              f'<p class="ymap-sub">出典: 予報はヤマビヨリ(Weather data by Open-Meteo.com、CC BY 4.0)。{_cloud_source(cloud) if cloud_html else ""}'
              "海岸線と都市は Natural Earth。位置は緯度経度から置いた目安です。</p>",
              "</div>",
-             f'<script type="application/json" id="ymap-data">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>',
+             '<script type="application/json" id="ymap-data">' + _json_for_script(data) + "</script>",
              f"<script>{JS}</script>"]
     return "".join(x for x in parts if x)
+
+
+def _json_for_script(data):
+    """<script> の中に置く JSON の文字列("</" を "<\\/" にする)。
+    Python 3.11 までは f-string の式の中にバックスラッシュを書けないので、f-string の外で作る(2026-12-10)。"""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 # ---- 雲(全面の雲の格子。数値データに cloud_grid があるときだけ。cloud_grid.py) ----
