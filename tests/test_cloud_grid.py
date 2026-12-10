@@ -87,7 +87,10 @@ class TestFetch(unittest.TestCase):
         grid = cloud_grid.fetch(self.POOL, DATES, forecast_days=15, fetcher=fake)
         n = len(cloud_grid.grid_cells(self.POOL))
         self.assertEqual(len(calls), n)
-        self.assertEqual(calls[0][2:], (("cloud_cover_low",), 15, "ecmwf_ifs025"))
+        self.assertEqual(calls[0][2:], (cloud_grid.HOURLY, 15, "ecmwf_ifs025"))      # 2026-12-11: 高さ別の雲の項目も同じ 1 回で取る
+        self.assertEqual(calls[0][2][0], "cloud_cover_low")
+        self.assertEqual(grid["height_fetched"], 0)                                   # 気圧面の値が無い応答 → 高さ別の値なし(落ちない)
+        self.assertEqual(grid["height_days"], {d: {} for d in DATES})
         self.assertEqual((grid["status"], grid["requested"], grid["fetched"], grid["stopped"]), ("ok", n, n, None))
         self.assertEqual(grid["schema"], "biyori-cloud-grid/1")
         self.assertEqual(set(grid["days"]), set(DATES))
@@ -197,6 +200,108 @@ class TestExploreOption(unittest.TestCase):
         base_code, _, base, _, _ = self.run_explore([], self.good)
         self.assertEqual(base_code, 0)
         self.assertEqual([d["rows"] for d in data["days"]], [d["rows"] for d in base["days"]])
+
+
+def level_doc(by_date, ground=None, low=None, missing_hour=None):
+    """高さ別の雲の応答の見本。by_date: {日: {hPa: (雲 %, 高さ m)}}(その日の全部の時刻で同じ値)。missing_hour: (日, 時) は気圧面を全部 None。"""
+    times = []
+    cols = {v: [] for v in cloud_grid.LEVEL_CLOUD + cloud_grid.LEVEL_HEIGHT}
+    cols[cloud_grid.VARIABLE] = []
+    for d, levels in by_date.items():
+        for h in range(24):
+            times.append(f"{d}T{h:02d}:00")
+            cols[cloud_grid.VARIABLE].append(low)
+            for p, cv, hv in zip(cloud_grid.LEVELS_HPA, cloud_grid.LEVEL_CLOUD, cloud_grid.LEVEL_HEIGHT):
+                c, z = levels.get(p, (None, None))
+                gone = missing_hour == (d, h)
+                cols[cv].append(None if gone else c)
+                cols[hv].append(None if gone else z)
+    doc = {"hourly": {"time": times, **cols}}
+    if ground is not None:
+        doc["elevation"] = ground
+    return doc
+
+
+CLEAR = {1000: (0.0, 100.0), 925: (0.0, 750.0), 850: (0.0, 1450.0), 700: (0.0, 3000.0), 600: (0.0, 4200.0), 500: (0.0, 5600.0)}
+
+
+def with_levels(**changes):
+    out = dict(CLEAR)
+    for k, c in changes.items():
+        p = int(k[1:])
+        out[p] = (c, CLEAR[p][1])
+    return out
+
+
+class TestHeightStages(unittest.TestCase):
+    """2026-12-11: 高さ別の雲の段階(雲の中・頭の上・足もと・雲なし)。"""
+
+    def codes(self, levels, ground=None, missing_hour=None):
+        doc = level_doc({"2026-12-12": levels}, ground=ground, missing_hour=missing_hour)
+        return cloud_grid.height_codes(doc["hourly"], {"2026-12-12"}, doc.get("elevation"))
+
+    def test_settings(self):
+        self.assertEqual(cloud_grid.LEVELS_HPA, (1000, 925, 850, 700, 600, 500))
+        self.assertEqual(cloud_grid.HEIGHTS_M, (500, 1000, 1500, 2000, 2500, 3000))
+        self.assertEqual(cloud_grid.LEVEL_CLOUD[0], core.level_var("cloudcover", 1000))
+        self.assertEqual(cloud_grid.LEVEL_HEIGHT[-1], core.level_var("geopotential_height", 500))
+        self.assertNotIn(core.level_var("cloudcover", 900), cloud_grid.HOURLY)
+        self.assertNotIn("cloud_cover_mid", cloud_grid.HOURLY)
+
+    def test_no_cloud(self):
+        self.assertEqual(self.codes(CLEAR), {"2026-12-12": "000000"})
+
+    def test_in_cloud_above_and_below(self):
+        # 850 hPa(1450 m)だけに 80 %: 1500 m は雲の中、500・1000 m は頭の上、2500・3000 m は足もと
+        code = self.codes(with_levels(p850=80.0))["2026-12-12"]
+        self.assertEqual(code[0], "4")          # 500 m: 補間で 0 %、上に 80 % → 頭の上(多い)
+        self.assertEqual(code[2], "2")          # 1500 m: 1450〜3000 m の間で 77 % → 雲の中(多い)
+        self.assertEqual(code[5], "6")          # 3000 m: 足もとに 80 %
+        self.assertEqual(code, "442166")        # 2000 m は補間で 52 % → 雲の中(半分ほど)
+
+    def test_half_values(self):
+        self.assertEqual(self.codes(with_levels(p500=45.0))["2026-12-12"], "333333")       # 頭の上に半分ほど
+        self.assertEqual(self.codes(with_levels(p1000=40.0))["2026-12-12"], "555555")      # 100 m に 40 %: 500 m は補間で 15 % → どの高さも足もと(半分ほど)
+
+    def test_order_in_cloud_first_then_above_then_below(self):
+        self.assertEqual(cloud_grid.stage(35.0, 90.0, 90.0), "1")
+        self.assertEqual(cloud_grid.stage(10.0, 30.0, 90.0), "3")
+        self.assertEqual(cloud_grid.stage(10.0, 29.9, 60.0), "6")
+        self.assertEqual(cloud_grid.stage(29.9, 29.9, 29.9), "0")
+
+    def test_levels_below_ground_are_dropped(self):
+        # 地面 1200 m: 1000・925 hPa(100・750 m)の 90 % は地面の下なので「足もと」に数えない
+        levels = with_levels(p1000=90.0, p925=90.0)
+        self.assertEqual(self.codes(levels)["2026-12-12"][5], "6")
+        self.assertEqual(self.codes(levels, ground=1200.0), {"2026-12-12": "000000"})
+
+    def test_day_with_a_missing_hour_has_no_value(self):
+        self.assertEqual(self.codes(CLEAR, missing_hour=("2026-12-12", 9)), {})
+        self.assertEqual(self.codes(CLEAR, missing_hour=("2026-12-12", 20)), {"2026-12-12": "000000"})   # 時間帯の外は構わない
+
+    def test_interpolation(self):
+        st = [(100.0, 0.0), (1100.0, 100.0)]
+        self.assertEqual(cloud_grid.at_above_below(st, 600), (50.0, 100.0, 0.0))
+        self.assertEqual(cloud_grid.at_above_below(st, 50), (0.0, 100.0, 0.0))
+        self.assertEqual(cloud_grid.at_above_below(st, 3000), (100.0, 0.0, 100.0))
+        self.assertIsNone(cloud_grid.at_above_below([], 1000))
+
+    def test_fetch_fills_height_days(self):
+        pool = [m for m in core.MOUNTAINS if m["name"] in ("高尾山",)]
+
+        def fake(lat, lon, hourly=None, days=None, model=None):
+            return level_doc({"2026-12-12": with_levels(p850=80.0), "2026-12-13": CLEAR}, low=50.0)
+
+        grid = cloud_grid.fetch(pool, DATES, fetcher=fake)
+        n = len(grid["cells"])
+        self.assertEqual((grid["fetched"], grid["height_fetched"]), (n, n))
+        self.assertEqual((grid["heights_m"], grid["levels_hpa"]), ([500, 1000, 1500, 2000, 2500, 3000], [1000, 925, 850, 700, 600, 500]))
+        self.assertTrue(grid["height_rule"])
+        self.assertEqual(set(grid["height_days"]["2026-12-12"].values()), {"442166"})
+        self.assertEqual(set(grid["height_days"]["2026-12-13"].values()), {"000000"})
+        self.assertEqual(set(grid["days"]["2026-12-12"].values()), {50.0})              # 下層の雲は今までどおり
+        self.assertIn(f"高さ別の雲 {n} マス", cloud_grid.summary_line(grid))
+        json.dumps(grid)
 
 
 class TestMapWithCloud(unittest.TestCase):
