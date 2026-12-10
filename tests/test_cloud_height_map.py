@@ -55,19 +55,22 @@ class TestHeightLayers(unittest.TestCase):
     def test_colours(self):
         for color, op in report_map.STAGE_STYLE.values():
             self.assertIn(f'fill="{color}" fill-opacity="{op}"', self.part)
-        self.assertEqual(report_map.STAGE_STYLE, {"1": ("#F1EFE8", 0.55), "2": ("#F1EFE8", 0.9), "3": ("#888780", 0.5),
-                                                   "4": ("#888780", 0.85), "5": ("#F1EFE8", 0.18), "6": ("#F1EFE8", 0.3)})
+        # 利用者の決定(2026-12-11): 塗るのは、その高さの雲だけ(頭の上・足もとの雲は塗らない)
+        self.assertEqual(report_map.STAGE_STYLE, {"1": ("#F1EFE8", 0.55), "2": ("#F1EFE8", 0.9)})
+        self.assertNotIn("#888780", self.part)
         self.assertIn('fill="#3B6D11" stroke="#24420A"', self.part)                  # 陸地は緑
         self.assertNotIn('class="bm-hx"', self.part)                                  # 全部のマスに値がある
 
     def test_texts(self):
-        self.assertIn("見る高さごとの雲の予報を、6〜15 時で平均", self.part)
+        self.assertIn("白い所は、選んだ高さにある雲の予報です。6〜15 時で平均", self.part)
         self.assertIn("高さは目安です", self.part)
         self.assertIn("今の観測ではありません", self.part)
         self.assertIn("山ごとの点数に使う雲量とは別の値です", self.part)
         self.assertIn("0.25 度のマスごと。ECMWF", self.part)
-        for word in ("この高さは雲の中", "頭の上に雲", "足もとに雲(雲海)", "雲なし", "値が無い"):
+        for word in ("この高さの雲(白いほど多い)", "雲なし", "値が無い"):
             self.assertIn(word, self.part)
+        for word in ("頭の上に雲", "足もとに雲"):                                      # 利用者の決定(2026-12-11): 出さない
+            self.assertNotIn(word, self.part)
         self.assertIn("気圧面の雲量と高さの予報", self.part)
 
     def test_missing_cells_are_hatched_and_noted(self):
@@ -106,10 +109,16 @@ class TestPeakMarks(unittest.TestCase):
             self.assertIn('fill="#3B6D11"', svg)
             self.assertIn('<circle r="12" fill="#FFFFFF"', svg)
 
-    def test_same_size_for_go_and_skip(self):
-        self.assertEqual(report_map.R_GO, report_map.R_SKIP)
-        scales = set(re.findall(r'<g class="mk" data-v="[gs]"[^>]*>.*?<g transform="scale\(([\d.]+)\)"', self.part))
-        self.assertEqual(len(scales), 1, scales)
+    def test_sizes(self):
+        # 利用者の決定(2026-12-11): 名前を出す山 > ほかの行ける山 > 見送る山 の順に大きい(重なりを減らし、行ける山を目立たせる)
+        self.assertGreater(report_map.R_TOP, report_map.R_GO)
+        self.assertGreater(report_map.R_GO, report_map.R_SKIP)
+        d = map_data(self.page)
+        self.assertEqual(d["sz"], [round(report_map.R_GO / 12, 3), round(report_map.R_TOP / 12, 3)])
+        self.assertEqual(len(d["top"]), len(d["dates"]))
+        for k in d["top"][d["start"]]:                                      # 最初の日の、名前を出す山は大きい
+            self.assertRegex(self.part, rf'<g class="mk" data-v="g" data-k="{k}" [^>]*>.*?<g class="sz" transform="scale\({d["sz"][1]:.3f}\)"')
+        self.assertIn("名前を出す山は、マークを大きくしています。", self.part)
 
     def test_marks_follow_the_kind_on_the_first_day(self):
         d = map_data(self.page)
@@ -126,7 +135,7 @@ class TestPeakMarks(unittest.TestCase):
         self.assertEqual(self.part.count('<use href="#ymap-m1"/>'), len(cats))         # 見送る山の層は山 1 つ
 
     def test_legend(self):
-        for word in ("行ける山(山 3 つ)", "危険信号が注意(山 2 つ)", "見送る山・警戒以上(山 1 つ)", "基準未満", "出発地"):
+        for word in ("行ける山(山 3 つ)", "危険信号が注意(山 2 つ)", "見送る山・警戒以上(小さい印)", "基準未満", "出発地"):
             self.assertIn(word, self.part)
 
     def test_script_switches_two_and_three(self):
