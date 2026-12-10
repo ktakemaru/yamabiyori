@@ -33,6 +33,7 @@ from datetime import date, datetime, timedelta
 import mountain_terrain as terrain
 from cli_output import run_with_output_file
 import cloud_grid   # 2026-12-08: 地図の全面の雲(--cloud-grid を付けたときだけ使う)
+import fuji_view    # 2026-12-11: 富士山が見える山(--fuji-view。地形の上の事実だけ。点数・順位には使わない)
 import sky_above    # 2026-12-09: 頭の上の雲(--json-out の sky_above。見せるためだけの値。点数・順位には使わない)
 from report_data import access_label, hazard_class, rank_key, row_to_json, tie_note, write_report_json
 
@@ -670,16 +671,24 @@ def parse_args(argv=None):
     parser.add_argument("--cloud-grid", action="store_true",
                         help="山の予報のあとに、地図の全面の雲(下層の雲の格子。cloud_grid.py)も取って --json-out に入れる"
                              "(レポートの地図 scripts/render_report.py --map 用。既定は取らない。通信が増える)")
+    parser.add_argument("--fuji-view", action="store_true",
+                        help="地形の上で、山頂から富士山の頂が見える山だけで探索する(fuji_view.json の「見える」。「きわどい」は入れない。"
+                             "樹林・その日の雲と視程は見ていない)")
     return parser.parse_args(argv)
 
 
-def select_pool(regions, limit):
-    """(pool, error message or None). Filters MOUNTAINS by region, then keeps the first `limit`."""
+def select_pool(regions, limit, fuji_view=False):
+    """(pool, error message or None). Filters MOUNTAINS by region (and, with fuji_view, by the 富士山が見える facts), then keeps the first `limit`."""
     known = sorted({m["region"] for m in MOUNTAINS})
     unknown = [r for r in regions if r not in known]
     if unknown:
         return [], f"不明な地域: {'、'.join(unknown)}(指定できる地域: {'、'.join(known)})"
     pool = [m for m in MOUNTAINS if m["region"] in regions] if regions else list(MOUNTAINS)
+    if fuji_view:   # 2026-12-11: MOUNTAINS は変えない(並びもそのまま)。実験で「見える」の山だけ残す
+        visible = fuji_view_ids()
+        pool = [m for m in pool if m.get("id") in visible]
+        if not pool:
+            return [], "富士山が見える山が、指定した地域にありません"
     if limit is not None:
         if limit < 1:
             return [], "--limit には1以上の整数を指定してください"
@@ -687,11 +696,15 @@ def select_pool(regions, limit):
     return pool, None
 
 
+def fuji_view_ids():
+    return fuji_view.visible_ids()
+
+
 def main(argv=None) -> int:
     args = parse_args(argv)
     core.reset_fetched_at()   # 2026-12-07: この回に使った予報の取得の時刻を数え直す
     regions = args.region or REGION_FILTER
-    pool, error = select_pool(regions, args.limit)
+    pool, error = select_pool(regions, args.limit, getattr(args, "fuji_view", False))
     if error:
         print(error)
         return 2
@@ -813,6 +826,8 @@ def run_ranking(args, regions, pool) -> int:
         return 2
 
     region_label = "、".join(regions) if regions else "全地域"
+    if getattr(args, "fuji_view", False):
+        region_label += f" / {fuji_view.CONDITION} {len(pool)}座"   # 2026-12-11: --fuji-view の条件(付けないときは今までどおり)
     if args.limit is not None:
         region_label += f"(先頭{len(pool)}座)"
     count_label = "すべて" if TOP_N_PER_DAY is None else f"上位{TOP_N_PER_DAY}件"
@@ -826,6 +841,8 @@ def run_ranking(args, regions, pool) -> int:
           f"活動時間(降水判定・PM雷雲共通):日の出{TRIP_START_OFFSET_HOURS:+.0f}h〜"
           f"日没+{ACTIVITY_END_GRACE_MINUTES}分 PM開始:{PM_START_HOUR}時 / "
           f"地形(活動時間)=山頂風向に対する風上/風下の時間数と地形性上昇流w[m/s](terrain_profiles.json、{terrain.ATTRIBUTION}、スコアには未反映)】")
+    if getattr(args, "fuji_view", False):   # 2026-12-11: --fuji-view のときだけ、答えに添える注意の 1 行
+        print(f"(富士山: {fuji_view.load()['note']}{fuji_view.load()['not_judged']})")
 
     # --json-out 用: 画面に出す内容と同じ数値を、整形せずに溜めておく(表示・計算には影響しない)
     report = {
@@ -838,6 +855,10 @@ def run_ranking(args, regions, pool) -> int:
         # 2026-12-09: 頭の上の雲(日 → 山の id → 日の値と段階。sky_above.py)。足しただけで、ほかの項目は変えていない
         "sky_above": sky_block,
     }
+    if getattr(args, "fuji_view", False):   # 2026-12-11: --fuji-view のときだけ、山の項目に富士山の事実を足す(ほかの項目は変えない)
+        report["fuji_view"] = fuji_view.report_block()
+        for m in report["mountains"]:
+            m["fuji_view"] = fuji_view.facts(m.get("id"))
 
     for week_label, day_range in (("=== 今週 (0-6日先) ===", range(0, 7)),
                                    ("=== 来週以降 (7-14日先) ===", range(7, 15))):
