@@ -325,8 +325,9 @@ class TestMapWithCloud(unittest.TestCase):
         self.assertEqual(part.count('<g data-d="'), len(data["days"]))
         self.assertIn('<g data-d="0">', part)                               # 最初の日だけ出ている
         self.assertIn('<g data-d="1" style="display:none">', part)
-        self.assertIn('fill-opacity="0.34"', part)
-        self.assertIn('fill-opacity="0.66"', part)
+        self.assertIn('fill="#F1EFE8" fill-opacity="0.55"', part)          # 2026-12-11: 古い数値データは「この高さは雲の中」の色
+        self.assertIn('fill="#F1EFE8" fill-opacity="0.9"', part)
+        self.assertNotIn('class="ymap-hv"', part)                           # 高さ別の値が無い → つまみなし
         self.assertNotIn('class="bm-hx"', part)                             # 全部のマスに値がある → 斜線なし
         self.assertIn('class="ymap-cc" checked', part)
         self.assertIn("下層の雲(山を隠す低い雲)の予報を、6〜15 時で平均", part)

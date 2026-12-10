@@ -21,7 +21,13 @@ TAGLINE = "予報から、行ける山を探す地図です。"      # 「レー
 ORIGIN = cloud_grid.MAP_ORIGIN
 RINGS_KM = (100, 200)          # 出発地からの輪(直線距離)
 LABEL_TOP = 5                  # おすすめ(picks)が無いときに名前を出す、行ける山の数(レポートの並びの上から)
-R_GO, R_SKIP, R_LOW = 7.0, 4.5, 2.2      # マークの半径(行ける山・見送る山・基準未満)
+# マーク(2026-12-11。利用者が 2026-12-10 に見本で決めた見た目): 白い丸の中に緑の山マーク 1〜3 つ。大きさで良し悪しを表さない
+# (行ける山・見送る山は同じ大きさ。小さい山が「低い山」に読めるため)。数の決まりは仮置き: 3 つ = g、2 つ = c、1 つ = s、基準未満 l は点
+R_MARK = 8.0                   # 山マーク 1〜3 つの丸の半径(行ける山・見送る山で同じ)
+R_GO, R_SKIP, R_LOW = R_MARK, R_MARK, 2.2  # マークの半径(行ける山・見送る山・基準未満)
+GREEN = "#3B6D11"              # 陸地と山マークの緑(利用者の決定 2026-12-10)
+PEAK = "M-3.6,2.9L0,-3.3L3.6,2.9Z"        # 山マーク 1 つ(丸の半径 12 の座標で、幅 7.2)
+PEAK_AT = {1: ((0, 0),), 2: ((-4.2, 0.4), (4.2, 0.4)), 3: ((0, -3.9), (-4.4, 3.6), (4.4, 3.6))}   # 1 つは中央、2 つは横並び、3 つは三角
 MIN_GAP_PX = 6.0               # 近すぎる山を離す間(中心の間。押しやすさのため)
 START_TIER = 2                 # つまみの最初の位置(1 = 行ける山だけ、2 = 見送る山も、3 = 基準未満の山も)
 LOW_DOT = "#8E8C84"
@@ -128,6 +134,17 @@ def empty_line(d, min_score):
     return f"この日は、行ける山がありません({min_score:.0f} 点以上の山がありません)。"
 
 
+def peaks_svg(n):
+    """山マーク n 個(1〜3)を、半径 12 の白い丸の中に置いた SVG(縮める前)。"""
+    out = '<circle r="12" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1"/>'
+    for x, y in PEAK_AT[n]:
+        out += f'<path transform="translate({x},{y})" d="{PEAK}" fill="{GREEN}"/>'
+    return out
+
+
+MARK_COUNT = {"g": 3, "c": 2, "s": 1}     # その日の種類 → 山マークの数(l は点。仮置き)
+
+
 TIER_TEXT = ("", "行ける山だけ", "見送る山({min:.0f} 点以上だが、危険信号が警戒以上)も", "基準未満の山も(対象の {n} 座すべて)")
 
 CSS = (
@@ -143,6 +160,8 @@ CSS = (
     '.ymap-svg[data-t="1"] .ly-s,.ymap-svg[data-t="1"] .ly-l,.ymap-svg[data-t="2"] .ly-l{display:none}'
     ".ymap-svg.nc .ymap-cw{display:none}"
     ".ymap-row{display:flex;align-items:center;gap:10px;margin:8px 0 0}.ymap-row input{flex:1;min-width:0}"
+    ".ymap-hrow{display:flex;align-items:center;gap:10px;margin:0 0 6px}.ymap-hrow[hidden]{display:none}"
+    ".ymap-hrow input{flex:1;min-width:0;height:32px}.ymap-hm{font-weight:700;min-width:4.2em;text-align:right}"
     ".ymap-sub{color:var(--muted);font-size:12.5px;margin:2px 0 6px}"
     ".ymap-info{min-height:3.2em;margin:8px 0;padding:8px 10px;background:var(--surface-2);border-radius:8px}"
     ".ymap-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}"
@@ -158,7 +177,8 @@ JS = (
     "function show(keep){"
     "svg.querySelectorAll('.mk').forEach(function(g){var c=D.c[+g.getAttribute('data-k')][day],v=g.getAttribute('data-v');"
     "g.style.display=(c===v||(v==='g'&&c==='c'))?'':'none';"
-    "if(v==='g'){var r=g.querySelector('.rc');if(r)r.style.display=(c==='c')?'':'none';}});"
+    "if(v==='g'){var r=g.querySelector('.rc');if(r)r.style.display=(c==='c')?'':'none';"
+    "var m3=g.querySelector('.m3'),m2=g.querySelector('.m2');if(m3)m3.style.display=(c==='c')?'none':'';if(m2)m2.style.display=(c==='c')?'':'none';}});"
     "svg.querySelectorAll('[data-d]').forEach(function(e){e.style.display=(+e.getAttribute('data-d')===day)?'':'none';});"
     "root.querySelectorAll('.ymap-chip').forEach(function(b){b.setAttribute('aria-pressed',(+b.getAttribute('data-day')===day)?'true':'false');});"
     "document.querySelectorAll('th.ymap-th').forEach(function(t){t.classList.toggle('ymap-sel',t.getAttribute('data-day')===D.dates[day]);});"
@@ -169,7 +189,10 @@ JS = (
     "root.addEventListener('click',function(ev){var b=ev.target.closest('.ymap-chip');if(b){day=+b.getAttribute('data-day');show();return;}"
     "var g=ev.target.closest('.mk');if(g)q('.ymap-info').textContent=D.i[+g.getAttribute('data-k')][day];});"
     "q('.ymap-lv').addEventListener('input',function(ev){tier=+ev.target.value;svg.setAttribute('data-t',tier);show(true);});"
-    "var cc=q('.ymap-cc');if(cc)cc.addEventListener('change',function(ev){svg.classList.toggle('nc',!ev.target.checked);q('.ymap-cl').hidden=!ev.target.checked;});"
+    "var cc=q('.ymap-cc');if(cc)cc.addEventListener('change',function(ev){svg.classList.toggle('nc',!ev.target.checked);q('.ymap-cl').hidden=!ev.target.checked;"
+    "var hr=q('.ymap-hrow');if(hr)hr.hidden=!ev.target.checked;});"
+    "var hv=q('.ymap-hv');if(hv)hv.addEventListener('input',function(ev){var h=+ev.target.value;q('.ymap-hm').textContent=D.hm[h]+'m';"
+    "svg.querySelectorAll('[data-h]').forEach(function(e){e.style.display=(+e.getAttribute('data-h')===h)?'':'none';});});"
     "document.querySelectorAll('th[data-day]').forEach(function(t){var i=D.dates.indexOf(t.getAttribute('data-day'));if(i<0)return;"
     "t.classList.add('ymap-th');t.addEventListener('click',function(){day=i;show();});});"
     "show();})();"
@@ -187,24 +210,24 @@ def render(p):
     pos = [list(fr.xy(m["lat"], m["lon"])) for m in mts]
     B.spread(pos, [[ox, oy]], MIN_GAP_PX, (B.FX0 + 5, B.FX1 - 5, B.FY0 + 5, B.FY1 - 5))
     start = start_day(days)
-    bg, land_d = B.background(B.load_land(), fr)
+    bg, land_d = _background(fr)
 
     svg = [f'<svg class="ymap-svg" data-t="{START_TIER}" viewBox="0 0 {B.W} {B.H}" width="100%" role="img" font-family="sans-serif">',
            f"<title>{NAME}</title>", B.defs("ymapfc"),
-           f'<defs><g id="ymap-mm">{B.MARKS["mountain"]}</g></defs>',
+           f'<defs><g id="ymap-m3">{peaks_svg(3)}</g><g id="ymap-m2">{peaks_svg(2)}</g><g id="ymap-m1">{peaks_svg(1)}</g></defs>',
            '<g clip-path="url(#ymapfc)">', bg]
     cloud = p.get("cloud")
     cloud_html = _cloud_layers(cloud, days, fr, start) if cloud else ""
     if cloud_html:
         svg.append(f'<g class="ymap-cw">{cloud_html}</g>')
-        svg.append(B.coast_again(land_d))
+        svg.append(_coast(land_d))
     obox = (ox - 7, oy - 7, ox + 7 + B.text_w(org["name"], 11) + 3, oy + 7)
     mboxes = [(x - 5, y - 5, x + 5, y + 5) for x, y in pos]
     cities, city_boxes = B.cities_svg(fr, B.load_cities(), mboxes + [obox], ox, oy)
-    svg.append(B.rings_svg(fr, ox, oy, p["rings_km"], city_boxes + [obox]))
-    svg.append(cities)
+    svg.append(_on_green(B.rings_svg(fr, ox, oy, p["rings_km"], city_boxes + [obox])))
+    svg.append(_on_green(cities))
 
-    sg, ss = R_GO / 12, R_SKIP / 12
+    sg = R_MARK / 12
     hit = '<circle r="11" fill="#fff" fill-opacity="0"/>'
 
     def shown(k, v):
@@ -215,10 +238,13 @@ def render(p):
     for k, (x, y) in enumerate(pos):
         at = f'data-k="{k}" transform="translate({B.f1(x)},{B.f1(y)})"'
         lo.append(f'<g class="mk" data-v="l" {at}{shown(k, "l")}>{hit}<circle r="{R_LOW}" fill="{LOW_DOT}"/></g>')
-        sk.append(f'<g class="mk" data-v="s" {at}{shown(k, "s")}>{hit}<g transform="scale({ss:.3f})" opacity="0.62"><use href="#ymap-mm"/>'
-                  f'<circle r="{12 + 1.2 / ss:.1f}" fill="none" stroke="{B.RIM["警戒"]}" stroke-width="{1.6 / ss:.2f}"/></g></g>')
-        rim_off = "" if mts[k]["cats"][start] == "c" else ' style="display:none"'
-        go.append(f'<g class="mk" data-v="g" {at}{shown(k, "g")}>{hit}<g transform="scale({sg:.3f})"><use href="#ymap-mm"/>'
+        sk.append(f'<g class="mk" data-v="s" {at}{shown(k, "s")}>{hit}<g transform="scale({sg:.3f})"><use href="#ymap-m1"/>'
+                  f'<circle r="{12 + 1.2 / sg:.1f}" fill="none" stroke="{B.RIM["警戒"]}" stroke-width="{2 / sg:.2f}"/></g></g>')
+        is_c = mts[k]["cats"][start] == "c"
+        rim_off = "" if is_c else ' style="display:none"'
+        m3_off, m2_off = (' style="display:none"', "") if is_c else ("", ' style="display:none"')
+        go.append(f'<g class="mk" data-v="g" {at}{shown(k, "g")}>{hit}<g transform="scale({sg:.3f})">'
+                  f'<use class="m3" href="#ymap-m3"{m3_off}/><use class="m2" href="#ymap-m2"{m2_off}/>'
                   f'<circle class="rc" r="{12 + 1.2 / sg:.1f}" fill="none" stroke="{B.RIM["注意"]}" stroke-width="{2 / sg:.2f}"{rim_off}/></g></g>')
     svg.append(f'<g class="ly-l">{"".join(lo)}</g><g class="ly-s">{"".join(sk)}</g><g class="ly-g">{"".join(go)}</g>')
     svg.append(B.origin_svg(ox, oy, org["name"]))
@@ -247,18 +273,22 @@ def render(p):
     data = {"start": start, "dates": [d["date"] for d in days], "c": [m["cats"] for m in mts], "i": [m["info"] for m in mts],
             "cnt": [count_line(d, min_score) for d in days], "emp": [empty_line(d, min_score) for d in days],
             "shown": [[n["go"], n["go"] + n["skip"], n["go"] + n["skip"] + n["low"]] for n in counts], "tiers": tiers, "hint": hint}
+    hmode = bool(cloud_html) and _height_usable(cloud)
     if cloud_html:
-        data["cnote"] = [_cloud_day_note(cloud, d["date"]) + _sky_day_note(cloud, d) for d in days]
+        data["cnote"] = [_cloud_day_note(cloud, d["date"], hmode) + _sky_day_note(cloud, d) for d in days]
+    if hmode:
+        data["hm"] = list(cloud["heights_m"])
     chips = ""
     if len(days) > 1:
         chips = (f'<div class="ymap-chips" role="group" aria-label="日付" style="--ymap-n:{min(len(days), 7)}">'
                  + "".join(f'<button type="button" class="ymap-chip" data-day="{i}" aria-pressed="{"true" if i == start else "false"}">'
                            f'{escape(d["md"])}<small>({escape(d["wd"])})</small><span>{d["counts"]["go"]}座</span></button>' for i, d in enumerate(days))
                  + "</div>")
-    mark = B.MARKS["mountain"]
-    legend = (f'<span>{B.legend_mark(mark)} 行ける山</span>'
-              f'<span>{B.legend_mark(mark + f"""<circle r="13" fill="none" stroke="{B.RIM["注意"]}" stroke-width="2"/>""")} 行ける山(危険信号が注意)</span>'
-              f'<span>{B.legend_mark(f"""<g transform="scale(.7)" opacity=".62">{mark}<circle r="14" fill="none" stroke="{B.RIM["警戒"]}" stroke-width="2.6"/></g>""")} 見送る山(警戒以上)</span>'
+    rim_c = f'<circle r="13" fill="none" stroke="{B.RIM["注意"]}" stroke-width="2"/>'
+    rim_s = f'<circle r="13" fill="none" stroke="{B.RIM["警戒"]}" stroke-width="2"/>'
+    legend = (f'<span>{B.legend_mark(peaks_svg(3))} 行ける山(山 3 つ)</span>'
+              f'<span>{B.legend_mark(peaks_svg(2) + rim_c)} 行ける山・危険信号が注意(山 2 つ)</span>'
+              f'<span>{B.legend_mark(peaks_svg(1) + rim_s)} 見送る山・警戒以上(山 1 つ)</span>'
               f'<span>{B.legend_mark(f"""<circle r="4" fill="{LOW_DOT}"/>""")} 基準未満</span>'
               f'<span>{B.legend_mark(B.MARKS["origin"], 10)} 出発地</span>')
     e0 = data["emp"][start]
@@ -267,6 +297,7 @@ def render(p):
     parts = [f"<style>{CSS}</style>", '<div class="ymap" id="ymap">', chips,
              f'<p class="ymap-cnt">{escape(data["cnt"][start])}</p>',
              f'<p class="ymap-emp"{"" if e0 else " hidden"}>{escape(e0)}</p>',
+             _height_slider(cloud) if hmode else "",
              "".join(svg),
              f'<div class="ymap-row"><label for="ymap-lv" class="ymap-sub" style="margin:0">表示する山</label>'
              f'<input type="range" id="ymap-lv" class="ymap-lv" min="1" max="3" step="1" value="{START_TIER}">'
@@ -274,11 +305,11 @@ def render(p):
              f'<p class="ymap-sub ymap-lvd">{escape(tiers[START_TIER])}</p>',
              f'<div class="ymap-info">{escape(hint)}</div>',
              f'<div class="ymap-lg">{legend}</div>',
-             _cloud_controls(cloud, data["cnote"][start]) if cloud_html else _cloud_missing(cloud),
+             _cloud_controls(cloud, data["cnote"][start], hmode) if cloud_html else _cloud_missing(cloud),
              f'<p class="ymap-sub" style="margin-top:8px">{escape(label_rule)}重なって置けない名前は省いています(マークを押すと出ます)。'
              f'近すぎる山は、押しやすいように少し離して置いています。点線の輪は出発地({escape(org["name"])})から直線で '
              f'{"・".join(str(k) for k in p["rings_km"])} km です。</p>',
-             f'<p class="ymap-sub">出典: 予報はヤマビヨリ(Weather data by Open-Meteo.com、CC BY 4.0)。{_cloud_source(cloud) if cloud_html else ""}'
+             f'<p class="ymap-sub">出典: 予報はヤマビヨリ(Weather data by Open-Meteo.com、CC BY 4.0)。{_cloud_source(cloud, hmode) if cloud_html else ""}'
              "海岸線と都市は Natural Earth。位置は緯度経度から置いた目安です。</p>",
              "</div>",
              '<script type="application/json" id="ymap-data">' + _json_for_script(data) + "</script>",
@@ -293,35 +324,131 @@ def _json_for_script(data):
 
 
 # ---- 雲(全面の雲の格子。数値データに cloud_grid があるときだけ。cloud_grid.py) ----
-CLOUD_TEXT = ("雲の色は、下層の雲(山を隠す低い雲)の予報を、{h0}〜{h1} 時で平均したものです({deg} 度のマスごと。ECMWF)。"
+# 2026-12-11: 高さ別の雲(cloud_grid の height_days)があれば、「見る高さ」のつまみで、その高さの雲の段階を塗る(利用者が 2026-12-10 に見本で決めた色)。
+# height_days が無い・空の数値データでは、つまみを出さず、今までの下層の雲を「この高さは雲の中」の色で塗る(説明の文も今までの文)。
+CLOUD_TEXT = ("雲の色は、見る高さごとの雲の予報を、{h0}〜{h1} 時で平均したものです({deg} 度のマスごと。ECMWF)。"
+              "気圧面の値から高さを補っているので、高さは目安です。"
               "雲は予報です(今の観測ではありません)。山ごとの点数に使う雲量とは別の値です。")
+CLOUD_TEXT_LOW = ("雲の色は、下層の雲(山を隠す低い雲)の予報を、{h0}〜{h1} 時で平均したものです({deg} 度のマスごと。ECMWF)。"
+                  "雲は予報です(今の観測ではありません)。山ごとの点数に使う雲量とは別の値です。")
 CLOUD_PARTIAL = "雲の値を取れなかったマスがあります(斜線)。"
 CLOUD_NONE = "雲の値がありません(探索モードに --cloud-grid を付けて実行すると出ます)。"
 CLOUD_FAILED = "雲の値を取れませんでした。"
+START_HEIGHT_M = 2000                      # 「見る高さ」のつまみの最初の位置(仮置き)
+SEA_COLOR, COAST_COLOR = B.SEA, "#24420A"  # 海は今のまま。海岸線は緑の地面の上で見える濃い緑(2026-12-11)
+CLOUD_IN, CLOUD_ABOVE, CLOUD_BELOW = "#F1EFE8", "#888780", "#F1EFE8"
+# 段階の 1 文字 → (色, 不透明度)。「半分ほど」の不透明度は仮置き(緑の地面の上で 3 つの種類が見分けられることを優先)
+STAGE_STYLE = {"1": (CLOUD_IN, 0.55), "2": (CLOUD_IN, 0.9), "3": (CLOUD_ABOVE, 0.5), "4": (CLOUD_ABOVE, 0.85),
+               "5": (CLOUD_BELOW, 0.18), "6": (CLOUD_BELOW, 0.3)}
+LOW_STYLE = {1: STAGE_STYLE["1"], 2: STAGE_STYLE["2"]}      # 古い数値データ(下層の雲だけ)の 2 段階
+
+
+def _background(fr):
+    """海と陸地(陸地は緑)。枠が陸地のデータの範囲から出るとき・データが無いときは、白い背景の模式図(biyori_map.background と同じ)。"""
+    land = B.load_land()
+    ok = B.land_covers(land, fr)
+    rect = f'<rect x="{B.f1(B.FX0)}" y="{B.f1(B.FY0)}" width="{B.f1(B.FX1 - B.FX0)}" height="{B.f1(B.FY1 - B.FY0)}" fill="{SEA_COLOR if ok else "#FFFFFF"}"/>'
+    if not ok:
+        return rect, ""
+    d = B.land_path_d(land, fr)
+    return rect + f'<path d="{d}" fill="{GREEN}" stroke="{COAST_COLOR}" stroke-width="0.7"/>', d
+
+
+def _coast(d):
+    """海岸線を雲の上にもう一度描く。"""
+    return f'<path d="{d}" fill="none" stroke="{COAST_COLOR}" stroke-width="0.7"/>' if d else ""
+
+
+def _on_green(svg):
+    """緑の地面の上で読めるように、輪と都市の点の線の色だけを直す(文字の白いふちどりは今のまま。2026-12-11)。"""
+    ring_old = f'stroke="{B.RING}" stroke-width="0.8"'
+    city_old = f'r="2" fill="{B.INK}"/>'
+    return svg.replace(ring_old, 'stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1"').replace(
+        city_old, f'r="2.2" fill="{B.INK}" stroke="#FFFFFF" stroke-width="0.8"/>')
+
+
+def _height_usable(cloud):
+    hd = cloud.get("height_days") if isinstance(cloud, dict) else None
+    hm = cloud.get("heights_m") if isinstance(cloud, dict) else None
+    return isinstance(hd, dict) and any(hd.values()) and isinstance(hm, list) and len(hm) > 0
 
 
 def _cloud_usable(cloud):
     return isinstance(cloud, dict) and cloud.get("status") in ("ok", "partial") and isinstance(cloud.get("cells"), list) \
-        and any((cloud.get("days") or {}).values())
+        and (any((cloud.get("days") or {}).values()) or _height_usable(cloud))
 
 
-def _cloud_layers(cloud, days, fr, start=0):
-    """日ごとの雲のマス(その日だけ出す。値の無いマスは斜線)。使える値が無ければ ""。"""
-    if not _cloud_usable(cloud):
-        return ""
-    index = {c["id"]: c for c in cloud["cells"]}
-    out = []
-    for di, d in enumerate(days):
-        cells = B.cloud_cells((cloud["days"] or {}).get(d["date"]) or {}, index, fr, cloud.get("low_pct", B.CLOUD_LOW_PCT),
-                              cloud.get("many_pct", B.CLOUD_MANY_PCT), cloud.get("cell_deg", B.CELL_DEG))
-        off = "" if di == start else ' style="display:none"'
-        out.append(f'<g data-d="{di}"{off}>{B.cloud_svg(cells)}</g>')
+def _start_height(cloud):
+    hm = cloud["heights_m"]
+    return hm.index(START_HEIGHT_M) if START_HEIGHT_M in hm else len(hm) // 2
+
+
+def _cell_rects(fr, deg):
+    """枠にかかるマスの全部 → {マスの id: (x, y, 幅, 高さ)}(biyori_map.cloud_cells と同じ切り方)。"""
+    import math
+    a, b, s_, n = fr.bounds()
+    out = {}
+    for j in range(math.floor(s_ / deg), math.floor(n / deg) + 1):
+        for i in range(math.floor(a / deg), math.floor(b / deg) + 1):
+            x0, y1 = fr.xy(j * deg, i * deg)
+            x1, y0 = fr.xy((j + 1) * deg, (i + 1) * deg)
+            out[f"g{j}_{i}"] = (x0, y0, x1 - x0, y1 - y0)
+    return out
+
+
+def _paint(rects, style_of):
+    """マスの並び [(x, y, w, h, 段階か None)] → SVG。style_of: 段階 → (色, 不透明度)か None(塗らない)。None の段階は斜線。"""
+    groups, hatch = {}, []
+    for x, y, w, h, lv in rects:
+        r = f"M{B.f1(x)},{B.f1(y)}h{B.f1(w + 0.4)}v{B.f1(h + 0.4)}h-{B.f1(w + 0.4)}z"
+        if lv is None:
+            hatch.append(r)
+            continue
+        st = style_of(lv)
+        if st:
+            groups.setdefault(st, []).append(r)
+    out = [f'<path class="bm-hx" d="{"".join(hatch)}" fill="url(#bmhx)"/>'] if hatch else []
+    for (color, op) in sorted(groups, key=lambda st: (st[0], st[1])):
+        out.append(f'<path d="{"".join(groups[(color, op)])}" fill="{color}" fill-opacity="{op}"/>')
     return "".join(out)
 
 
-def _cloud_day_note(cloud, date):
+def _cloud_layers(cloud, days, fr, start=0):
+    """日ごとの雲のマス(その日だけ出す。値の無いマスは斜線)。高さ別の値があれば、日の中に見る高さごとの層(最初は START_HEIGHT_M だけ出す)。
+    使える値が無ければ ""。"""
+    if not _cloud_usable(cloud):
+        return ""
+    deg = cloud.get("cell_deg", B.CELL_DEG)
+    out = []
+    if _height_usable(cloud):
+        rect_of = _cell_rects(fr, deg)
+        h0 = _start_height(cloud)
+        for di, d in enumerate(days):
+            codes = (cloud["height_days"] or {}).get(d["date"]) or {}
+            off = "" if di == start else ' style="display:none"'
+            layers = []
+            for hi in range(len(cloud["heights_m"])):
+                rects = []
+                for cid, (x, y, w, h) in rect_of.items():
+                    code = codes.get(cid)
+                    lv = code[hi] if isinstance(code, str) and hi < len(code) else None
+                    rects.append((x, y, w, h, lv))
+                hoff = "" if hi == h0 else ' style="display:none"'
+                layers.append(f'<g data-h="{hi}"{hoff}>{_paint(rects, STAGE_STYLE.get)}</g>')
+            out.append(f'<g data-d="{di}"{off}>{"".join(layers)}</g>')
+        return "".join(out)
+    index = {c["id"]: c for c in cloud["cells"]}
+    for di, d in enumerate(days):
+        cells = B.cloud_cells((cloud["days"] or {}).get(d["date"]) or {}, index, fr, cloud.get("low_pct", B.CLOUD_LOW_PCT),
+                              cloud.get("many_pct", B.CLOUD_MANY_PCT), deg)
+        off = "" if di == start else ' style="display:none"'
+        out.append(f'<g data-d="{di}"{off}>{_paint(cells, LOW_STYLE.get)}</g>')
+    return "".join(out)
+
+
+def _cloud_day_note(cloud, date, hmode=False):
     """その日の雲の注記(取れなかったマスがある日だけ)。"""
-    n = len((cloud.get("days") or {}).get(date) or {})
+    n = len((cloud.get("height_days" if hmode else "days") or {}).get(date) or {})
     if n == 0:
         return "この日は、雲の値がありません(斜線)。"
     return CLOUD_PARTIAL if n < len(cloud["cells"]) else ""
@@ -329,19 +456,52 @@ def _cloud_day_note(cloud, date):
 
 def _sky_day_note(cloud, d):
     """雲を塗っている日で、行ける山のうち頭の上が曇りがちの山が 1 座以上あるときの注(2026-12-09。案 c)。"""
-    if not d.get("sky_overcast") or not (cloud.get("days") or {}).get(d["date"]):
+    if not d.get("sky_overcast") or not ((cloud.get("days") or {}).get(d["date"]) or (cloud.get("height_days") or {}).get(d["date"])):
         return ""
     return sky_above.MAP_DAY_NOTE
 
 
-def _cloud_controls(cloud, note):
+def _swatch(fill=None, op=None, hatch=False):
+    """凡例の色見本(緑の地面の上に塗る)。"""
+    inner = f'<rect width="14" height="14" fill="{GREEN}"/>'
+    if hatch:
+        inner = ('<defs><pattern id="ymaphx2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+                 f'<line x1="0" y1="0" x2="0" y2="6" stroke="{B.HATCH}" stroke-opacity="0.45" stroke-width="0.9"/></pattern></defs>'
+                 + inner + '<rect width="14" height="14" fill="url(#ymaphx2)"/>')
+    elif fill:
+        inner += f'<rect width="14" height="14" fill="{fill}" fill-opacity="{op}"/>'
+    return f'<svg width="14" height="14" aria-hidden="true">{inner}<rect width="14" height="14" fill="none" stroke="#5F5E5A" stroke-width="0.5"/></svg>'
+
+
+def _height_slider(cloud):
+    """地図の上の「見る高さ」のつまみ(6 段。最初は 2000 m)。"""
+    hm = cloud["heights_m"]
+    h0 = _start_height(cloud)
+    return ('<div class="ymap-hrow"><label for="ymap-hv" class="ymap-sub" style="margin:0">見る高さ</label>'
+            f'<input type="range" id="ymap-hv" class="ymap-hv" min="0" max="{len(hm) - 1}" step="1" value="{h0}" aria-label="見る高さ">'
+            f'<span class="ymap-hm">{hm[h0]}m</span></div>')
+
+
+def _cloud_controls(cloud, note, hmode=False):
     low, many = cloud.get("low_pct", B.CLOUD_LOW_PCT), cloud.get("many_pct", B.CLOUD_MANY_PCT)
     h0, h1 = cloud.get("hours") or (6, 15)
-    legend = (f'<span>{B.swatch(0)} 雲が少ない({low} % 未満)</span><span>{B.swatch(1)} 半分ほど</span>'
-              f'<span>{B.swatch(2)} 多い({many} % 以上)</span><span>{B.swatch(None)} 値が無い</span>')
+    deg = cloud.get("cell_deg", B.CELL_DEG)
+    if hmode:
+        legend = (f'<span>{_swatch(*STAGE_STYLE["2"])}{_swatch(*STAGE_STYLE["1"])} この高さは雲の中</span>'
+                  f'<span>{_swatch(*STAGE_STYLE["4"])}{_swatch(*STAGE_STYLE["3"])} 頭の上に雲</span>'
+                  f'<span>{_swatch(*STAGE_STYLE["6"])}{_swatch(*STAGE_STYLE["5"])} 足もとに雲(雲海)</span>'
+                  f'<span>{_swatch()} 雲なし</span><span>{_swatch(hatch=True)} 値が無い</span>')
+        sub = (f'<p class="ymap-sub" style="margin-top:2px">左が多い({many} % 以上)、右が半分ほど({low}〜{many} %)。'
+               "「見る高さ」のつまみで、その高さから見た雲に変わります。</p>")
+        text = CLOUD_TEXT
+    else:
+        legend = (f'<span>{_swatch()} 雲が少ない({low} % 未満)</span><span>{_swatch(*LOW_STYLE[1])} 半分ほど</span>'
+                  f'<span>{_swatch(*LOW_STYLE[2])} 多い({many} % 以上)</span><span>{_swatch(hatch=True)} 値が無い</span>')
+        sub = ""
+        text = CLOUD_TEXT_LOW
     return ('<label class="ymap-ck"><input type="checkbox" class="ymap-cc" checked> 雲を表示する</label>'
-            f'<div class="ymap-cl"><div class="ymap-lg">{legend}</div>'
-            f'<p class="ymap-sub" style="margin-top:4px">{escape(CLOUD_TEXT.format(h0=h0, h1=h1, deg=cloud.get("cell_deg", B.CELL_DEG)))}'
+            f'<div class="ymap-cl"><div class="ymap-lg">{legend}</div>{sub}'
+            f'<p class="ymap-sub" style="margin-top:4px">{escape(text.format(h0=h0, h1=h1, deg=deg))}'
             f'<span class="ymap-cn">{escape(note)}</span></p></div>')
 
 
@@ -352,5 +512,7 @@ def _cloud_missing(cloud):
     return f'<p class="ymap-sub" style="margin-top:8px">{escape(CLOUD_FAILED + why)}</p>'
 
 
-def _cloud_source(cloud):
+def _cloud_source(cloud, hmode=False):
+    if hmode:
+        return "雲は Open-Meteo(ECMWF IFS 0.25 度)の気圧面の雲量と高さの予報。"
     return "雲は Open-Meteo(ECMWF IFS 0.25 度)の下層の雲の予報。"
