@@ -5,6 +5,7 @@
 描く部分は biyori_map(ビヨリコンシェルの地図の写し)。説明は docs/report-map.md。標準ライブラリのみ・通信しない・同じ入力なら同じ出力。
 """
 import json
+from datetime import date
 import re
 import sys
 from html import escape
@@ -33,6 +34,10 @@ MIN_GAP_PX = 9.0               # 近すぎる山を離す間(中心の間。押�
 START_TIER = 2                 # つまみの最初の位置(1 = 行ける山だけ、2 = 見送る山も、3 = 基準未満の山も)
 LOW_DOT = "#8E8C84"
 NO_COORD_NOTE = "この数値データには山の座標が無いため、地図は出していません。"
+# 2026-12-12(利用者の決定 2026-12-11 夜: 登山レーダーと星空レーダーを合わせられる所は合わせる): 先の日を選んだときの 1 行。
+# 星空レーダーの「先の予報なので、雲の出方は変わりやすいです(粗い予報で塗っています)。」と前半が同じ言い回し
+FAR_NOTE = "先の予報なので、雲の出方は変わりやすいです。"
+FAR_FROM_DAYS = 3              # 数値データの作成日(generated)から数えてこの日数より先の日(今日を 1 日目として 4 日目から)。仮置き
 
 DATE_RE = re.compile(r"^\d{4}-(\d\d)-(\d\d)\((.)\)$")
 NAME_RE = re.compile(r"^(.*)\((\d+)m\)$")
@@ -112,7 +117,7 @@ def payload(data, days, pick_labels=(), cloud=None):
         date_text, wd = _md(d["label"])
         out_d.append({"date": d["date"], "md": date_text, "wd": wd, "counts": n, "labels": label_ids, "sky_overcast": sky_go_overcast})
     return {"min_score": min_score, "origin": dict(ORIGIN), "rings_km": list(RINGS_KM), "days": out_d, "mountains": out_m,
-            "picks": bool(picks), "cloud": cloud}
+            "picks": bool(picks), "cloud": cloud, "far": far_days(data.get("generated"), out_d)}
 
 
 def start_day(days):
@@ -202,6 +207,25 @@ JS = (
 )
 
 
+# 先の日がある地図だけ、日を替えたときに「先の予報」の 1 行を出し分ける(先の日が無い地図のスクリプトは今までと 1 文字も同じ)
+JS_FAR = ("var e=q('.ymap-emp');", "var fn=q('.ymap-fn');if(fn)fn.hidden=!D.far[day];var e=q('.ymap-emp');")
+
+
+def far_days(generated, days):
+    """数値データの作成日(YYYY-MM-DD)→ 日ごとに「先の日」か(作成日から FAR_FROM_DAYS 日より先)。作成日が読めなければ全部 False。"""
+    try:
+        base = date.fromisoformat(str(generated))
+    except ValueError:
+        return [False] * len(days)
+    out = []
+    for d in days:
+        try:
+            out.append((date.fromisoformat(d["date"]) - base).days >= FAR_FROM_DAYS)
+        except (KeyError, TypeError, ValueError):
+            out.append(False)
+    return out
+
+
 def render(p):
     """payload(...) の返り値 → HTML の部品。"""
     if not p:
@@ -285,6 +309,9 @@ def render(p):
             "cnt": [count_line(d, min_score) for d in days], "emp": [empty_line(d, min_score) for d in days],
             "shown": [[n["go"], n["go"] + n["skip"], n["go"] + n["skip"] + n["low"]] for n in counts], "tiers": tiers, "hint": hint,
             "top": top_k, "sz": [round(sg, 3), round(st, 3)]}
+    far = list(p.get("far") or [])
+    if any(far):                          # 2026-12-12: 先の日がある地図だけ
+        data["far"] = far
     hmode = bool(cloud_html) and _height_usable(cloud)
     if cloud_html:
         data["cnote"] = [_cloud_day_note(cloud, d["date"], hmode) + _sky_day_note(cloud, d) for d in days]
@@ -310,6 +337,7 @@ def render(p):
     parts = [f"<style>{CSS}</style>", '<div class="ymap" id="ymap">', chips,
              f'<p class="ymap-cnt">{escape(data["cnt"][start])}</p>',
              f'<p class="ymap-emp"{"" if e0 else " hidden"}>{escape(e0)}</p>',
+             (f'<p class="ymap-sub ymap-fn"{"" if far[start] else " hidden"}>{escape(FAR_NOTE)}</p>' if any(far) else ""),
              _height_slider(cloud) if hmode else "",
              "".join(svg),
              f'<div class="ymap-row"><label for="ymap-lv" class="ymap-sub" style="margin:0">表示する山</label>'
@@ -326,7 +354,7 @@ def render(p):
              "海岸線と都市は Natural Earth。位置は緯度経度から置いた目安です。</p>",
              "</div>",
              '<script type="application/json" id="ymap-data">' + _json_for_script(data) + "</script>",
-             f"<script>{JS}</script>"]
+             f"<script>{JS.replace(*JS_FAR) if any(far) else JS}</script>"]
     return "".join(x for x in parts if x)
 
 
