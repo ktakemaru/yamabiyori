@@ -12,7 +12,8 @@
 - 線の高さ: 山の高さから富士山の高さへまっすぐ上がる高さから、地球の丸みと大気の屈折(k = 0.13。experiments/fuji_visible と同じ)で下がる分を引く。
 - その高さの雲: 区切りの点が入るマスの 1 時間ごとの気圧面の雲量を、高さで直線補間する(cloud_grid.level_stack・at_above_below を呼ぶだけ)。
   マスの地面より低い気圧面は使わない。気圧面は 1000・925・850・700・600・500 hPa(およそ 0.1・0.8・1.5・3.0・4.2・5.6 km)なので粗い。
-- 1 時刻の線の雲: 線の上の点の雲量の最大。最大が CLEAR_PCT 未満なら、その時刻は「線の上に雲が少ない」。
+- 1 時刻の線の雲: 線の上の点の雲量の最大。
+- 指示書の読み方(帯): マスごとに山頂の高さ〜富士山の頂の高さの帯の雲量の最大も、別の列で出す(線が高い所を通るマスでも低い雲を数えるので、きびしめ)。最大が CLEAR_PCT 未満なら、その時刻は「線の上に雲が少ない」。
 - 日の見込み(6〜15 時の 10 時刻): 線の上に雲が少ない時刻の数で 3 つに分ける(境はどれも仮置き)。
   値の欠けた時刻・マスがあれば「分からない」。
 - 視程(かすみ): 予報の visibility は山の点の地上付近の値だけで、100 km 先までのかすみは分からない。表には参考として山の点の値を出すだけ。
@@ -91,6 +92,23 @@ def cloud_at_height(hourly, i, height_m, ground=None):
     return None if v is None else v[0]
 
 
+def band_cloud(hourly, i, low_m, high_m, ground=None):
+    """1 マスの i 番目の時刻の、low_m〜high_m の高さの帯の雲量の最大(%)。気圧面の値が無ければ None。
+    高さの補間は直線なので、帯の中の最大は「帯の両端の値」と「帯の中にある気圧面の値」のどれか。"""
+    stack = cloud_grid.level_stack(hourly, i, ground)
+    if not stack:
+        return None
+    vals = [cloud_grid.at_above_below(stack, low_m)[0], cloud_grid.at_above_below(stack, high_m)[0]]
+    vals += [c for h, c in stack if low_m <= h <= high_m]
+    return max(vals)
+
+
+def below_lowest_level(hourly, i, height_m, ground=None):
+    """その高さが、使える気圧面のいちばん下より低いか(低いときの雲量は、いちばん下の面の値をそのまま使っていて、測った値ではない)。"""
+    stack = cloud_grid.level_stack(hourly, i, ground)
+    return bool(stack) and height_m < stack[0][0]
+
+
 def hour_indexes(hourly, date, hours=HOURS):
     """その日の hours の時刻の位置の並び。そろわなければ None。"""
     idx = [i for i, t in enumerate((hourly or {}).get("time") or []) if t[:10] == date and hours[0] <= int(t[11:13]) <= hours[1]]
@@ -119,6 +137,36 @@ def line_hours(samples, docs, date, hours=HOURS):
             worst = max(worst, v)
         out.append(None if worst is None else round(worst, 1))
     return out
+
+
+def band_hours(samples, docs, date, low_m, high_m=None, hours=HOURS):
+    """指示書の読み方: 線の上のマスごとに、山頂の高さ〜富士山の頂の高さの帯の雲量の最大 → 時刻ごとにマスの最大。
+    high_m を省くと線のいちばん高い点(富士山の頂)。線のマスが 1 つでも無ければ None。"""
+    if any(c not in docs for c, _, _ in samples):
+        return None
+    high_m = max(h for _, h, _ in samples) if high_m is None else high_m
+    cells = list(dict.fromkeys(c for c, _, _ in samples))
+    idx = {}
+    for c in cells:
+        idx[c] = hour_indexes(docs[c].get("hourly"), date, hours)
+        if idx[c] is None:
+            return None
+    out = []
+    for k in range(hours[1] - hours[0] + 1):
+        vals = [band_cloud(docs[c]["hourly"], idx[c][k], low_m, high_m, docs[c].get("elevation")) for c in cells]
+        out.append(None if any(v is None for v in vals) else round(max(vals), 1))
+    return out
+
+
+def clamped_points(samples, docs, date, hours=HOURS):
+    """線の上の点のうち、ある時刻に線の高さが使える気圧面のいちばん下より低かった点の数(その点の雲量は測った値ではない)。"""
+    n = 0
+    for c, h, _ in samples:
+        doc = docs.get(c)
+        idx = hour_indexes((doc or {}).get("hourly"), date, hours) if doc else None
+        if idx and any(below_lowest_level(doc["hourly"], i, h, doc.get("elevation")) for i in idx):
+            n += 1
+    return n
 
 
 def classify(per_hour, clear_pct=CLEAR_PCT, likely_min=LIKELY_MIN_HOURS, unlikely_max=UNLIKELY_MAX_HOURS):
@@ -194,13 +242,16 @@ def run(data, fuji_doc, mountains, cache_dir, dates):
             s = lines[m["id"]]
             per_hour = line_hours(s, docs, date)
             label, clear = classify(per_hour)
+            band = band_hours(s, docs, date, s[0][1])
+            band_label, band_clear = classify(band)
             rows.append({
                 "id": m["id"], "name": base["name"], "dist_km": round(distance_km(base["lat"], base["lon"], *target), 1),
                 "az_deg": round(bearing_deg(base["lat"], base["lon"], *target), 1), "az_name": f.get("az_name"),
                 "view_m": round(s[0][1]), "ray_min_m": round(min(h for _, h, _ in s)), "cells": len({c for c, _, _ in s}),
                 "clear_hours": clear, "clear_text": clear_hours_text(per_hour),
                 "best_pct": None if not per_hour or None in per_hour else min(per_hour),
-                "per_hour": per_hour, "label": label,
+                "per_hour": per_hour, "label": label, "band_hours": band, "band_label": band_label, "band_clear": band_clear,
+                "clamped": clamped_points(s, docs, date),
                 "vis_min_km": min_visibility_km(cache_dir, base["lat"], base["lon"], date),
             })
         out[date] = rows
@@ -213,15 +264,20 @@ ORDER = {LIKELY: 0, MAYBE: 1, UNLIKELY: 2, UNKNOWN: 3}
 def table_md(date, rows):
     rows = sorted(rows, key=lambda r: (ORDER[r["label"]], -(r["clear_hours"] or 0), r["dist_km"]))
     counts = {k: sum(1 for r in rows if r["label"] == k) for k in ORDER}
+    band_counts = {k: sum(1 for r in rows if r["band_label"] == k) for k in ORDER}
+    clamped = sum(1 for r in rows if r["label"] == LIKELY and r["clamped"])
     md = [f"## {date}(6〜15 時)", "",
-          "見込みの数: " + "・".join(f"{k} {v}" for k, v in counts.items()), "",
-          "| 見込み | 山 | 富士山まで | 方位 | 見る高さ | 線の上に雲が少ない時刻(/10) | 線の雲の最大がいちばん小さい時刻の値 | 山の点の視程の最小(参考) |",
-          "|---|---|---|---|---|---|---|---|"]
+          "見込みの数(線の高さ): " + "・".join(f"{k} {v}" for k, v in counts.items()), "",
+          "見込みの数(帯で数えた。指示書の読み方): " + "・".join(f"{k} {v}" for k, v in band_counts.items()), "",
+          f"「見えそう」のうち、線の上に低すぎて測れない点がある山: {clamped}", "",
+          "| 見込み | 山 | 富士山まで | 方位 | 見る高さ | 線の上に雲が少ない時刻(/10) | 線の雲の最大がいちばん小さい時刻の値 | 帯で数えた見込み(雲が少ない時刻) | 低すぎて測れない点 | 山の点の視程の最小(参考) |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         ch = "—" if r["clear_hours"] is None else f"{r['clear_hours']}({r['clear_text']})" if r["clear_text"] else "0"
         best = "—" if r["best_pct"] is None else f"{r['best_pct']:.0f} %"
         vis = "—" if r["vis_min_km"] is None else f"{r['vis_min_km']} km"
-        md.append(f"| {r['label']} | {r['name']} | {r['dist_km']} km | {r['az_name']}({r['az_deg']:.0f}°) | {r['view_m']} m | {ch} | {best} | {vis} |")
+        band = r["band_label"] + ("" if r["band_clear"] is None else f"({r['band_clear']})")
+        md.append(f"| {r['label']} | {r['name']} | {r['dist_km']} km | {r['az_name']}({r['az_deg']:.0f}°) | {r['view_m']} m | {ch} | {best} | {band} | {r['clamped']} | {vis} |")
     return md + [""]
 
 
@@ -245,20 +301,26 @@ def main(argv=None):
           f"- 探索の数値データ: 雲の格子の取得 {data['cloud_grid'].get('fetched_at')}、山の予報のいちばん古い取得 {data.get('oldest_fetched_at')}",
           f"- 線の上に雲が少ない = 線の上の点の雲量(気圧面を高さで補間)の最大が {CLEAR_PCT} % 未満。"
           f"見えそう = 10 時刻のうち {LIKELY_MIN_HOURS} 以上、見えなさそう = {UNLIKELY_MAX_HOURS}、あやしい = その間(どれも仮置き)。",
+          "- 帯で数えた見込み: 指示書の読み方。線の上のマスごとに、山頂の高さ〜富士山の頂の高さの帯の雲量の最大を見る(同じ 30 %・同じ時刻の数の境)。",
+          "- 低すぎて測れない点: 線の高さが、そのマスで使える気圧面のいちばん下より低かった点の数(その点はいちばん下の面の値で代わりにしている)。",
           "- 視程は山の点の地上付近の予報(best_match の visibility)の 6〜15 時の最小で、参考だけ(判定には使っていない。遠くのかすみは分からない)。", ""]
     for date, rows in result.items():
         md += table_md(date, rows)
         with open(os.path.join(a.out_dir, f"fuji-direction-{date}.csv"), "w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["id", "name", "label", "clear_hours", "dist_km", "az_deg", "view_m", "ray_min_m", "cells", "vis_min_km"]
+            w.writerow(["id", "name", "label", "clear_hours", "band_label", "band_clear_hours", "clamped_points", "dist_km", "az_deg",
+                        "view_m", "ray_min_m", "cells", "vis_min_km"]
                        + [f"h{HOURS[0] + k:02d}" for k in range(HOURS[1] - HOURS[0] + 1)])
             for r in rows:
-                w.writerow([r["id"], r["name"], r["label"], r["clear_hours"], r["dist_km"], r["az_deg"], r["view_m"], r["ray_min_m"],
+                w.writerow([r["id"], r["name"], r["label"], r["clear_hours"], r["band_label"], r["band_clear"], r["clamped"],
+                            r["dist_km"], r["az_deg"], r["view_m"], r["ray_min_m"],
                             r["cells"], r["vis_min_km"]] + (r["per_hour"] or [""] * (HOURS[1] - HOURS[0] + 1)))
     with open(os.path.join(a.out_dir, "fuji-direction.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md))
     for date, rows in result.items():
-        print(date, " ".join(f"{k} {sum(1 for r in rows if r['label'] == k)}" for k in ORDER))
+        print(date, " ".join(f"{k} {sum(1 for r in rows if r['label'] == k)}" for k in ORDER),
+              "/ 帯:", " ".join(f"{k} {sum(1 for r in rows if r['band_label'] == k)}" for k in ORDER),
+              "/ 見えそうで測れない点あり:", sum(1 for r in rows if r["label"] == LIKELY and r["clamped"]))
     return 0
 
 

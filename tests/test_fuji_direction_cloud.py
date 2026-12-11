@@ -104,6 +104,30 @@ class LineHoursAndClassify(unittest.TestCase):
         self.assertEqual(FD.classify(None), (FD.UNKNOWN, None))
         self.assertEqual(FD.classify([0.0] * 9 + [None]), (FD.UNKNOWN, None))
 
+    def test_band_counts_cloud_anywhere_between_the_two_heights(self):
+        # 線の高さ(2000・3000・3500 m)では g2 に雲は無いが、g2 の 850 hPa(1500 m)は帯 1400〜3776 m の中
+        docs = dict(self.docs)
+        docs["g2"] = {"hourly": hourly(self.date, {k: {850: 50} for k in range(6, 16)}), "elevation": 500.0}
+        self.assertEqual(FD.line_hours(self.samples, docs, self.date)[4:], [33.3] * 6)       # 線の高さ 2000 m の補間は 50 × (1 − 500/1500) = 33.3 %
+        band = FD.band_hours(self.samples, docs, self.date, 1400.0, 3776.0)
+        self.assertEqual(band[:4], [80.0] * 4)
+        self.assertEqual(band[4:], [50.0] * 6)
+        self.assertEqual(FD.classify(band), (FD.UNLIKELY, 0))
+        self.assertIsNone(FD.band_hours(self.samples + [("g9", 3600.0, 30.0)], docs, self.date, 1400.0))
+
+    def test_band_cloud_uses_the_two_ends_and_the_levels_inside(self):
+        h = hourly(self.date, {6: {850: 20, 700: 70, 600: 10}})
+        self.assertAlmostEqual(FD.band_cloud(h, 0, 1600.0, 2800.0), 20 + 50 * 1300 / 1500)   # 上の端の補間(帯の中に面が無い)
+        self.assertEqual(FD.band_cloud(h, 0, 1600.0, 3776.0), 70)                            # 700 hPa(3000 m)が帯の中
+        self.assertIsNone(FD.band_cloud({"time": [f"{self.date}T06:00"]}, 0, 1000.0, 3776.0))
+
+    def test_points_below_the_lowest_level_are_counted(self):
+        # 地面 1600 m のマスでは 850 hPa(1500 m)を使えず、いちばん下は 700 hPa(3000 m)。2000 m の点は測れない
+        docs = {"g1": {"hourly": hourly(self.date, {}), "elevation": 1600.0}}
+        self.assertTrue(FD.below_lowest_level(docs["g1"]["hourly"], 0, 2000.0, 1600.0))
+        self.assertFalse(FD.below_lowest_level(docs["g1"]["hourly"], 0, 3200.0, 1600.0))
+        self.assertEqual(FD.clamped_points([("g1", 2000.0, 0.0), ("g1", 3200.0, 1.0), ("g9", 100.0, 2.0)], docs, self.date), 1)
+
     def test_thresholds(self):
         clear, cloudy = 0.0, 90.0
         self.assertEqual(FD.classify([clear] * 10)[0], FD.LIKELY)
