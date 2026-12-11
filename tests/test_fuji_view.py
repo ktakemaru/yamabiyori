@@ -118,14 +118,28 @@ class Explore(unittest.TestCase):
         self.assertEqual(data["mountains"][0]["fuji_view"]["az_name"], "南")
         self.assertEqual(set(data["fuji_view"]), {"condition", "note", "not_judged", "source", "experiment_generated_at", "attribution"})
 
-    def test_without_option_nothing_is_added(self):
+    def test_without_option_only_mountain_facts_are_added(self):
+        # 2026-12-11 わざと変えた: 引数なしでも、山の項目には富士山の事実を足す(利用者の決定)。画面と最上位は前のまま
         code, out, data, seen = self.run_explore([])
         self.assertEqual(code, 0)
         self.assertEqual(len(seen), 4)
         self.assertNotIn("富士山", out)
         self.assertNotIn("fuji_view", data)
         for m in data["mountains"]:
-            self.assertEqual(set(m), {"id", "name", "lat", "lon", "elevation_m", "region", "access"})
+            self.assertEqual(set(m) - {"fuji_view"}, {"id", "name", "lat", "lon", "elevation_m", "region", "access"})
+            self.assertEqual(m["fuji_view"], fuji_view.facts(m["id"]))
+        self.assertEqual({m["name"]: m["fuji_view"]["result"] for m in data["mountains"]},
+                         {"谷川岳": "見える", "高尾山": "見える", "天上山(カチカチ山)": "きわどい", "安達太良山": "見えない"})
+
+    def test_without_option_mountain_not_in_experiment_has_no_item(self):
+        with mock.patch.object(fuji_view, "facts", side_effect=lambda mid: None if mid == "m029" else {"result": "見える"}):
+            _c, _o, data, _s = self.run_explore([])
+        by = {m["id"]: m for m in data["mountains"]}
+        self.assertNotIn("fuji_view", by["m029"])
+        self.assertEqual(by["m001"]["fuji_view"], {"result": "見える"})
+
+    def test_facts_none_for_unknown(self):
+        self.assertIsNone(fuji_view.facts("m999"))
 
     def test_scores_and_rows_are_the_same(self):
         _c, _o, with_opt, _s = self.run_explore(["--fuji-view"])

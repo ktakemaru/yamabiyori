@@ -855,10 +855,14 @@ def run_ranking(args, regions, pool) -> int:
         # 2026-12-09: 頭の上の雲(日 → 山の id → 日の値と段階。sky_above.py)。足しただけで、ほかの項目は変えていない
         "sky_above": sky_block,
     }
-    if getattr(args, "fuji_view", False):   # 2026-12-11: --fuji-view のときだけ、山の項目に富士山の事実を足す(ほかの項目は変えない)
+    if getattr(args, "fuji_view", False):   # 2026-12-11: --fuji-view のときだけ、最上位に条件と注意を足す
         report["fuji_view"] = fuji_view.report_block()
-        for m in report["mountains"]:
-            m["fuji_view"] = fuji_view.facts(m.get("id"))
+    # 2026-12-11(利用者の決定): 山の項目の富士山の事実は、--fuji-view を付けないときも足す(ほかの質問でも使えるように)。
+    # 実験に無い山(富士山そのものなど)は項目なし。ほかの項目は変えない
+    for m in report["mountains"]:
+        facts = fuji_view.facts(m.get("id"))
+        if facts is not None:
+            m["fuji_view"] = facts
 
     for week_label, day_range in (("=== 今週 (0-6日先) ===", range(0, 7)),
                                    ("=== 来週以降 (7-14日先) ===", range(7, 15))):
