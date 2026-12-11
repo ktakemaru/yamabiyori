@@ -59,6 +59,7 @@ from mountain_weather_core import (
     sustained_peak, PM_CLOUD_PERSIST_HOURS, PRECIP_FULL_PENALTY_TOTAL_MM,
     SUMMIT_CLOUD_CAL_VAR, calibrated_summit_cloud_series, CLOUD_CALIBRATION_ENABLED,
     CLOUD_CALIBRATION_FULL_SUMMIT_M, CLOUD_CALIBRATION_RAW_SUMMIT_M,
+    DAILY_LIMIT_NOTE,
 )
 
 # ---------------------------------------------------------------------------
@@ -2874,7 +2875,8 @@ def main_single_mountain(mtn: dict = None, report: dict = None) -> int:
         )
         print_ensemble_confidence_table(mtn, confidence_by_day)
     except requests.exceptions.RequestException as e:
-        confidence_error = str(e)
+        # 2026-12-12: 1日の上限の案内(DAILY_LIMIT_NOTE)は画面にだけ出す。--json-out・レポートに入る文は今までと同じ
+        confidence_error = str(e).removesuffix(DAILY_LIMIT_NOTE)
         print(f"\n(ECMWF確信度の取得に失敗しました、点予報の表示には影響ありません: {e})")
     if report is not None:
         report.update(build_report_data(mtn, day_scores, opportunities, rows, confidence_by_day, confidence_error))

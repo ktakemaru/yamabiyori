@@ -123,6 +123,10 @@ class TestClassify(unittest.TestCase):
             text = str(core.OpenMeteoRateLimitError(kind, "r", exhausted_minutely=(kind == "minutely")))
             self.assertNotIn("UTC", text)
         self.assertEqual(str(core.OpenMeteoRateLimitError("hourly", "r")), "HTTP 429(利用上限、種類=hourly、reason=r)")
+        # 診断モードの --json-out の confidence_error には案内を入れない(画面にだけ出す。mountain_weather_detail の取り除き方と同じ)
+        self.assertIs(detail.DAILY_LIMIT_NOTE, core.DAILY_LIMIT_NOTE)
+        self.assertEqual(daily.removesuffix(detail.DAILY_LIMIT_NOTE),
+                         "HTTP 429(利用上限、種類=daily、reason=Daily API request limit exceeded.)")
 
 
 class TestRateLimitInGetWithRetry(PacingTestBase):
