@@ -4,6 +4,7 @@ import io
 import json
 import os
 import random
+import re
 import sys
 import tempfile
 import unittest
@@ -122,6 +123,84 @@ class TestExploreOutput(unittest.TestCase):
         _, a = self.run_explore(self.pool)
         _, b = self.run_explore(list(reversed(self.pool)))
         self.assertEqual(a["days"][0]["rows"], b["days"][0]["rows"])
+
+
+class TestTieOrderThreeCombos(unittest.TestCase):
+    """2026-11-29 の確かめ(指示書 3-6): 同点 3 座で、危険信号と午前の稜線の風の組み合わせを変えて、
+    文章の出力・--json-out・HTML レポートのランキングが同じ並びになることを確かめる。
+    並び: 危険信号の軽い順(なし → 注意 → 警戒 → 危険)→ 稜線の風(ridge_wind_ms。稜線帯 = 日の出+1h〜12時の平均)が弱い順 → 山の ID の順。
+    --json-out の項目は増やさない(ビヨリコンシェルが読むため)。スコア・危険信号の計算には関わらない(危険信号は作った値)。"""
+
+    NAMES = ("谷川岳", "高尾山", "大菩薩嶺")   # m001・m029・m058
+
+    @staticmethod
+    def hz(level="-"):
+        return {"thunder": "-", "wind": "-", "cold": level, "any": level != "-"}
+
+    @staticmethod
+    def windows(wind_ms):
+        return {"activity": {"wet_fraction_pct": 0.0, "total_mm": 0.0, "wet_hours": 0, "total_hours": 12, "msm_hours": 12,
+                             "moist_hours": 0, "prob_hours": 0, "terrain": None, "terrain_base": None},
+                "ridge": {"cloud": 10.0, "cloud_raw": 10.0, "wind": wind_ms / core.KMH_TO_MS, "temp": 12.0, "visibility": 30000.0},
+                "pm": {"cape": 0.0, "cloud": 10.0, "cloud_raw": 10.0},
+                "day_peak": {"wind_ms": 1.0, "hour": 9}, "day_total_precip_mm": 0.0}
+
+    def run_all(self, setup):
+        """setup: {山名: (危険信号の段階, 稜線の風 m/s)}。(画面の文字, JSON, HTML) を返す。"""
+        pool = [m for m in core.MOUNTAINS if m["name"] in self.NAMES]
+        today = str(date.today())
+        names = iter(m["name"] for m in pool)
+        hazards = iter(self.hz(setup[m["name"]][0]) for m in pool)
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import render_report
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(mvp, "MOUNTAINS", pool), \
+                mock.patch.object(mvp, "fetch_forecast", side_effect=lambda *a, **k: next(names)), \
+                mock.patch.object(mvp, "window_scores_by_day", side_effect=lambda n: {today: self.windows(setup[n][1])}), \
+                mock.patch.object(mvp, "mountain_hazards", side_effect=lambda **k: next(hazards)):
+            path, html = os.path.join(d, "e.json"), os.path.join(d, "e.html")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(mvp.main(["--json-out", path]), 0)
+                self.assertEqual(render_report.main(["--data", path, "--out", html]), 0)
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            with open(html, encoding="utf-8") as f:
+                page = f.read()
+        return out.getvalue(), data, page
+
+    def check(self, setup, want):
+        out, data, page = self.run_all(setup)
+        day = data["days"][0]
+        rows = day["rows"]
+        self.assertEqual(len({r["score"] for r in rows}), 1)                              # 同点(スコアは変えない)
+        self.assertEqual([r["mountain"].split("(")[0] for r in rows], want)              # --json-out の rows[] の並び
+        self.assertEqual([r["rank"] for r in rows], [1, 2, 3])                           # 順位は 1・2・3 のまま
+        self.assertEqual([a["mountain"].split("(")[0] for a in day["all"]], list(self.NAMES))   # all[] は登録順のまま
+        self.assertEqual(set(day), {"index", "date", "label", "rows", "all", "timing_note", "tie_note"})   # 項目は増やさない
+        self.assertEqual(list(rows[0])[:4], ["rank", "mountain", "region", "access"])
+        self.assertIn("点が 3 座あります。同点の中は", day["tie_note"])
+        table = out[out.index(day["tie_note"]):]                                          # 同点の1行は表の上
+        pos = [table.index(n + "(") for n in want]
+        self.assertEqual(pos, sorted(pos))                                                # 画面の表の並び
+        ranking = page[page.index("日ごとのランキング"):]
+        body = ranking[ranking.index("<tbody>"):ranking.index("</tbody>")]
+        self.assertEqual(re.findall("|".join(self.NAMES), body), want)                    # HTML のランキングの並び
+        self.assertLess(ranking.index("点が 3 座あります"), ranking.index("<tbody>"))
+
+    def test_hazard_before_wind(self):
+        """危険信号が軽い山が、風が強くても先。"""
+        self.check({"谷川岳": ("-", 8.0), "高尾山": ("警戒", 0.5), "大菩薩嶺": ("注意", 3.0)},
+                   ["谷川岳", "大菩薩嶺", "高尾山"])
+
+    def test_same_hazard_weaker_wind_first(self):
+        self.check({"谷川岳": ("注意", 5.0), "高尾山": ("注意", 1.0), "大菩薩嶺": ("注意", 3.0)},
+                   ["高尾山", "大菩薩嶺", "谷川岳"])
+
+    def test_danger_last_and_same_wind_by_id(self):
+        """危険は最後。危険信号も風も同じなら山の ID の順(m001 → m058)。"""
+        self.check({"谷川岳": ("-", 2.0), "高尾山": ("危険", 0.0), "大菩薩嶺": ("-", 2.0)},
+                   ["谷川岳", "大菩薩嶺", "高尾山"])
 
 
 if __name__ == "__main__":
