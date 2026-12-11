@@ -1243,6 +1243,9 @@ MINUTELY_RETRY_WAIT_SEC = 65.0    # 1分の上限(minutely)の429のときの待
 MINUTELY_RETRY_MAX = 5            # 1回の実行で 65秒待つのは合計この回数まで
 PACED_HOST = "api.open-meteo.com"
 RATE_LIMIT_KINDS = ("minutely", "hourly", "daily", "unknown")
+# 2026-12-12: 1日の上限(daily)の429のときだけ、例外の文(画面に出る)の後ろに足す案内(ホシビヨリの grid_cache.DAILY_LIMIT_NOTE と
+# 同じ文)。提供元の1日の区切りはUTCの0時で、日本時間では9時ごろ(見込み。提供元の文書は確かめていない)。1分・1時間の上限の文は変えない
+DAILY_LIMIT_NOTE = "。提供元の1日の区切りはUTCの0時(日本時間の9時ごろ)です。それを過ぎてから試してください"
 
 
 class OpenMeteoRateLimitError(requests.exceptions.RequestException):
@@ -1258,7 +1261,8 @@ class OpenMeteoRateLimitError(requests.exceptions.RequestException):
         self.url = url
         self.exhausted_minutely = exhausted_minutely
         extra = f"、1分の上限の待ちを{MINUTELY_RETRY_MAX}回使い切りました" if exhausted_minutely else ""
-        super().__init__(f"HTTP 429(利用上限、種類={kind}、reason={reason or '(本文なし)'}){extra}")
+        note = DAILY_LIMIT_NOTE if kind == "daily" else ""
+        super().__init__(f"HTTP 429(利用上限、種類={kind}、reason={reason or '(本文なし)'}){extra}{note}")
 
 
 def classify_rate_limit(reason_text) -> str:
