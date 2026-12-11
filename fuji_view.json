@@ -1,0 +1,779 @@
+{
+ "schema": "yamabiyori-fuji-view/1",
+ "source": "experiments/fuji_visible/results.json",
+ "experiment_generated_at": "2026-12-01T19:53:24+09:00",
+ "fuji": {
+  "id": "m012",
+  "name": "富士山(剣ヶ峰)"
+ },
+ "classes": [
+  "見える",
+  "きわどい",
+  "見えない"
+ ],
+ "note": "地形の上では見える位置です。樹林で見えない山頂もあり、その日に見えるかは雲と視程によります。",
+ "not_judged": "その日に富士山の方向が晴れるか(富士山の方向の雲・視程)は、まだ判定していません。",
+ "attribution": "地形: 国土地理院 地理院タイル(標高タイル)を加工して作成。山頂の点: 「日本の主な山岳標高」(国土地理院)をもとに作成。展望地: © OpenStreetMap contributors(ODbL)",
+ "mountains": {
+  "m001": {
+   "name": "谷川岳",
+   "result": "見える",
+   "dist_km": 164.8,
+   "az_deg": 186.4,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1972.22
+  },
+  "m002": {
+   "name": "八ヶ岳(赤岳)",
+   "result": "見える",
+   "dist_km": 75.0,
+   "az_deg": 154.4,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2892.75
+  },
+  "m003": {
+   "name": "横岳",
+   "result": "見えない",
+   "dist_km": 76.5,
+   "az_deg": 155.1,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2807.84
+  },
+  "m004": {
+   "name": "硫黄岳",
+   "result": "見えない",
+   "dist_km": 77.9,
+   "az_deg": 155.3,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2755.16
+  },
+  "m005": {
+   "name": "東天狗岳",
+   "result": "見えない",
+   "dist_km": 80.5,
+   "az_deg": 155.2,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2644.13
+  },
+  "m006": {
+   "name": "権現岳",
+   "result": "見える",
+   "dist_km": 73.4,
+   "az_deg": 152.9,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2704.4
+  },
+  "m007": {
+   "name": "編笠山",
+   "result": "見える",
+   "dist_km": 73.2,
+   "az_deg": 151.7,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2522.56
+  },
+  "m008": {
+   "name": "木曽駒ヶ岳",
+   "result": "見える",
+   "dist_km": 96.2,
+   "az_deg": 119.4,
+   "az_name": "東南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2954.01
+  },
+  "m009": {
+   "name": "宝剣岳",
+   "result": "見える",
+   "dist_km": 95.4,
+   "az_deg": 119.0,
+   "az_name": "東南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2927.73
+  },
+  "m010": {
+   "name": "三ノ沢岳",
+   "result": "見える",
+   "dist_km": 95.9,
+   "az_deg": 117.8,
+   "az_name": "東南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2842.45
+  },
+  "m011": {
+   "name": "空木岳",
+   "result": "見える",
+   "dist_km": 91.6,
+   "az_deg": 115.5,
+   "az_name": "東南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2861.82
+  },
+  "m013": {
+   "name": "天上山(カチカチ山)",
+   "result": "きわどい",
+   "dist_km": 16.6,
+   "az_deg": 197.0,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1136.36
+  },
+  "m014": {
+   "name": "三ツ峠山(開運山)",
+   "result": "見える",
+   "dist_km": 22.2,
+   "az_deg": 199.6,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1782.58
+  },
+  "m015": {
+   "name": "黒岳(御坂山地)",
+   "result": "見える",
+   "dist_km": 21.3,
+   "az_deg": 185.4,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1791.49
+  },
+  "m016": {
+   "name": "石割山",
+   "result": "きわどい",
+   "dist_km": 18.8,
+   "az_deg": 237.4,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1376.0
+  },
+  "m017": {
+   "name": "鉄砲木ノ頭(明神山)",
+   "result": "見える",
+   "dist_km": 18.2,
+   "az_deg": 252.1,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1290.19
+  },
+  "m018": {
+   "name": "杓子山",
+   "result": "きわどい",
+   "dist_km": 18.7,
+   "az_deg": 222.4,
+   "az_name": "南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1587.92
+  },
+  "m019": {
+   "name": "竜ヶ岳(本栖湖)",
+   "result": "見える",
+   "dist_km": 16.2,
+   "az_deg": 126.1,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1483.46
+  },
+  "m020": {
+   "name": "毛無山(天子山地)",
+   "result": "見える",
+   "dist_km": 17.8,
+   "az_deg": 110.1,
+   "az_name": "東南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1961.64
+  },
+  "m021": {
+   "name": "越前岳",
+   "result": "見える",
+   "dist_km": 14.9,
+   "az_deg": 336.0,
+   "az_name": "北北西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1501.92
+  },
+  "m022": {
+   "name": "塔ノ岳",
+   "result": "見える",
+   "dist_km": 40.9,
+   "az_deg": 255.5,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1490.59
+  },
+  "m023": {
+   "name": "丹沢山",
+   "result": "見える",
+   "dist_km": 41.5,
+   "az_deg": 252.4,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1565.46
+  },
+  "m024": {
+   "name": "蛭ヶ岳",
+   "result": "見える",
+   "dist_km": 39.9,
+   "az_deg": 249.7,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1672.23
+  },
+  "m025": {
+   "name": "檜洞丸",
+   "result": "見える",
+   "dist_km": 36.5,
+   "az_deg": 249.1,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1599.54
+  },
+  "m026": {
+   "name": "鍋割山",
+   "result": "見える",
+   "dist_km": 38.7,
+   "az_deg": 256.3,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1271.04
+  },
+  "m027": {
+   "name": "大山(伊勢原)",
+   "result": "見える",
+   "dist_km": 46.6,
+   "az_deg": 259.1,
+   "az_name": "西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1251.56
+  },
+  "m028": {
+   "name": "雲取山",
+   "result": "見える",
+   "dist_km": 58.3,
+   "az_deg": 199.7,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2012.63
+  },
+  "m029": {
+   "name": "高尾山",
+   "result": "見える",
+   "dist_km": 55.3,
+   "az_deg": 238.1,
+   "az_name": "西南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 597.84,
+   "viewpoint": {
+    "label": "高尾山　大見晴園地",
+    "result": "見える",
+    "dist_from_summit_m": 76.6
+   }
+  },
+  "m030": {
+   "name": "陣馬山",
+   "result": "見える",
+   "dist_km": 51.3,
+   "az_deg": 231.1,
+   "az_name": "南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 853.54
+  },
+  "m031": {
+   "name": "御岳山",
+   "result": "見えない",
+   "dist_km": 60.5,
+   "az_deg": 219.4,
+   "az_name": "南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 927.09
+  },
+  "m032": {
+   "name": "棒ノ折山(棒ノ嶺)",
+   "result": "見える",
+   "dist_km": 67.5,
+   "az_deg": 215.2,
+   "az_name": "南西",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 966.5
+  },
+  "m033": {
+   "name": "笠取山",
+   "result": "見える",
+   "dist_km": 56.6,
+   "az_deg": 188.5,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 1938.63
+  },
+  "m034": {
+   "name": "燧ヶ岳",
+   "result": "見える",
+   "dist_km": 183.9,
+   "az_deg": 196.0,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2352.49
+  },
+  "m035": {
+   "name": "至仏山",
+   "result": "見える",
+   "dist_km": 175.8,
+   "az_deg": 193.3,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2224.69
+  },
+  "m036": {
+   "name": "燕岳",
+   "result": "見える",
+   "dist_km": 147.9,
+   "az_deg": 141.4,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2760.97
+  },
+  "m037": {
+   "name": "槍ヶ岳",
+   "result": "見える",
+   "dist_km": 146.2,
+   "az_deg": 137.8,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3178.53
+  },
+  "m038": {
+   "name": "常念岳",
+   "result": "見える",
+   "dist_km": 140.1,
+   "az_deg": 139.6,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2854.39
+  },
+  "m039": {
+   "name": "唐松岳",
+   "result": "見える",
+   "dist_km": 171.3,
+   "az_deg": 148.9,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2688.5
+  },
+  "m040": {
+   "name": "西穂高岳",
+   "result": "見える",
+   "dist_km": 142.2,
+   "az_deg": 135.4,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2904.19
+  },
+  "m041": {
+   "name": "乗鞍岳(剣ヶ峰)",
+   "result": "きわどい",
+   "dist_km": 134.6,
+   "az_deg": 127.6,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3023.0
+  },
+  "m042": {
+   "name": "美ヶ原(王ヶ頭)",
+   "result": "見える",
+   "dist_km": 111.2,
+   "az_deg": 149.5,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2033.28
+  },
+  "m043": {
+   "name": "霧ヶ峰(車山)",
+   "result": "見える",
+   "dist_km": 95.3,
+   "az_deg": 149.6,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1923.74
+  },
+  "m044": {
+   "name": "北横岳",
+   "result": "見えない",
+   "dist_km": 81.9,
+   "az_deg": 155.7,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "MOUNTAINS の座標",
+   "viewer_ele_m": 2491.82
+  },
+  "m045": {
+   "name": "甲斐駒ヶ岳",
+   "result": "見える",
+   "dist_km": 62.6,
+   "az_deg": 134.6,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2962.15
+  },
+  "m046": {
+   "name": "北岳",
+   "result": "見える",
+   "dist_km": 56.4,
+   "az_deg": 128.0,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3186.83
+  },
+  "m047": {
+   "name": "仙丈ヶ岳",
+   "result": "見える",
+   "dist_km": 63.4,
+   "az_deg": 128.8,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3030.62
+  },
+  "m048": {
+   "name": "入笠山",
+   "result": "見える",
+   "dist_km": 77.9,
+   "az_deg": 139.6,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1952.97
+  },
+  "m049": {
+   "name": "蓼科山",
+   "result": "見えない",
+   "dist_km": 91.3,
+   "az_deg": 154.5,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2530.26
+  },
+  "m050": {
+   "name": "金峰山",
+   "result": "見える",
+   "dist_km": 57.4,
+   "az_deg": 170.7,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2595.27
+  },
+  "m051": {
+   "name": "瑞牆山",
+   "result": "見える",
+   "dist_km": 60.4,
+   "az_deg": 168.2,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2230.0
+  },
+  "m052": {
+   "name": "赤城山(黒檜山)",
+   "result": "見える",
+   "dist_km": 139.6,
+   "az_deg": 197.7,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1825.85
+  },
+  "m053": {
+   "name": "榛名山(掃部ヶ岳)",
+   "result": "見える",
+   "dist_km": 124.4,
+   "az_deg": 185.2,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1444.74
+  },
+  "m054": {
+   "name": "妙義山(相馬岳)",
+   "result": "見えない",
+   "dist_km": 104.1,
+   "az_deg": 181.1,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1099.86
+  },
+  "m055": {
+   "name": "木曽御嶽山",
+   "result": "見える",
+   "dist_km": 127.5,
+   "az_deg": 117.2,
+   "az_name": "東南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3063.26
+  },
+  "m056": {
+   "name": "日光白根山",
+   "result": "見える",
+   "dist_km": 169.9,
+   "az_deg": 200.3,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2571.76
+  },
+  "m057": {
+   "name": "筑波山(女体山)",
+   "result": "見える",
+   "dist_km": 157.3,
+   "az_deg": 232.8,
+   "az_name": "南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 870.36
+  },
+  "m058": {
+   "name": "大菩薩嶺",
+   "result": "見える",
+   "dist_km": 44.4,
+   "az_deg": 194.0,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2055.51,
+   "viewpoint": {
+    "label": "雷岩",
+    "result": "見える",
+    "dist_from_summit_m": 275.5
+   }
+  },
+  "m059": {
+   "name": "浅間山(前掛山)",
+   "result": "見える",
+   "dist_km": 117.5,
+   "az_deg": 170.9,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2566.53
+  },
+  "m060": {
+   "name": "男体山",
+   "result": "見える",
+   "dist_km": 170.3,
+   "az_deg": 204.0,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2481.32
+  },
+  "m061": {
+   "name": "両神山",
+   "result": "見える",
+   "dist_km": 74.3,
+   "az_deg": 188.0,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1719.42
+  },
+  "m062": {
+   "name": "甲武信ヶ岳",
+   "result": "見える",
+   "dist_km": 60.9,
+   "az_deg": 180.1,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2473.39
+  },
+  "m063": {
+   "name": "乾徳山",
+   "result": "見える",
+   "dist_km": 51.3,
+   "az_deg": 178.7,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2027.34
+  },
+  "m064": {
+   "name": "天城山(万三郎岳)",
+   "result": "見える",
+   "dist_km": 60.6,
+   "az_deg": 335.7,
+   "az_name": "北北西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1403.04
+  },
+  "m065": {
+   "name": "立山(雄山)",
+   "result": "見える",
+   "dist_km": 167.8,
+   "az_deg": 143.1,
+   "az_name": "南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 3011.16
+  },
+  "m066": {
+   "name": "白馬岳",
+   "result": "見える",
+   "dist_km": 178.0,
+   "az_deg": 150.3,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2931.63
+  },
+  "m067": {
+   "name": "白山(御前峰)",
+   "result": "見えない",
+   "dist_km": 197.6,
+   "az_deg": 115.9,
+   "az_name": "東南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2700.37
+  },
+  "m068": {
+   "name": "妙高山",
+   "result": "見える",
+   "dist_km": 178.6,
+   "az_deg": 161.8,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2449.68
+  },
+  "m069": {
+   "name": "火打山",
+   "result": "見える",
+   "dist_km": 183.2,
+   "az_deg": 160.9,
+   "az_name": "南南東",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2460.97
+  },
+  "m070": {
+   "name": "苗場山",
+   "result": "見える",
+   "dist_km": 164.8,
+   "az_deg": 178.8,
+   "az_name": "南",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2144.4
+  },
+  "m071": {
+   "name": "那須岳(茶臼岳)",
+   "result": "見える",
+   "dist_km": 225.1,
+   "az_deg": 209.9,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1913.62
+  },
+  "m072": {
+   "name": "磐梯山",
+   "result": "見えない",
+   "dist_km": 276.3,
+   "az_deg": 206.3,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1812.84
+  },
+  "m073": {
+   "name": "安達太良山",
+   "result": "見えない",
+   "dist_km": 287.2,
+   "az_deg": 209.6,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1691.41
+  },
+  "m074": {
+   "name": "西吾妻山",
+   "result": "見えない",
+   "dist_km": 292.6,
+   "az_deg": 206.0,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2034.51
+  },
+  "m075": {
+   "name": "蔵王山(熊野岳)",
+   "result": "見えない",
+   "dist_km": 344.6,
+   "az_deg": 206.9,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1840.21
+  },
+  "m076": {
+   "name": "会津駒ヶ岳",
+   "result": "見える",
+   "dist_km": 195.5,
+   "az_deg": 196.9,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 2131.27
+  }
+ }
+}

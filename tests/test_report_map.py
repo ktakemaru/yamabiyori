@@ -214,7 +214,10 @@ class TestJsonOutHasCoordinates(unittest.TestCase):
     def test_mountains_are_written_as_they_are(self):
         pool = [m for m in core.MOUNTAINS if m["name"] in ("谷川岳", "高尾山", "大菩薩嶺")]
         _, data = ranking_tests.TestExploreOutput("test_screen_and_json_order").run_explore(pool)
-        self.assertEqual(data["mountains"], [{k: m.get(k) for k in ("id", "name", "lat", "lon", "elevation_m", "region", "access")} for m in pool])
+        # 2026-12-11 わざと変えた: 山の項目に富士山の事実(fuji_view)がいつも足される。それを除けば前と同じ
+        self.assertEqual([{k: v for k, v in m.items() if k != "fuji_view"} for m in data["mountains"]],
+                         [{k: m.get(k) for k in ("id", "name", "lat", "lon", "elevation_m", "region", "access")} for m in pool])
+        self.assertTrue(all("fuji_view" in m for m in data["mountains"]))
         self.assertEqual(data["schema"], "yamabiyori-report-data/1")
 
 
