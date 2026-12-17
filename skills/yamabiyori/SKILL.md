@@ -8,7 +8,7 @@ description: 'Design/implementation reference for "ヤマビヨリ"(ヤマビヨ
 サービス名は **「ヤマビヨリ」**(2026-09決定)。このリポジトリ(プラグインのルート)にある、Open-Meteo無料APIだけで動く登山向け天気ツール2本(`mountain_weather_mvp.py`/`mountain_weather_detail.py`)と、その2本が共有する土台モジュール`mountain_weather_core.py`(2026-09追加、単体では実行しない)。中核機能の依存は `requests` と `numpy`(numpyは地形レイヤーの地理院DEMタイル用。必要なパッケージは`requirements.txt`に記載)。加えて、detail.py側のオプション機能(気象庁天気図スクリーンショット・ルート天気マップPNG)が`playwright`/`Pillow`に依存する(後述。`requirements.txt`には含まれず、別途`pip install`とブラウザバイナリ用の`playwright install`が必要)。
 
 ヤマビヨリの3本柱:
-- **探索モード**(`mountain_weather_mvp.py`) — 広く探す。76座を横断的にスコア比較し、週末の狙い目を探索する(**広域探索型**)。
+- **探索モード**(`mountain_weather_mvp.py`) — 広く探す。77座を横断的にスコア比較し、週末の狙い目を探索する(**広域探索型**)。
 - **診断モード**(`mountain_weather_detail.py`、山選択) — 深く調べる。1つの山を14日分、標高別(地上/約762m/約1458m/約3013m)・時間帯別(AM/稜線帯/PM)に詳細診断する(**深掘り型**)。
 - **GPXルート診断**(`mountain_weather_detail.py`、GPXモード) — 実際の登山計画に沿って診断する。ヤマレコの登山計画書GPXから登山口・山小屋・山頂などのwaypointsを自動抽出し、地点ごとの標高に応じた気圧面で天気を評価する。
 
@@ -37,7 +37,7 @@ description: 'Design/implementation reference for "ヤマビヨリ"(ヤマビヨ
 - 出力をファイルに保存するときは `--out` を使う。相対パスで指定した場合の基準は、スクリプトのあるフォルダではなく、コマンドを実行したときのカレントディレクトリ（`cli_output.py` が `os.path.abspath` で解決する）。保存先は完了時に絶対パスで表示される。
 - `cache/`・`screenshots/`・`maps/`・`terrain_cache/` はプラグインのルート直下に作られる（現行の仕様）。プラグインの更新で消えうる。
 
-**このSKILL.mdは仕様変更のたびに更新すること。** コード側だけ直して説明を放置すると、次回このSkillを読んだ際に古い情報(山数・番号・関数名など)をそのままユーザーに答えてしまう。過去に「36座→実際は75座→76座(2026-09、棒ノ折山追加)」「唐松岳12番→実際は38番→39番(同追加でリスト全体が1つずつ後ろにずれた)」「`print_ridge_feel_table`という関数は実在しない」といった記載ズレが起きている。**山を1つ追加・削除するだけでリスト内の全ての番号がずれる**ので、`MOUNTAINS`に変更を加えたら必ず山数・番号の記載を全て洗い出して直すこと。数字・関数名を書く前に、可能なら `grep`/`python -c "import ...; print(...)"` で実際のコードを確認してから書くこと。
+**このSKILL.mdは仕様変更のたびに更新すること。** コード側だけ直して説明を放置すると、次回このSkillを読んだ際に古い情報(山数・番号・関数名など)をそのままユーザーに答えてしまう。過去に「36座→実際は75座→76座(2026-09、棒ノ折山追加)→77座(2026-12、武甲山追加)」「唐松岳12番→実際は38番→39番(同追加でリスト全体が1つずつ後ろにずれた)」「`print_ridge_feel_table`という関数は実在しない」といった記載ズレが起きている。**山を1つ追加・削除するだけでリスト内の全ての番号がずれる**ので、`MOUNTAINS`に変更を加えたら必ず山数・番号の記載を全て洗い出して直すこと。数字・関数名を書く前に、可能なら `grep`/`python -c "import ...; print(...)"` で実際のコードを確認してから書くこと。
 
 ## 気象情報の3層構造(2026-09、ユーザーとの対話で明文化)
 
@@ -51,9 +51,9 @@ description: 'Design/implementation reference for "ヤマビヨリ"(ヤマビヨ
 
 ## ファイル構成
 
-- `mountain_terrain.py`(2026-09-10追加) — 地形レイヤー(国土地理院DEMタイル、地形プロファイル、風上/風下判定。後述「地形レイヤー」節)。`precompute_terrain.py`が76座分を`terrain_profiles.json`に事前計算する。
+- `mountain_terrain.py`(2026-09-10追加) — 地形レイヤー(国土地理院DEMタイル、地形プロファイル、風上/風下判定。後述「地形レイヤー」節)。`precompute_terrain.py`が77座分を`terrain_profiles.json`に事前計算する。
 - `mountain_weather_core.py`(2026-09追加) — mvp.py/detail.pyが共有する土台モジュール。`MOUNTAINS`リスト、標高補間レイヤー(`LEVEL_STACK_HPA`/`level_stack_vars`/`interp_at_altitude`/`add_altitude_columns`/`climb_layer_moist_series`/`FIXED_ALTITUDE_BANDS_M`/`BAND_VARS`/`WIND_SPEED_BAND_VARS`/`SUMMIT_VARS`/`altitude_col`、2026-09-09〜。旧: `nearest_pressure_level`/`ALTITUDE_BAND_HPA`/`nearest_band`による気圧面スナップ。`nearest_pressure_level`はアンサンブルAPI用に残存)、スコア算出ロジック(penalty関数群/`wet_chill_adjustment_c`/`SCORE_WEIGHTS`/`mountain_climb_score`/雷・強風の危険信号判定`hazard_level`/`mountain_hazards`/`hazard_cell`/`safe_avg`/`safe_avg_or_none`/`wind_chill_c`/`KMH_TO_MS`/`WIND_PEAK_WARNING_MS`)、生JSONキャッシュ層(`fetch_open_meteo`/`_cache_path`/`_load_cache`/`_save_cache`/`get_with_retry`/`CACHE_DIR`/`CACHE_TTL_SECONDS`/`OPEN_METEO_URL`)、日付/表示ヘルパー(`display_width`/`pad`/`WEEKDAY_JA`/`format_date_with_weekday`)、`PRECIP_TIMING_*`定数、気象衛星ひまわり画像取得(`fetch_himawari_image`/`fetch_himawari_tile`/`himawari_latest_basetime`/`latlon_to_tile_xy`/`HIMAWARI_IMG_TYPES`、後述「気象衛星ひまわり画像取得機能」節)を1箇所で定義する。単体では実行しない(`if __name__ == "__main__"`を持たない)、mvp.py/detail.pyから`from mountain_weather_core import (...)`されるだけのモジュール。**2026-09より前はこれら全てが2ファイルへ手でコピーされていたが、この移行で単一のソースに統合した**(詳細は各セクション参照)。
-- `mountain_weather_mvp.py` — 候補となる山76座を、指定期間内で登山向け総合スコア(`mountain_climb_score`、後述)が高い順にランキング表示する非対話スクリプト。同点(小数1桁が同じ)の中は、危険信号の軽い順 → 稜線風速の弱い順 → 山の ID の順(`report_data.rank_key()`、2026-11-24。スコアと危険信号の判定は変えず、並びだけ)。同点が2座以上ある日は表の上に1行(`tie_note()`)出す。Open-Meteoレスポンスのディスクキャッシュも実装済み(core.py経由)。
+- `mountain_weather_mvp.py` — 候補となる山77座を、指定期間内で登山向け総合スコア(`mountain_climb_score`、後述)が高い順にランキング表示する非対話スクリプト。同点(小数1桁が同じ)の中は、危険信号の軽い順 → 稜線風速の弱い順 → 山の ID の順(`report_data.rank_key()`、2026-11-24。スコアと危険信号の判定は変えず、並びだけ)。同点が2座以上ある日は表の上に1行(`tie_note()`)出す。Open-Meteoレスポンスのディスクキャッシュも実装済み(core.py経由)。
 - `mountain_weather_detail.py` — 山を1つ対話的に選び、(1)登山向け総合スコアの日別サマリーと(2)14日分の1時間ごと詳細(雲量・風など)の2段構成で表示する。Open-Meteoレスポンスのディスクキャッシュも実装済み(core.py経由)。
 - `requirements.txt` — 中核機能の依存(`requests`・`numpy`)を記載。オプション機能(`playwright`/`Pillow`)は別途コメントで案内(後述のオプション依存セクション参照)。
 - `cli_output.py`(v1.7.0) — `--out`(出力をUTF-8 BOM付きでファイルに保存)の共通処理。mvp.py/detail.pyが使う。
@@ -74,13 +74,13 @@ mvp.py/detail.pyは**それぞれの独自機能については引き続き意�
 - **探索モード**(`mountain_weather_mvp.py`): 「〇〇な山を探して」「どこかいい山ない?」のような広域探索の質問。**`--cloud-grid` を付けて実行する**(登山レーダーに雲を出すため。付けないのは「雲なしで」「速く」と言われたときだけ。`references/report_style.md`)。広く聞かれたら登山レーダー、山を絞って聞かれたら診断モードの詳細天気。
 - **診断モード**(`mountain_weather_detail.py`): 「〇〇山の天気は?」「〇〇岳を詳しく/評価して」のような個別の山を深掘りする質問。
 - ユーザーから「探索モードで」「診断モードで」と直接指定された場合は、上記の対応関係に沿って迷わず該当スクリプトを実行する。
-- **展望図(呼び名は「天気入り360°パノラマ」)**(「〇〇岳の山頂から何が見える?」「明日の朝、山頂からの景色に雲はかかる?」): 診断モードに `--panorama` を付ける。**診断をレポート(HTML・artifact)にするときは頼まれなくても付ける**(付けないときは `references/report_style.md`)(76 座だけ。`out/panorama/<ID>.html` に天気入りの展望図。翌日の 6・8・10・12 時。**利用者が別の日を言ったら `--panorama-date YYYY-MM-DD` を足す**(今日から予報の最終日まで。ファイル名は `<ID>_<日付>.html`)。「展望地の図: なし(理由)」と出たときは、答えに理由を 1 行書く(例: 「山頂の近くに展望地の登録が無いため、山頂の図だけを載せています」)。先に `--panorama-estimate`(通信しない見積もり)を実行し、出た時間を伝えてから作る(下の「長い作業の前に伝える」)。図は予報にもとづく目安で、答え合わせは少数(README「天気入りの展望図」)。
+- **展望図(呼び名は「天気入り360°パノラマ」)**(「〇〇岳の山頂から何が見える?」「明日の朝、山頂からの景色に雲はかかる?」): 診断モードに `--panorama` を付ける。**診断をレポート(HTML・artifact)にするときは頼まれなくても付ける**(付けないときは `references/report_style.md`)(77 座だけ。`out/panorama/<ID>.html` に天気入りの展望図。翌日の 6・8・10・12 時。**利用者が別の日を言ったら `--panorama-date YYYY-MM-DD` を足す**(今日から予報の最終日まで。ファイル名は `<ID>_<日付>.html`)。「展望地の図: なし(理由)」と出たときは、答えに理由を 1 行書く(例: 「山頂の近くに展望地の登録が無いため、山頂の図だけを載せています」)。先に `--panorama-estimate`(通信しない見積もり)を実行し、出た時間を伝えてから作る(下の「長い作業の前に伝える」)。図は予報にもとづく目安で、答え合わせは少数(README「天気入りの展望図」)。
 
 - **日没・日の出に触れるときは、時刻を書く**(例: 「日没は 16:26 なので、ヘッドランプを持つ」。時刻は診断モードの「日の出・日没」の節、`--json-out` の `sun_times` から写す。自分で計算しない)。平らな地平線での目安なので、「山や尾根で隠れる分は含まない」と添える。
 
 ### 長い作業の前に伝える
 
-30 秒以上かかる見込みの作業の前に、**何をするか**と**時間の目安**を 1 行で伝える(例: 「全 76 座の予報を取ります。5 分ほどかかります。」)。最初の長いコマンドの直前に 1 回だけで、途中の実況・終わったあとの所要時間の報告はしない。時間の目安は `AGENTS.md` の「長い作業の前に伝える」の表から引き、**自分で見積もらない**(表に無い作業・未実測の作業は「時間の目安はまだ測っていません」と言う)。展望図は手元の標高タイルの枚数で時間が大きく変わるので、先に `--panorama-estimate` を実行してその結果を伝える(2026-11-24: 固定の「約 12 分」と先に伝えたが、実際は 2〜3 分だったため)。
+30 秒以上かかる見込みの作業の前に、**何をするか**と**時間の目安**を 1 行で伝える(例: 「全 77 座の予報を取ります。5 分ほどかかります。」)。最初の長いコマンドの直前に 1 回だけで、途中の実況・終わったあとの所要時間の報告はしない。時間の目安は `AGENTS.md` の「長い作業の前に伝える」の表から引き、**自分で見積もらない**(表に無い作業・未実測の作業は「時間の目安はまだ測っていません」と言う)。展望図は手元の標高タイルの枚数で時間が大きく変わるので、先に `--panorama-estimate` を実行してその結果を伝える(2026-11-24: 固定の「約 12 分」と先に伝えたが、実際は 2〜3 分だったため)。
 伝えたら許可を待たずに実行し、目安はこれからやる作業をすべて足す(おすすめなら探索 + 確かめる山の診断)。答えに内部の事情(スクリプト名・引数・検査の名前)を書かない。日にちなしの「おすすめは?」は、夕方の境目(時刻は `AGENTS.md`)を過ぎたら翌日から数える。くわしくは `AGENTS.md` の同じ節(4 つのビヨリ共通の決まり 1〜4。正本はビヨリコンシェルの `docs/wait-notice.md` §7)。
 
 ## 共通のデータ取得ロジック
@@ -192,7 +192,7 @@ detail.py側は、この3区間とは別に「日の出+`EARLY_START_OFFSET_HOUR
 
 ヤマレコの登山計画書GPXを読み込み、山頂・山小屋・峠などの主要地点(waypoints)を自動抽出して、各地点の**実標高**に応じた気圧面で雲量・風・気温・総合スコアを一覧表示する機能。`MOUNTAINS`リストの単一山選択とは別の入力経路で、既存のスコア計算・気圧面変換ロジック(`nearest_pressure_level`/`fetch_open_meteo`/`compute_day_scores`/`mountain_climb_score`等)は一切変更せず再利用している(3本目のスクリプトは作らず、detail.py内に統合)。
 
-**`MOUNTAINS`リスト(76座)とは完全に独立**(2026-09追記): `diagnose_route()`はGPXファイルから抽出した緯度・経度・標高を直接`fetch_open_meteo()`等に渡す仕組みで、`MOUNTAINS`リストの番号や登録の有無を一切参照しない。そのため`MOUNTAINS`に含まれていない山・ルートであっても、ヤマレコの登山計画書GPXさえあれば診断・地図PNG出力(`render_route_weather_map()`、後述)の対象にできる。これは探索モード(mvp.py)・診断モードのモード1(山選択)が`MOUNTAINS`リスト掲載の76座に限定されるのとの明確な違いであり、「`MOUNTAINS`に無い山だから診断できない」と誤って案内しないよう注意すること。
+**`MOUNTAINS`リスト(77座)とは完全に独立**(2026-09追記): `diagnose_route()`はGPXファイルから抽出した緯度・経度・標高を直接`fetch_open_meteo()`等に渡す仕組みで、`MOUNTAINS`リストの番号や登録の有無を一切参照しない。そのため`MOUNTAINS`に含まれていない山・ルートであっても、ヤマレコの登山計画書GPXさえあれば診断・地図PNG出力(`render_route_weather_map()`、後述)の対象にできる。これは探索モード(mvp.py)・診断モードのモード1(山選択)が`MOUNTAINS`リスト掲載の77座に限定されるのとの明確な違いであり、「`MOUNTAINS`に無い山だから診断できない」と誤って案内しないよう注意すること。
 
 - **`parse_gpx_waypoints(filepath)`**: GPXの`<trkpt>`のうち**`<name>`タグを持つ点だけ**を抽出する(名前なしの大量の点はルート補間用の位置精度点で、対象外)。`{"name", "lat", "lon", "elevation_m", "time"}`の辞書リストを、ファイル内の時系列順で返す。
   - **往路・復路の重複除去**: 周回/往復ルートで同じ地名(例:「福ちゃん荘」)が2回出現する場合、ファイル内で**最初に出現した方(往路側)のみ**を採用し、以降の同名出現は捨てる。
@@ -324,7 +324,7 @@ detail.py側は、この3区間とは別に「日の出+`EARLY_START_OFFSET_HOUR
 
 **データ**: 国土地理院 地理院タイル(標高タイル `dem`、ズーム11=1セル約76m)。**出典表示必須**(`mountain_terrain.ATTRIBUTION`、探索・診断モードの表の注記に自動で入る)。タイルは`terrain_cache/`にディスクキャッシュ(gitignore済み、新規取得ごとに0.1秒の小休止)。76座で約260タイル・初回74秒、2回目以降2秒。
 
-**事前計算(`precompute_terrain.py` → `terrain_profiles.json`、リポジトリに同梱)**: 地形は変わらないので76座分は一度だけ計算して持つ。山を追加したとき・`TERRAIN_PROFILE_VERSION`を上げたときだけ再実行(`--force`で全件再計算、山名指定で個別)。各山のプロファイル:
+**事前計算(`precompute_terrain.py` → `terrain_profiles.json`、リポジトリに同梱)**: 地形は変わらないので77座分は一度だけ計算して持つ。山を追加したとき・`TERRAIN_PROFILE_VERSION`を上げたときだけ再実行(`--force`で全件再計算、山名指定で個別)。各山のプロファイル:
 - `drop_m[16方位]`: 山頂標高 − その方位2〜15kmの平均標高。その方位から吹く風が乗り越えてくる地形の落差。
 - `horizon_deg[16方位]`: 10km以内の最大仰角(地球曲率+大気差込み、展望・遠景用)。`horizon_near_deg`: 3km以内(露出度用)。
 - `exposure_deg`: 3km以内の地平線仰角の平均。小さいほど吹きさらしの稜線、大きいほど谷・樹林。10kmで取ると隣の高峰に支配されて全山0°になり弁別できなかった(76座で確認)ため3kmにした。山頂は定義上の極大なので本来の用途はGPXルート診断の任意地点(登山口・小屋・谷)。

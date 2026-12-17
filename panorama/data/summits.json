@@ -2,13 +2,13 @@
  "source": "「日本の主な山岳標高」(国土地理院)をもとに作成",
  "processing": "加工: 日本百名山とヤマビヨリの 76 座に当たる山頂の点を抜き出し、呼び名を付けた",
  "table_file": "1003zan20260331.geojson",
- "extracted": "2026-11-20",
+ "extracted": "2026-12-17",
  "notes": "緯度・経度は表の点の座標(geometry.coordinates)、標高は表の「標高値(m)」のまま。76 座のうち表に当たる点の無い山(mountains76.json の material が null)は入れていない(図では MOUNTAINS の座標を使い、「山頂の点は目安です」と書く)。",
  "counts": {
-  "points": 123,
+  "points": 124,
   "hyakumeizan": 100,
-  "m76_points": 65,
-  "m76_mountains": 65,
+  "m76_points": 66,
+  "m76_mountains": 66,
   "both": 42
  },
  "summits": [
@@ -825,6 +825,24 @@
    "hyakumeizan_no": null,
    "mountain_ids": [
     "m063"
+   ]
+  },
+  {
+   "連番": 359,
+   "name": "武甲山",
+   "yomi": "ぶこうざん",
+   "display": "武甲山",
+   "lat": 35.951623967,
+   "lon": 139.097796222,
+   "ele_m": 1304,
+   "kind": "測定点",
+   "pref": "埼玉県",
+   "tiers": [
+    "76座"
+   ],
+   "hyakumeizan_no": null,
+   "mountain_ids": [
+    "m077"
    ]
   },
   {

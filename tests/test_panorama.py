@@ -192,7 +192,7 @@ class TestFallbacks(NoNetwork):
         self.assertEqual(sum(1 for m in mats if m["src"] == "gsi1003"), n_file)
         self.assertTrue(all(m["src"] in ("gsi1003", "MOUNTAINS") for m in mats))
         from panorama import draw
-        self.assertIn("名前は日本百名山とヤマビヨリの 76 座です", " ".join(draw.credit_lines(False, gsi_partial=True)))
+        self.assertIn("名前は日本百名山とヤマビヨリの 77 座です", " ".join(draw.credit_lines(False, gsi_partial=True)))
 
     def test_osm_failure_gives_summit_only(self):
         import requests
@@ -311,7 +311,7 @@ class TestDetailOption(NoNetwork):
         code, out = self.run_main(["--name", "見本の山", "--lat", "35.5", "--lon", "138.5", "--elevation", "1500",
                                    "--panorama"])
         self.assertEqual(code, 0)
-        self.assertTrue(out.endswith("展望図は 76 座だけです\n"))
+        self.assertTrue(out.endswith("展望図は 77 座だけです\n"))
 
     def test_make_panorama_rejects_non_76(self):
         from panorama import run

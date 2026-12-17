@@ -35,7 +35,7 @@ class FactsFile(unittest.TestCase):
 
     def test_counts_and_ids(self):
         ms = fuji_view.load()["mountains"]
-        self.assertEqual(Counter(m["result"] for m in ms.values()), {"見える": 59, "きわどい": 4, "見えない": 12})
+        self.assertEqual(Counter(m["result"] for m in ms.values()), {"見える": 60, "きわどい": 4, "見えない": 12})
         ids = {m["id"] for m in core.MOUNTAINS}
         self.assertLessEqual(set(ms), ids)
         self.assertEqual(ids - set(ms), {"m012"})                                    # 富士山そのものは実験の対象外
@@ -58,7 +58,7 @@ class Pool(unittest.TestCase):
         pool, err = mvp.select_pool([], None, True)
         self.assertIsNone(err)
         self.assertEqual([m["id"] for m in pool], [m["id"] for m in core.MOUNTAINS if m["id"] in fuji_view.visible_ids()])
-        self.assertEqual(len(pool), 59)
+        self.assertEqual(len(pool), 60)
         ids = {m["id"] for m in pool}
         for mid in ("m013", "m016", "m018", "m041", "m003", "m073", "m012"):       # きわどい・見えない・富士山は入らない
             self.assertNotIn(mid, ids)

@@ -3,7 +3,7 @@
 流れ(指示書 9・10 章):
 1. 山名の材料: 「日本の主な山岳標高」(1003 山)の表が config.gsi_dir() にあれば使う(そのほかの山の名前も出る)。
    無ければ、リポジトリの山頂の点 panorama/data/summits.json(日本百名山と 76 座に当たる点だけ)と MOUNTAINS
-   (図に「名前は日本百名山とヤマビヨリの 76 座です」と書く)。表は自分では取りに行かない。
+   (図に「名前は日本百名山とヤマビヨリの 77 座です」と書く)。表は自分では取りに行かない。
    表に当たる点の無い 76 座(11 座)は MOUNTAINS の座標を山頂の点にし、その山が視点の図に「山頂の点は目安です」と書く。
 2. 視点: 山頂の点(1003 山の点、無ければ MOUNTAINS の座標)。OSM の展望地(山頂から 300m 以内・山頂より 50m を超えて
    低くない・名前のある点を優先・同じなら近い点)があれば、展望地の図も作る。OSM は Overpass に問い合わせて保存(失敗したら 5 秒あけて 1 回だけ取り直す)。
@@ -378,7 +378,7 @@ def make_panorama(mtn, day=None, out_path=None, main_days=None, allow_fetch=True
     76 座に無い山は NotSupported。作れないときは PanoramaUnavailable(理由)。"""
     t_all = time.time()
     if not any(m["id"] == mtn.get("id") for m in core.MOUNTAINS):
-        raise NotSupported("展望図は 76 座だけです")
+        raise NotSupported("展望図は 77 座だけです")
     given_day = day
     day = day or tomorrow()
     stats = {"overpass_calls": 0, "parts_cached": 0, "parts_rebuilt": 0, "parts_sec": 0.0, "tiles_fetched": 0,
@@ -387,7 +387,7 @@ def make_panorama(mtn, day=None, out_path=None, main_days=None, allow_fetch=True
     ctx, gsi_file = build_context()
     gsi_partial = gsi_file is None
     if gsi_partial:
-        notes.append("「日本の主な山岳標高」の表が手元に無いので、名前は日本百名山とヤマビヨリの 76 座だけ")
+        notes.append("「日本の主な山岳標高」の表が手元に無いので、名前は日本百名山とヤマビヨリの 77 座だけ")
     summit = summit_viewer(mtn, ctx)
     if not summit["summit_point"]:
         notes.append(SUMMIT_ROUGH_TEXT)
@@ -511,7 +511,7 @@ def saved_parts(v, gsi_file):
 def estimate(mtn, day=None, main_days=None):
     """展望図の時間の見積もり(通信しない・図を作らない)。山頂の視点だけ(展望地は調べるのに通信が要るので入れない)。"""
     if not any(m["id"] == mtn.get("id") for m in core.MOUNTAINS):
-        raise NotSupported("展望図は 76 座だけです")
+        raise NotSupported("展望図は 77 座だけです")
     day = day or tomorrow()
     ctx, gsi_file = build_context()
     summit = summit_viewer(mtn, ctx)
