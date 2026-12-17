@@ -33,6 +33,7 @@ import requests
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 
+import mountain_intro
 import mountain_terrain as terrain
 import sun_times
 import time_estimates
@@ -2832,6 +2833,8 @@ def build_report_data(mtn: dict, day_scores: dict, opportunities: list, rows: li
         "hourly": hourly_report_rows(mtn, rows),
         # 日の出・日没(2026-11-25。計算値・平らな地平線での目安。スコア・活動時間の計算には使わない)
         "sun_times": {"note": sun_times.NOTE, "days": sun_times_by_day(mtn, day_scores)},
+        # 山の簡単な説明の材料(2026-12-17。登録外の山は None。点数・画面には使わない。docs/mountain-intro.md)
+        "mountain_intro": mountain_intro.facts(mtn),
     }
 
 
