@@ -218,7 +218,7 @@ class TestEstimateCommand(NoNetwork):
     def test_refusals_are_same_as_panorama(self):
         code, out, _ = self.run_main(["--name", "見本の山", "--lat", "35.5", "--lon", "138.5", "--elevation", "1500",
                                       "--panorama-estimate"])
-        self.assertEqual((code, out), (0, "展望図は 76 座だけです\n"))
+        self.assertEqual((code, out), (0, "展望図は 77 座だけです\n"))
         with mock.patch.object(run, "estimate", side_effect=RuntimeError("見本の失敗")):
             code, out, _ = self.run_main(["--mountain", "m058", "--panorama-estimate"])
         self.assertEqual((code, out), (0, "展望図は作れませんでした(見本の失敗)\n"))
@@ -264,7 +264,7 @@ class TestStartLine(NoNetwork):
         self.assertNotIn("予報を取ります", out)
         with mock.patch.object(mvp, "fetch_forecast", side_effect=fail):
             _, out, err = capture(mvp.main, [])
-        self.assertRegex(err, r"^76 座の予報を取ります\(時間の目安: 約 \d+ 分")
+        self.assertRegex(err, r"^77 座の予報を取ります\(時間の目安: 約 \d+ 分")
         self.assertEqual(len(err.splitlines()), 1)
         self.assertNotIn("予報を取ります", out)
 

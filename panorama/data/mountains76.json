@@ -945,6 +945,19 @@
    "match": "stage1_pair_named",
    "note": "段階1 の対応(ずれ 23.1m)",
    "hyakumeizan_no": 23
+  },
+  {
+   "id": "m077",
+   "name": "武甲山",
+   "display": "武甲山",
+   "material": {
+    "name": "武甲山",
+    "ele_m": 1304,
+    "pref": "埼玉県"
+   },
+   "match": "stage1_pair_named",
+   "note": "2026-12-17 に足した。座標は 1003 山の表の点(小数 5 桁)",
+   "hyakumeizan_no": null
   }
  ]
 }

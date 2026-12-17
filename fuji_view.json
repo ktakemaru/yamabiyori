@@ -774,6 +774,16 @@
    "certainty": "タイルで計算",
    "viewer": "山頂の点(国土地理院の表)",
    "viewer_ele_m": 2131.27
+  },
+  "m077": {
+   "name": "武甲山",
+   "result": "見える",
+   "dist_km": 73.7,
+   "az_deg": 207.2,
+   "az_name": "南南西",
+   "certainty": "タイルで計算",
+   "viewer": "山頂の点(国土地理院の表)",
+   "viewer_ele_m": 1301.16
   }
  }
 }

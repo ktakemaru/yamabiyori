@@ -136,8 +136,8 @@ class TestNamesWithoutAndWithTable(NoNetwork):
         from panorama import draw, run
         line = " ".join(draw.credit_lines(False, gsi_partial=True))
         self.assertIn("「日本の主な山岳標高」(国土地理院)を加工して作成", line)
-        self.assertIn("名前は日本百名山とヤマビヨリの 76 座です", line)
-        self.assertNotIn("76 座です", " ".join(draw.credit_lines(False, gsi_partial=False)))
+        self.assertIn("名前は日本百名山とヤマビヨリの 77 座です", line)
+        self.assertNotIn("77 座です", " ".join(draw.credit_lines(False, gsi_partial=False)))
         ctx = self.marks()
         rough = [m for m in core.MOUNTAINS if not run.summit_viewer(m, ctx)["summit_point"]]
         self.assertEqual(len(rough), 11)

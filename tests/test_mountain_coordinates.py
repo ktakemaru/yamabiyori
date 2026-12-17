@@ -38,7 +38,7 @@ class FixedCoordinates(unittest.TestCase):
         self.by_id = {m["id"]: m for m in core.MOUNTAINS}
 
     def test_count_unchanged(self):
-        self.assertEqual(len(core.MOUNTAINS), 76)
+        self.assertEqual(len(core.MOUNTAINS), 77)      # 2026-12-17: 武甲山を足した(76 → 77)
 
     def test_fixed_values(self):
         for mid, (name, lat, lon, ele) in FIXED_2026_11_18.items():
