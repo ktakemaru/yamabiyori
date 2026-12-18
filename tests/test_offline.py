@@ -452,3 +452,24 @@ class ActivityPeakWording(unittest.TestCase):
             self.assertIn('"day_peak_wind_ms"', t, rel)
             self.assertIn('"day_peak_wind_hour"', t, rel)
 
+
+
+class TestScoresNoteMsmOnly(unittest.TestCase):
+    """スコア表の注記が、表に出す日のモデルと食い違わない(2026-12-18。dates で MSM の日だけに絞ると「ECMWF決定論のみ」と出ていた)。"""
+
+    def _note(self, models):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import report_baseline as rb
+        days = [{"label": f"2026-12-{19 + i:02d}(土)", "model": m} for i, m in enumerate(models)]
+        return rb.scores_note(days)
+
+    def test_msm_only(self):
+        self.assertEqual(self._note(["MSM"]), "気象庁MSM+ECMWF決定論のマージ(実測に近い)。")
+
+    def test_mixed(self):
+        self.assertIn("それ以降はECMWF決定論のみ", self._note(["MSM", "ECMWF"]))
+
+    def test_ecmwf_only(self):
+        self.assertEqual(self._note(["ECMWF"]), "ECMWF決定論のみの見積もり。")

@@ -190,6 +190,17 @@ def auto_summary_diagnosis(days):
     return "".join(parts)
 
 
+def scores_note(days):
+    """診断モードのスコア表の注記(予報モデルの説明)。days は表に出す日(dates で絞ったあと)。"""
+    msm_days = [d for d in days if d.get("model") == "MSM"]
+    msm_n = len(msm_days)
+    if 0 < msm_n < len(days):
+        return f"{md(msm_days[0]['label'])}〜{md(msm_days[-1]['label'])}は気象庁MSM+ECMWF決定論のマージ(実測に近い)、それ以降はECMWF決定論のみ(ECMWFタグ)。"
+    if days and msm_n == len(days):   # dates で MSM の日だけに絞ったとき(2026-12-18 の石割山 12/19 で「ECMWF決定論のみ」と出ていた)
+        return "気象庁MSM+ECMWF決定論のマージ(実測に近い)。"
+    return "ECMWF決定論のみの見積もり。"
+
+
 def diagnosis_spec(data, cm, syn):
     m, days = data["mountain"], data["days"]
     if not days:
@@ -277,10 +288,7 @@ def diagnosis_spec(data, cm, syn):
     if fm:
         blocks.append(fm)
 
-    msm_days = [d for d in days if d.get("model") == "MSM"]
-    msm_n = len(msm_days)
-    note = (f"{md(msm_days[0]['label'])}〜{md(msm_days[-1]['label'])}は気象庁MSM+ECMWF決定論のマージ(実測に近い)、それ以降はECMWF決定論のみ(ECMWFタグ)。"
-            if 0 < msm_n < len(days) else "ECMWF決定論のみの見積もり。")
+    note = scores_note(days)
     if data.get("precip_timing_note"):
         note += " " + data["precip_timing_note"]
     cols = [
