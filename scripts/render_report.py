@@ -51,6 +51,7 @@ FOOTER_SUMMARY = "出典・データについて"     # 出典は折りたたむ
 # 重さの上限を超えたときに外す画像の順(キャプションに含む語。先に書いたものから外す)。実況天気図は最後まで残す
 DROP_ORDER = ("+48h", "+24h", "ひまわり")
 DROP_NOTE = "ページの重さの上限(1.5MB)のため、次の画像を省きました: {caps}。"
+DROP_PLACE_NOTE = "※ ページの重さの上限(1.5MB)のため、この画像を省きました: {caps}。この節の解説の文はそのまま残しています。"
 LEVELS = ("safe", "caution", "warning")
 
 
@@ -423,15 +424,17 @@ class Renderer:
     def block_images(self, b):
         out = ['<div class="synoptic-grid">']
         items = [im for im in b.get("items", []) if im.get("cap", "") not in self.drop]
+        gone = [im.get("cap", "") for im in b.get("items", []) if im.get("cap", "") in self.drop]
+        note = f'<div class="ref-note">{esc(DROP_PLACE_NOTE.format(caps="・".join(gone)))}</div>' if gone else ""   # 省いた所に見える注記
         if not items and b.get("items"):
-            return ""
+            return note
         for im in items:
             out.append(
                 f'<div class="imgcard"><img src="{self.img_src(im["src"])}" alt="{esc(im.get("alt", ""))}">'
                 f'<div class="cap">{esc(im.get("cap", ""))}</div></div>'
             )
         out.append("</div>")
-        return "".join(out)
+        return "".join(out) + note
 
     def block_map(self, b):
         return (
@@ -523,7 +526,8 @@ class Renderer:
         if isinstance(value, dict):
             extra_class = css_class(value.get("class", ""))
             sub = f'<span class="sub-elev">{esc(value["sub"])}</span>' if value.get("sub") else ""
-            tag = f'<span class="tag2">{esc(value["tag"])}</span>' if value.get("tag") else ""
+            tag = (f'<span class="tag2{" fc" if value["tag"] == "ECMWF" else ""}">{esc(value["tag"])}</span>'   # ECMWF だけの日は予報の確かさの黄色(2026-12-20)
+                   if value.get("tag") else "")
             text = value.get("text", "")
             numeric = value.get("score", text)
         else:

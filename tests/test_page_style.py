@@ -47,6 +47,13 @@ class TestColors(unittest.TestCase):
         self.assertNotIn("var(--warn)", caution)
         fc = next(line for line in self.css.splitlines() if line.startswith(".conf-pill.mid"))
         self.assertIn("#FFF4D6", fc)
+        self.assertIn("#FFF4D6", next(line for line in self.css.splitlines() if line.startswith("td .tag2.fc")))
+
+    def test_ecmwf_only_day_tag_is_yellow(self):
+        r = render_report.Renderer({"mode": "diagnosis", "title": "t", "blocks": [], "footer": "f"}, FIX, False)
+        cols = [{"key": "date", "label": "日付"}]
+        self.assertIn('<span class="tag2 fc">ECMWF</span>', r.cell(cols[0], {"text": "12/26", "tag": "ECMWF"}))
+        self.assertIn('<span class="tag2">MSM</span>', r.cell(cols[0], {"text": "12/26", "tag": "MSM"}))
 
 
 class TestOrderAndSource(unittest.TestCase):
@@ -62,11 +69,11 @@ class TestOrderAndSource(unittest.TestCase):
         picks = next(b for b in spec["blocks"] if b.get("id") == "picks")
         self.assertEqual(picks["content"][-1], {"type": "srcline", "text": "10月12日時点 ・ ヤマビヨリ(予報: Open-Meteo)"})
 
-    def test_explore_without_picks_keeps_alert_after_overview(self):
+    def test_explore_order_overview_regions_alert_then_synoptic(self):
         data = load(os.path.join(FIX, "explore.json"))
         spec = report_baseline.build_spec(data, {"overview": "総評", "alert": {"heading": "注意", "body": "注意の文"}})
-        k = kinds(spec["blocks"])
-        self.assertEqual(k.index("alert"), k.index("analysis") + 1)
+        ids = [b.get("id") or b["type"] for b in spec["blocks"]]
+        self.assertEqual(ids[:3], ["analysis", "regions", "alert"])    # 結論 → 山域サマリー(地図) → 注意。概況はそのあと
 
     def test_diagnosis_source_line_under_hero(self):
         data = load(os.path.join(FIX, "diagnosis.json"))
@@ -136,6 +143,7 @@ class TestOneFileAndWeight(unittest.TestCase):
             self.assertIn("実況天気図", page)
             self.assertNotIn("<figcaption>+48h予想天気図</figcaption>", page)
             self.assertIn("次の画像を省きました: +48h予想天気図", page)
+            self.assertIn("この画像を省きました: +48h予想天気図", page.split("<details>")[0])   # 省いた所にも見える注記
 
     def test_light_page_unchanged(self):
         with tempfile.TemporaryDirectory() as d:

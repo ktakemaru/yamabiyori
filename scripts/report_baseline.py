@@ -688,8 +688,19 @@ def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT,
     blocks = []
     if cm.get("overview"):
         blocks.append({"type": "analysis", "items": [{"tag": "総評", "text": cm["overview"]}]})
-    # 2026-12-20(ページの共通の決まり 5「結論 → 地図 → カード → 注意 → 出典」): 注意はおすすめの表(カード)のあと。
-    # 地図(--map)は山域サマリーのすぐ下のまま(既存のテストが決めている位置。報告書の決めてほしいこと)
+    # 2026-12-20(ページの共通の決まり 5「結論 → 地図 → カード → 注意 → 出典」): 山域サマリーと地図(--map)を総評のすぐ後へ
+    # (地図は山域サマリーのすぐ下のまま。表の日付を押すと地図の日が変わるため)、注意はおすすめの表(カード)のあと
+    cols, rows, n_used = region_table(days if not cm.get("dates") else sel, n_days or len(days))
+    blocks.append({"type": "section", "id": "regions", "title": "山域サマリー — どの山域がいつ安定しているか",
+                   "note": f"{len(rows)}の山域について、日ごとの平均スコア(全{data['pool_size']}座の集計)を平均の高い順に並べました。"
+                           "色は95点以上が緑、85〜94点が黄、それ未満が灰です。",
+                   "content": [{"type": "table", "min_width": 480, "columns": cols, "rows": rows}]})
+    if map_on:
+        shown = {d["date"] for d in sel}
+        for c in cols:                              # 表の日付を押すと、下の地図がその日に変わる(地図に出している日だけ)
+            if c["key"] in shown:
+                c["day"] = c["key"]
+        blocks.append(map_section(data, sel, cm, marks))
     src = src_line(data)
     if cm.get("picks"):
         blocks.append(pick_table_section(data, sel, cm["picks"], "picks", cm.get("picks_title") or "おすすめの山",
@@ -709,17 +720,6 @@ def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT,
     if fm:
         blocks.append(fm)
 
-    cols, rows, n_used = region_table(days if not cm.get("dates") else sel, n_days or len(days))
-    blocks.append({"type": "section", "id": "regions", "title": "山域サマリー — どの山域がいつ安定しているか",
-                   "note": f"{len(rows)}の山域について、日ごとの平均スコア(全{data['pool_size']}座の集計)を平均の高い順に並べました。"
-                           "色は95点以上が緑、85〜94点が黄、それ未満が灰です。",
-                   "content": [{"type": "table", "min_width": 480, "columns": cols, "rows": rows}]})
-    if map_on:
-        shown = {d["date"] for d in sel}
-        for c in cols:                              # 表の日付を押すと、下の地図がその日に変わる(地図に出している日だけ)
-            if c["key"] in shown:
-                c["day"] = c["key"]
-        blocks.append(map_section(data, sel, cm, marks))
 
     rank_cols = [
         {"key": "rank", "label": "#", "kind": "muted"}, {"key": "name", "label": "山", "kind": "strong"},

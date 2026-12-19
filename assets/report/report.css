@@ -84,7 +84,7 @@ h1{font-size:clamp(28px,5vw,44px); font-weight:700; margin-top:4px;}
 .badge{display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px; font-weight:700; line-height:1.5;}
 .badge.safe{background:var(--safe-soft); color:var(--safe);}
 .badge.caution{background:#FBEDE8; color:#B5452F; border:1px solid #EBC3B6;}   /* 危険信号の「注意」(低体温症など)も赤系(共通の決まり 3。黄色は予報の確かさだけ) */
-.badge.fc{background:#FFF4D6; color:#7A5A00; border:1px solid #EBD9A0;}          /* 予報の確かさ(何日先か・ECMWF だけ) */
+
 .badge.warning{background:var(--danger-soft); color:var(--danger);}
 .badge.none{color:var(--muted);}
 .badge.gold{background:color-mix(in srgb, var(--gold) 20%, var(--surface)); color:var(--gold);}
@@ -139,6 +139,7 @@ td.strong{font-weight:700;}
 td.nowrap{white-space:nowrap;}
 td.muted{color:var(--muted);}
 td .tag2{display:inline-block; font-size:10px; font-weight:700; color:var(--muted); background:var(--surface-2); border-radius:5px; padding:1px 5px; margin-left:6px;}
+td .tag2.fc{background:#FFF4D6; color:#7A5A00;}   /* ECMWF だけの日(予報の確かさ)は黄色系(共通の決まり 3。2026-12-20) */
 td .sub-elev{color:var(--muted); font-size:.82em; margin-left:5px; font-weight:400;}
 tr.grouprow td{font-size:12px; font-weight:700; color:var(--accent); padding-top:18px; background:transparent;}
 tr.grouprow:hover{background:transparent;}
