@@ -45,6 +45,12 @@ TAB_JS = """(function(){
 })();"""
 
 MODES = ("diagnosis", "plan", "explore")
+MAX_BYTES = 1_500_000      # 1 ファイルの上限(ページの共通の決まり。biyori-concierge docs/page-style.md。2026-12-20)
+MAX_DATA_URIS = 150        # data: URI の画像の上限(同じ)
+FOOTER_SUMMARY = "出典・データについて"     # 出典は折りたたむ(共通の決まり 5)
+# 重さの上限を超えたときに外す画像の順(キャプションに含む語。先に書いたものから外す)。実況天気図は最後まで残す
+DROP_ORDER = ("+48h", "+24h", "ひまわり")
+DROP_NOTE = "ページの重さの上限(1.5MB)のため、次の画像を省きました: {caps}。"
 LEVELS = ("safe", "caution", "warning")
 
 
@@ -304,8 +310,9 @@ def viewer_state_text(page):
 
 
 class Renderer:
-    def __init__(self, spec, base_dir, embed_images, panorama=None):
+    def __init__(self, spec, base_dir, embed_images, panorama=None, drop=()):
         self.spec = spec
+        self.drop = tuple(drop)      # 重さの上限のために外す画像のキャプション(2026-12-20)
         # load_panorama() の返り値(1枚だけ)。None なら節を作らない(従来と同じ出力)
         self.panorama = panorama
         self.base_dir = Path(base_dir)
@@ -406,12 +413,19 @@ class Renderer:
     def block_note(self, b):
         return f'<div class="ref-note">{rich(b.get("text", ""))}</div>'
 
+    def block_srcline(self, b):
+        """カードの下の「○月○日時点 ・ 発信元」(ページの共通の決まり 4。2026-12-20)。"""
+        return f'<p class="srcline">{esc(b.get("text", ""))}</p>'
+
     def block_summary(self, b):
         return f'<p class="summary">{rich(b.get("text", ""))}</p>'
 
     def block_images(self, b):
         out = ['<div class="synoptic-grid">']
-        for im in b.get("items", []):
+        items = [im for im in b.get("items", []) if im.get("cap", "") not in self.drop]
+        if not items and b.get("items"):
+            return ""
+        for im in items:
             out.append(
                 f'<div class="imgcard"><img src="{self.img_src(im["src"])}" alt="{esc(im.get("alt", ""))}">'
                 f'<div class="cap">{esc(im.get("cap", ""))}</div></div>'
@@ -608,6 +622,10 @@ class Renderer:
         else:
             body = self.render_blocks(blocks)
         footer = "".join(f"<p>{rich(p)}</p>" for p in (s["footer"] if isinstance(s.get("footer"), list) else [s.get("footer", "")]) if p)
+        if self.drop:
+            footer = f"<p>{esc(DROP_NOTE.format(caps='・'.join(self.drop)))}</p>" + footer
+        if footer:     # 出典は折りたたむ(ページの共通の決まり 5。2026-12-20)
+            footer = f"<details><summary>{FOOTER_SUMMARY}</summary>{footer}</details>"
         script = f"<script>{TAB_JS}</script>" if self.has_tabs else ""
         return (
             f'<!doctype html><html lang="ja" data-mode="{mode}"><head><meta charset="utf-8">'
@@ -615,6 +633,36 @@ class Renderer:
             f"<title>{esc(s['title'])}</title>{FONT_LINKS}<style>\n{css}\n</style></head>"
             f'<body><div class="wrap">{header}{body}<footer>{footer}</footer></div>{script}</body></html>'
         )
+
+
+def weight(page):
+    """→ (UTF-8 のバイト数, data: URI の数)。"""
+    return len(page.encode("utf-8")), len(re.findall(r'(?:src|href)="data:', page))
+
+
+def image_caps(spec):
+    return [im.get("cap", "") for b in walk(spec.get("blocks")) if b.get("type") == "images" for im in b.get("items", [])]
+
+
+def fit_weight(r, page, spec, base_dir, embed, panorama):
+    """重さの上限(1,500,000 バイト・data: URI 150 個)を超えたら、DROP_ORDER の順に画像を外して作り直す(外したことはページの出典の欄に書く)。
+    外せる画像が無くなっても超えるときは、そのまま返して警告を出す。埋め込まないときは何もしない。"""
+    if not embed:
+        return r, page
+    caps = image_caps(spec)
+    order = [c for key in DROP_ORDER for c in caps if key in c]
+    drop = []
+    while True:
+        size, uris = weight(page)
+        if size <= MAX_BYTES and uris <= MAX_DATA_URIS:
+            return r, page
+        nxt = next((c for c in order if c not in drop), None)
+        if nxt is None:
+            r.warnings.append(f"ページの重さが上限を超えています({size:,} バイト・data: URI {uris} 個。上限 {MAX_BYTES:,} バイト・{MAX_DATA_URIS} 個)")
+            return r, page
+        drop.append(nxt)
+        r = Renderer(spec, base_dir, embed, panorama, drop=drop)
+        page = r.render()
 
 
 def _load_json(path):
@@ -638,7 +686,8 @@ def main(argv=None):
     ap.add_argument("--map", action="store_true",
                     help="--data(探索)で、山域サマリーのすぐ下に「登山レーダー」(行ける山の地図)を足す(既定は足さない。数値データに山の座標 mountains が要る)")
     ap.add_argument("--out", required=True, help="出力する HTML のパス")
-    ap.add_argument("--embed-images", action="store_true", help="画像を base64 で埋め込み、HTML 1ファイルで完結させる")
+    ap.add_argument("--embed-images", action="store_true", help="画像を base64 で埋め込み、HTML 1ファイルで完結させる(2026-12-20 から既定。付けても同じ)")
+    ap.add_argument("--link-images", action="store_true", help="画像を埋め込まず、相対パスで出す(今までの既定の出し方)")
     ap.add_argument("--base-dir", help="画像の相対パスの基準(既定: JSON のあるフォルダ)")
     ap.add_argument("--panorama-html", metavar="HTML",
                     help="山頂の展望図(mountain_weather_detail.py --panorama の HTML)。渡したときだけ、総評のあとに展望の節を足す。"
@@ -664,8 +713,10 @@ def main(argv=None):
             panorama = load_panorama(args.panorama_viewpoint_html, "viewpoint")
         elif args.panorama_html:
             panorama = load_panorama(args.panorama_html, "summit")
-        r = Renderer(spec, args.base_dir or src_path.parent, args.embed_images, panorama)
+        embed = not args.link_images          # 既定は data: URI で 1 ファイル(ページの共通の決まり 6。2026-12-20)
+        r = Renderer(spec, args.base_dir or src_path.parent, embed, panorama)
         page = r.render()
+        r, page = fit_weight(r, page, spec, args.base_dir or src_path.parent, embed, panorama)
     except (SpecError, KeyError, ValueError, OSError, json.JSONDecodeError) as e:
         print(f"エラー: {type(e).__name__}: {e}", file=sys.stderr)
         return 2

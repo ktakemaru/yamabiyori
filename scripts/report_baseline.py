@@ -166,6 +166,15 @@ def footer(data, attributions, has_analysis, extra, kind, msm_only=False):
     return p
 
 
+SRC_LINE = "{m}月{d}日時点 ・ ヤマビヨリ(予報: Open-Meteo)"     # カードの下の 1 行(ページの共通の決まり 4。2026-12-20)
+
+
+def src_line(data):
+    """カード(おすすめの表・診断の結論)の下の「○月○日時点 ・ 発信元」。日付は数値データの generated。読めなければ None。"""
+    m = re.match(r"^\d{4}-(\d\d)-(\d\d)", str(data.get("generated") or ""))
+    return {"type": "srcline", "text": SRC_LINE.format(m=int(m.group(1)), d=int(m.group(2)))} if m else None
+
+
 # ----------------------------------------------------------------------------- 診断モード
 def auto_summary_diagnosis(days):
     """数値だけから言える事実を並べた要約(気象の解釈は書かない)。"""
@@ -274,7 +283,7 @@ def diagnosis_spec(data, cm, syn):
                       "h": f"雨天割合{d['cells']['wet'].split('(')[0]}%・" + hazard_text(d)}
                      for d in next_days],
         }
-    blocks = [hero, {"type": "summary", "text": auto_summary_diagnosis(days)}]
+    blocks = [hero] + [b for b in [src_line(data)] if b] + [{"type": "summary", "text": auto_summary_diagnosis(days)}]   # 結論の下に「時点 ・ 発信元」(2026-12-20)
     if sun:
         blocks.append({"type": "note", "text": data["sun_times"]["note"]})
     if cm.get("overview"):
@@ -679,14 +688,21 @@ def explore_spec(data, cm, syn, n_days=7, top=15, layout=RANKING_LAYOUT_DEFAULT,
     blocks = []
     if cm.get("overview"):
         blocks.append({"type": "analysis", "items": [{"tag": "総評", "text": cm["overview"]}]})
-    if cm.get("alert"):
-        blocks.append({"type": "alert", **cm["alert"]})
+    # 2026-12-20(ページの共通の決まり 5「結論 → 地図 → カード → 注意 → 出典」): 注意はおすすめの表(カード)のあと。
+    # 地図(--map)は山域サマリーのすぐ下のまま(既存のテストが決めている位置。報告書の決めてほしいこと)
+    src = src_line(data)
     if cm.get("picks"):
         blocks.append(pick_table_section(data, sel, cm["picks"], "picks", cm.get("picks_title") or "おすすめの山",
                                          "指定した山の日ごとの数値です(探索の結果そのまま)。危険信号はスコアとは別枠なので、あわせて確認してください。"))
+        if src:
+            blocks[-1]["content"].append(src)
     if cm.get("avoid"):
         blocks.append(pick_table_section(data, sel, cm["avoid"], "avoid", cm.get("avoid_title") or "避けたほうがよい山(参考)",
                                          "目的に合わないと判断した山の数値です。スコアが高くても、危険信号や体感温度で外しています。"))
+        if src:
+            blocks[-1]["content"].append(src)
+    if cm.get("alert"):
+        blocks.append({"type": "alert", **cm["alert"]})
     blocks.append(synoptic_section(cm, now_images, failed_text, syn is not None, "概況",
                                    "気象庁 実況天気図・ひまわり画像(出典:気象庁ホームページ)"))
     fm = forecast_maps_section(cm, fc_images)
