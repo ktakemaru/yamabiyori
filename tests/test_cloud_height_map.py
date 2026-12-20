@@ -106,7 +106,7 @@ class TestPeakMarks(unittest.TestCase):
         for n in (1, 2, 3):
             svg = report_map.peaks_svg(n)
             self.assertEqual(svg.count(report_map.PEAK), n)
-            self.assertIn('fill="#3B6D11"', svg)
+            self.assertIn('fill="#3B6D4A"', svg)   # 山マークは山の色(2026-12-20 本人の決定で #3B6D11 から。陸地の緑は変えない)
             self.assertIn('<circle r="12" fill="#FFFFFF"', svg)
 
     def test_sizes(self):
