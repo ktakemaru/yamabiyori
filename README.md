@@ -2,7 +2,7 @@
 
 ![ヤマビヨリ](assets/yamabiyori_banner.png)
 
-[![version](https://img.shields.io/badge/version-1.12.0-2c7fb8)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.13.0-2c7fb8)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](requirements.txt)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-codeとの連携)
@@ -495,6 +495,7 @@ claude --plugin-dir .
 
 詳細は [CHANGELOG.md](CHANGELOG.md)。
 
+- **v1.13.0 (2026-12-21)** — 武甲山(m077)を足して 77 座にした。診断モードの `--json-out` に山の簡単な説明の材料 `mountain_intro` を足し、山を名指しした答えの最初に 2〜3 行の説明を書くようにした。診断モードのスコア表の注記を、表に出す日のモデル(MSM・混在・ECMWF だけ)に合わせて書き分ける。レポートをビヨリシリーズ共通のページの決まりに合わせ、画像は既定で 1 ファイルに埋め込む(`--link-images` で相対パス)。スコア・順位・危険信号の判定は変更なし。
 - **v1.12.0 (2026-12-12)** — 探索モードのレポートに「登山レーダー」(行ける山の地図。`scripts/render_report.py --map`)を足した。`--cloud-grid` で地図の全面の雲を取り、見る高さ(500〜3000 m)ごとに「雲の中・頭の上・足もと(雲海)・雲なし」を塗り分ける。点数とは別に頭の上の雲(`sky_above`)を見せ、富士山が地形の上で見える山だけで探す `--fuji-view` を足した。展望図の呼び名を「天気入り360°パノラマ」にし、答えに予報の取得の時刻を書く決まりにした。1日の上限で止まったときは、日本時間の9時ごろを過ぎてから試すよう案内する。`--json-out` には `mountains`・`cloud_grid`・`sky_above`・`oldest_fetched_at`・山ごとの `fuji_view` を足した(今ある項目は変更なし)。スコア・順位・危険信号の判定は変更なし。
 - **v1.11.2 (2026-12-02)** — v1.11.1 のタグが版の文字列を上げる前の commit に付いたため、同じ中身を 1.11.2 として出し直した。強風の危険信号のもとになる風のピークの表示を「行動時間帯のピーク」の語にそろえ、稜線帯の古い説明を今の定数に合わせた。README のスコアの節に、風は総合スコアに入らないが同点のときの並びには稜線風速を使う、と書いた。76 座から富士山が地形の上で見えるかを手元の標高タイルで調べた実験を足した(本体には入れていない)。スコア・危険信号の判定・予報の数字・`--json-out` の項目は変更なし。
 - **v1.11.0 (2026-11-29)** — 診断モードに日の出・日没の時刻を足した(画面・`--json-out` の `sun_times`・HTMLレポート)。展望図の日付を `--panorama-date` で指定できるようにし、展望地の図を作らなかったときは理由を1行出すようにした。おすすめの候補の確信度・降水確率をまとめて読む `scripts/candidate_check.py` を足した。乗り物のある山の表示を「ケーブルカー・ロープウェイ等あり」にした。長い作業は時間の目安を伝えて許可を待たずに実行する決まりにし、所要時間の目安を直した。スコア・危険信号の判定・予報の数字は変更なし。
