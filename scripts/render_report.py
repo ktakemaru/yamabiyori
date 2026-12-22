@@ -53,6 +53,12 @@ DROP_ORDER = ("+48h", "+24h", "ひまわり")   # 外しても解説の文は残
 DROP_NOTE = "ページの重さの上限(1.5MB)のため、次の画像を省きました: {caps}。"
 DROP_PLACE_NOTE = "※ ページの重さの上限(1.5MB)のため、この画像を省きました: {caps}。この節の解説の文はそのまま残しています。"
 LEVELS = ("safe", "caution", "warning")
+# 山の代表写真(--photo。2026-12-23)。写真のために、ほかの画像を省くことはしない(fit_weight)
+DROP_PHOTO_NOTE = "※ ページの重さの上限(1.5MB)のため、山の写真を省きました。"
+PHOTO_CSS = (".mtphotos{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.mtphoto{margin:0;width:100%;max-width:360px}"
+             ".mtphotos.row .mtphoto{flex:1 1 200px;max-width:260px}.mtphoto img{display:block;width:100%;height:auto;border-radius:10px}"
+             ".mtphoto figcaption{font-size:12.5px;line-height:1.6;margin-top:6px;overflow-wrap:anywhere}.mtphoto small,.mtphotos-note{color:var(--muted);font-size:12px}"
+             ".mtphotos-note{margin:6px 0 0}@media (max-width:640px){.mtphoto{max-width:280px}.mtphotos.row .mtphoto{flex-basis:140px}}")
 
 
 class SpecError(ValueError):
@@ -311,8 +317,9 @@ def viewer_state_text(page):
 
 
 class Renderer:
-    def __init__(self, spec, base_dir, embed_images, panorama=None, drop=()):
+    def __init__(self, spec, base_dir, embed_images, panorama=None, drop=(), drop_photo=False):
         self.spec = spec
+        self.drop_photo = drop_photo      # 重さの上限のために山の写真を省く(2026-12-23)
         self.drop = tuple(drop)      # 重さの上限のために外す画像のキャプション(2026-12-20)
         # load_panorama() の返り値(1枚だけ)。None なら節を作らない(従来と同じ出力)
         self.panorama = panorama
@@ -435,6 +442,23 @@ class Renderer:
             )
         out.append("</div>")
         return "".join(out) + note
+
+    def block_photos(self, b):
+        """山の代表写真(--photo。scripts/report_photo.py が足す)。写真のそばに、注記と作者・ライセンスを出す。"""
+        import report_photo
+        if self.drop_photo:
+            return f'<div class="ref-note">{esc(DROP_PHOTO_NOTE)}</div>'
+        out = [f'<style>{PHOTO_CSS}</style><div class="mtphotos {css_class(b.get("layout", "single"), ("single", "row"))}">']
+        for p in b.get("items", []):
+            taken = f'・{esc(p["taken"])}撮影' if p.get("taken") else ""
+            lic = (f'<a href="{esc(p["license_url"])}" target="_blank" rel="noreferrer">{esc(p["license_ja"])}</a>'
+                   if p.get("license_url") else esc(p["license_ja"]))
+            out.append(
+                f'<figure class="mtphoto"><img src="{self.img_src(p["path"])}" alt="{esc(p["caption"])}の写真">'
+                f'<figcaption>{esc(p["caption"])}{taken}<br><small>写真: {esc(p["author"])} / {lic} / '
+                f'<a href="{esc(p["source"])}" target="_blank" rel="noreferrer">元の写真</a>({esc(report_photo.CHANGED)})</small></figcaption></figure>'
+            )
+        return "".join(out) + f'</div><p class="mtphotos-note">{esc(report_photo.NOTE)}</p>'
 
     def block_map(self, b):
         return (
@@ -650,22 +674,40 @@ def image_caps(spec):
 
 def fit_weight(r, page, spec, base_dir, embed, panorama):
     """重さの上限(1,500,000 バイト・data: URI 150 個)を超えたら、DROP_ORDER の順に画像を外して作り直す(外したことはページの出典の欄に書く)。
-    外せる画像が無くなっても超えるときは、そのまま返して警告を出す。埋め込まないときは何もしない。"""
+    外せる画像が無くなっても超えるときは、そのまま返して警告を出す。埋め込まないときは何もしない。
+    山の代表写真(--photo)があるときは、写真が無いときと同じ画像だけを外し、そのうえで写真も入るなら入れる
+    (写真のために天気図を余分に外さない。2026-12-23)。"""
     if not embed:
         return r, page
     caps = image_caps(spec)
     order = [c for key in DROP_ORDER for c in caps if key in c]
     drop = []
+    has_photo = any(b.get("type") == "photos" for b in walk(spec.get("blocks")))
+
+    def fits(p):
+        size, uris = weight(p)
+        return size <= MAX_BYTES and uris <= MAX_DATA_URIS
+
+    def finish(r, page):       # 外す画像が決まったあとで、写真を戻しても入るなら戻す
+        if not has_photo:
+            return r, page
+        r2 = Renderer(spec, base_dir, embed, panorama, drop=drop)
+        page2 = r2.render()
+        return (r2, page2) if fits(page2) else (r, page)
+
+    if has_photo and not fits(page):
+        r = Renderer(spec, base_dir, embed, panorama, drop_photo=True)
+        page = r.render()
     while True:
         size, uris = weight(page)
         if size <= MAX_BYTES and uris <= MAX_DATA_URIS:
-            return r, page
+            return finish(r, page) if r.drop_photo else (r, page)
         nxt = next((c for c in order if c not in drop), None)
         if nxt is None:
             r.warnings.append(f"ページの重さが上限を超えています({size:,} バイト・data: URI {uris} 個。上限 {MAX_BYTES:,} バイト・{MAX_DATA_URIS} 個)")
             return r, page
         drop.append(nxt)
-        r = Renderer(spec, base_dir, embed, panorama, drop=drop)
+        r = Renderer(spec, base_dir, embed, panorama, drop=drop, drop_photo=has_photo)
         page = r.render()
 
 
@@ -689,6 +731,8 @@ def main(argv=None):
                     help=f"--ranking-layout split で「見送る山」に出す座数(既定{SKIP_TOP_DEFAULT}、0=全件)")
     ap.add_argument("--map", action="store_true",
                     help="--data(探索)で、山域サマリーのすぐ下に「登山レーダー」(行ける山の地図)を足す(既定は足さない。数値データに山の座標 mountains が要る)")
+    ap.add_argument("--photo", action="store_true",
+                    help="--data で、山の代表写真(photos/)を足す(既定は足さない)。診断は1枚、探索は上位3座。写真の無い山では何も足さない")
     ap.add_argument("--out", required=True, help="出力する HTML のパス")
     ap.add_argument("--embed-images", action="store_true", help="画像を base64 で埋め込み、HTML 1ファイルで完結させる(2026-12-20 から既定。付けても同じ)")
     ap.add_argument("--link-images", action="store_true", help="画像を埋め込まず、相対パスで出す(今までの既定の出し方)")
@@ -710,6 +754,10 @@ def main(argv=None):
                               synoptic=_load_json(args.synoptic) if args.synoptic else None,
                               n_days=args.days or 999, top=args.top or 9999,
                               layout=args.ranking_layout, skip_top=args.skip_top, map_on=args.map)
+            if args.photo:
+                import report_photo
+                report_photo.add_photos(spec, _load_json(args.data), _load_json(args.commentary) if args.commentary else None,
+                                        n_days=args.days or 999)
         else:
             spec = _load_json(args.spec)
         panorama = None  # 載せるのは1枚だけ。展望地の図があればそれを、無ければ山頂の図を
