@@ -88,7 +88,7 @@ def summits_path(dict_dir=None):
 
 
 def load_summits(dict_dir=None):
-    """リポジトリに入れた山頂の点(日本百名山と 76 座に当たる点だけ。tools/build_panorama_summits.py が作る)を、
+    """リポジトリに入れた山頂の点(日本百名山と登録の山に当たる点だけ。tools/build_panorama_summits.py が作る)を、
     load_gsi と同じ形の材料で返す。返り値: (材料, {連番の id: 呼び名})。ファイルが無ければ ([], {})。"""
     path = summits_path(dict_dir)
     if not os.path.exists(path):
@@ -109,7 +109,7 @@ def load_summits(dict_dir=None):
 def load_materials():
     """返り値: (材料, {gsi_file, n_gsi, pairs, summits_only, summit_display})。
     1003 山の表が手元にあれば表の全部を材料にする(そのほかの山の名前も出る)。
-    無ければ、リポジトリの山頂の点(summits.json。百名山と 76 座だけ)と MOUNTAINS を材料にする。"""
+    無ければ、リポジトリの山頂の点(summits.json。百名山と登録の山だけ)と MOUNTAINS を材料にする。"""
     summit_display = {}
     try:
         gsi, gsi_file = load_gsi()
@@ -211,7 +211,7 @@ class PeakDictionary:
 
     def attach(self, materials: list) -> dict:
         """材料(1003 山 + MOUNTAINS だけの山)に印を付ける。返り値: 材料の id → 印。
-        材料に無い百名山・76 座(対応が付かないもの)は missing に入れる。"""
+        材料に無い百名山・登録の山(対応が付かないもの)は missing に入れる。"""
         top = {}
         for m in materials:
             if m["src"] != "gsi1003":
@@ -277,7 +277,7 @@ def dedupe_labels(labels: list) -> list:
         n_best = sum(1 for i in ids if TIER_RANK.get(out[i]["tier"], 9) == best)
         for i in ids:
             x = out[i]
-            alt = x.get("alt_name")       # 76 座は MOUNTAINS の name(例: 黒岳(御坂山地))
+            alt = x.get("alt_name")       # 登録の山は MOUNTAINS の name(例: 黒岳(御坂山地))
             own = x.get("own_name")
             if alt and alt != name:
                 x["display"] = alt
@@ -301,7 +301,7 @@ def shares_bigram(a: str, b: str) -> bool:
     return bool(ga & gb)
 
 def hyakumeizan_label(hy_name: str, material_name: str, same_name_count: int):
-    """76 座でない百名山の呼び名と、その理由。返り値 (呼び名, 理由)。"""
+    """登録の山でない百名山の呼び名と、その理由。返り値 (呼び名, 理由)。"""
     stripped = strip_decor(material_name)
     if stripped == hy_name:
         return hy_name, "同じ"
@@ -350,7 +350,7 @@ def apply(marks: dict, materials: list, dictionary: PeakDictionary) -> tuple:
 DISPLAY_OVERRIDE_M76 = {"m055": "御嶽山"}
 
 def apply_overrides(marks: dict) -> tuple:
-    """段階2.5 の印(stage25_names.apply の返り値)のうち、76 座の図に出す名前を表で直した写しと、変えた一覧。"""
+    """段階2.5 の印(stage25_names.apply の返り値)のうち、登録の山の図に出す名前を表で直した写しと、変えた一覧。"""
     out, changed = {}, []
     for mid, mk in marks.items():
         mk2 = dict(mk)

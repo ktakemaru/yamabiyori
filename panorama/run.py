@@ -2,7 +2,7 @@
 
 流れ(指示書 9・10 章):
 1. 山名の材料: 「日本の主な山岳標高」(1003 山)の表が config.gsi_dir() にあれば使う(そのほかの山の名前も出る)。
-   無ければ、リポジトリの山頂の点 panorama/data/summits.json(日本百名山と 76 座に当たる点だけ)と MOUNTAINS
+   無ければ、リポジトリの山頂の点 panorama/data/summits.json(日本百名山と登録の山に当たる点だけ)と MOUNTAINS
    (図に「名前は日本百名山とヤマビヨリの 77 座です」と書く)。表は自分では取りに行かない。
    表に当たる点の無い 76 座(11 座)は MOUNTAINS の座標を山頂の点にし、その山が視点の図に「山頂の点は目安です」と書く。
 2. 視点: 山頂の点(1003 山の点、無ければ MOUNTAINS の座標)。OSM の展望地(山頂から 300m 以内・山頂より 50m を超えて
@@ -54,7 +54,7 @@ class PanoramaUnavailable(Exception):
 
 
 class NotSupported(PanoramaUnavailable):
-    """76 座に無い山。"""
+    """登録(MOUNTAINS)に無い山。"""
 
 
 def log_print(*a):
@@ -375,7 +375,7 @@ def default_out_path(mtn_id, kind="summit", day=None):
 
 def make_panorama(mtn, day=None, out_path=None, main_days=None, allow_fetch=True, max_calls=None, log=log_print):
     """1 座の展望図(山頂、展望地があれば展望地も)を作る。day を省くと翌日(<ID>.html)、渡すとその日(<ID>_<日付>.html)。返り値: {"files": [パス], "stats": {...}, "notes": [文]}。
-    76 座に無い山は NotSupported。作れないときは PanoramaUnavailable(理由)。"""
+    登録に無い山は NotSupported。作れないときは PanoramaUnavailable(理由)。"""
     t_all = time.time()
     if not any(m["id"] == mtn.get("id") for m in core.MOUNTAINS):
         raise NotSupported("展望図は 77 座だけです")

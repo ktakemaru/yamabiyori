@@ -814,7 +814,7 @@ def figure_parts(v, ctx):
     return {"v": v, "viewer": viewer, "rows": rows, "sky": sky, "peaks": peaks, "res": res}
 
 def peak_point(row, materials_by_id):
-    """名前を出す山(赤・青)の予報の地点。76 座は MOUNTAINS の座標と標高、それ以外の百名山は 1003 山の点と標高。"""
+    """名前を出す山(赤・青)の予報の地点。登録の山は MOUNTAINS の座標と標高、それ以外の百名山は 1003 山の点と標高。"""
     if row.get("m76_ids"):
         m = core.mountain_by_id(row["m76_ids"][0])
         return {"lat": m["lat"], "lon": m["lon"], "elev_m": float(m["elevation_m"]), "source": "MOUNTAINS"}

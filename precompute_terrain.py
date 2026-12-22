@@ -1,4 +1,4 @@
-"""76座の地形プロファイルを一度だけ計算して terrain_profiles.json に書く。
+"""登録の全山(MOUNTAINS)の地形プロファイルを一度だけ計算して terrain_profiles.json に書く。
 Usage: python precompute_terrain.py [--force] [山名 ...]
   --force  : 既存のプロファイルがあっても計算し直す
   山名     : 指定した山だけ計算(省略時は MOUNTAINS 全部)

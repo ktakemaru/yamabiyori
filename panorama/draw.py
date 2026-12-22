@@ -546,7 +546,7 @@ def legend(start_pct):
 
 # ---- 元: experiments/panorama/stage39_layout.py ----
 
-FS_SCREEN = (13.0, 11.5, 10.5)      # 百名山・76 座・そのほか(画面上の px。仮)
+FS_SCREEN = (13.0, 11.5, 10.5)      # 百名山・登録の山・そのほか(画面上の px。仮)
 
 PAD_SCREEN = 7.0                    # 名前の左右の空き(仮)
 
@@ -556,7 +556,7 @@ SIDE_OFF_SCREEN = 5.0               # 名前を点の左右に振るときの、
 
 BASE_ROWS = 4
 
-EXTRA_ROWS = 6                      # 百名山・76 座が置けないとき、まずここまで段を増やす(仮)
+EXTRA_ROWS = 6                      # 百名山・登録の山が置けないとき、まずここまで段を増やす(仮)
 
 MAX_ROWS = 8                        # 段の上限(横向きの画面は LAND_MAX_ROWS)。これでも置けなければ名前どうしの重なりがいちばん短い所(仮)
 
@@ -608,7 +608,7 @@ WIDE_FS = (16.0, 13.0, 11.0)        # 広い画面(幅 WIDE_MIN_PX 以上)の名
 WIDE_ROW_H = 24.0                   # 広い画面の名前の段の高さ(px。前からの図と同じ)
 
 def name_order(items):
-    """名前を置く順番(2026-11-20 の決定): 百名山 → 76 座 → そのほか。同じ格の中では視点に近い山を先に、
+    """名前を置く順番(2026-11-20 の決定): 百名山 → 登録の山 → そのほか。同じ格の中では視点に近い山を先に、
     距離が同じなら標高の高い山を先に。富士山は、富士山が見える図では必ず名前を出すので、いちばん先に置く。"""
     def key(i):
         it = items[i]
@@ -621,7 +621,7 @@ def layout_names(items, deg, width_px: float = 0.0, px_per_deg: float = 24.0, ma
     """items: [{"x": 図の x(SVG 単位), "tier": 0/1/2, "texts": [全部の時刻の文字], "dist_km", "ele_m", "label"}]。
     返り値: {"rows": [段(0 が下)or -1(名前を出さない)], "anc": [置き方], "n_rows": 使った段の数, "k": 縮尺}。
     「広く」「標準」(STRICT_ZOOMS): 名前どうしが重ならず、名前と引き出し線が重ならない所にだけ置く。置けない山は点だけ。
-    「拡大」: 見えている百名山と 76 座は全部出す(段を増やして重なりを減らす。それでも置けなければ重なりがいちばん短い所)。
+    「拡大」: 見えている百名山と登録の山は全部出す(段を増やして重なりを減らす。それでも置けなければ重なりがいちばん短い所)。
     そのほかの山は、どの縮尺でも置ける分だけ(「広く」では出さない)。
     deg=None は広い画面(幅 WIDE_MIN_PX 以上。k と fonts を渡す): 「標準」と同じ決まり(置ける分だけ。置けない山は点だけ)。"""
     if k is None:
@@ -701,7 +701,7 @@ def layout_names(items, deg, width_px: float = 0.0, px_per_deg: float = 24.0, ma
 
 def layout_wide(items):
     """広い画面の名前の置き方(図は縮めずに 1 単位 = 1px で出す)。返り値は layout_names と同じ形。
-    百名山 → 76 座 → そのほかの順に、名前どうし・名前と引き出し線が重ならない所にだけ置く。置けない山は点だけ。"""
+    百名山 → 登録の山 → そのほかの順に、名前どうし・名前と引き出し線が重ならない所にだけ置く。置けない山は点だけ。"""
     return layout_names(items, None, k=1.0, fonts=WIDE_FS)
 
 def layout_reference(items, deg: float, width_px: float, px_per_deg: float = 24.0):
@@ -775,7 +775,7 @@ def count_conflicts(items, lay, ascii_ratio=0.6, cjk_ratio=1.02):
     return {"name_name": nn, "name_lead": nl}
 
 def missing_required(items, lay):
-    """百名山・76 座で名前を出していない数(0 であること)。"""
+    """百名山・登録の山で名前を出していない数(0 であること)。"""
     return sum(1 for i, it in enumerate(items) if it["tier"] < 2 and lay["rows"][i] < 0)
 
 FUJI = "富士山"
