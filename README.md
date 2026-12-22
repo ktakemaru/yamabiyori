@@ -13,14 +13,10 @@ Open-Meteoの無料APIだけで動き、気象庁MSM(5km格子・3日先まで)�
 
 > 一般の天気予報が「甲府市は晴れ」と言う日でも、北岳の稜線は湿った南西風でガスに巻かれていることがある。ヤマビヨリはその差を、気圧面データと山岳気象の基本則(逆転層の蓋・強制上昇・地形の風上風下)で読む。
 
-> **v1.10.0 (2026-11-20) のお知らせ**
-> - **天気入り360°パノラマ**: 診断モードに `--panorama` を付けると、山頂から見える山と翌日(`--panorama-date` で別の日)の雲を重ねた図(HTML)ができます
->   ([天気入り360°パノラマ](#panorama))。76座だけ。
-> - **山の ID**: 76座に変わらない ID(`m001`〜)を付けました。`--mountain m012` のように ID でも選べ、`--json-out` に `id` が入ります。
-> - **14座の座標を直したので、その14座は点数が変わることがあります。** 唐松岳・金峰山・瑞牆山・榛名山・霧ヶ峰・塔ノ岳・赤城山・雲取山・
->   常念岳・安達太良山・男体山・木曽駒ヶ岳・妙高山・八ヶ岳(赤岳)の座標を、国土地理院の山頂の点に直しました。予報を取る地点が変わるため、
->   同じ日でも v1.9.2 と点数が変わることがあります(例: 雲取山は3日間の点数が4〜5点上がり、安達太良山のある1日は0.0→28.6)。
->   ほかの62座の点数と、スコアの計算は変わりません。
+> **v1.13.0 (2026-12-21) のお知らせ**
+> - **77座になりました**: 武甲山(`m077`)を足しました。今ある76座の ID(`m001`〜`m076`)と点数は変わりません。
+> - **山の簡単な説明**: 診断モードで山を名指しすると、答えの最初に稜線の向き・大きく落ち込む側などの説明が 2〜3 行付きます。
+> - **登山レーダー**(v1.12.0 から): 探索モードのレポートに、行ける山を日ごとに置いた地図を足せます([登山レーダー](#radar))。
 >
 > 詳細は [CHANGELOG](CHANGELOG.md)。
 
@@ -28,6 +24,7 @@ Open-Meteoの無料APIだけで動き、気象庁MSM(5km格子・3日先まで)�
 
 - [ヤマビヨリの特徴](#ヤマビヨリの特徴)
 - [3つのモード](#3つのモード)
+  - [登山レーダー(`--map`)](#radar)
   - [天気入り360°パノラマ(`--panorama`)](#panorama)
 - [スコアの仕組み](#スコアの仕組み)
 - [データソース](#データソース)
@@ -124,6 +121,15 @@ Open-Meteoの降水確率は山では当たりにくい。そこでMSM範囲内�
 晴れの日はほぼ全山が同点になるので、同点が2座以上ある日は表の上に「※ 98.6点が 71 座あります。…」の1行が出る(`--json-out` では日ごとの `tie_note`)。
 
 「雲量%(較正/生)」は左が採点に使う較正後の実効雲量、右が予報そのままの山頂雲量(v1.5.0〜)。雨天割合セルの `M` はMSM降水量で判定した時間帯、`湿n` は湿潤層/強制上昇ルールだけで雨天になった時間数、`確n` はMSM範囲外でECMWF確率の期待値で数えた時間数。**何を根拠に雨天と判定したかが表の中で追える**ようにしてある。
+
+<a id="radar"></a>
+
+#### 登山レーダー(`--map`)
+
+探索モードのレポートに、行ける山・見送る山・基準未満の山を日ごとに置いた地図を足せる(v1.12.0 から)。`--cloud-grid` つきで探索すると、地図の全面に雲が付き、
+「見る高さ」(500〜3000m)ごとに、雲の中・頭の上・足もと(雲海)が分かる。エージェントがレポートを作るときは `--cloud-grid` を付けるのが基本。コマンドは「[使い方](#使い方)」、説明は [docs/report-map.md](docs/report-map.md)。
+
+富士山が見える山だけで探すには `--fuji-view` を付ける(地形の上で山頂から見える山だけ。樹林・その日の雲と視程は見ていない)。
 
 ### 診断モード — 「燕岳、この2週間どうか?」
 
@@ -430,6 +436,10 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --map
 # 地図の雲: 探索は --cloud-grid つきで実行するのが基本(2026-12-11。山の予報のあとに雲の格子を取る。通信が増える。「見る高さ」のつまみで、その高さの雲の中・頭の上・足もとが出る)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --json-out out/explore.json --cloud-grid
+# 富士山が地形の上で見える山だけで探索する(樹林・その日の雲と視程は見ていない)
+./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --fuji-view
+# レポートに山の代表写真を足す(既定は足さない。診断は1枚、探索は上位3座。今の様子の写真ではない。v1.13.0 のあとに main に入った機能)
+./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/fuji.json --out out/fuji.html --photo
 # 頭の上の雲(山頂は雲の外だが、空は曇りがちの日)は、引数なしで --json-out の sky_above に入り、レポートのランキングの行の下と、地図のマークを押した文に 1 行出る(点数・順位は変えない)
 # 探索モードのレポートのランキングは、既定で1つの表(「行ける山」と「見送る山」(危険信号が警戒以上)の2つの表に分けるには --ranking-layout split)
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/explore.json --out out/explore.html --ranking-layout split
@@ -484,6 +494,8 @@ claude --plugin-dir .
 | `sky_above.py` | 頭の上の雲(山頂より上の雲。6〜15 時の時間の数と段階)。探索の `--json-out` の `sky_above`。見せるためだけで、スコア・順位には使わない(`docs/report-map.md`) |
 | `cloud_grid.py` | 地図の全面の雲(下層の雲と、見る高さごとの雲の段階の格子。探索モード `--cloud-grid`)。スコアには使わない。`--check <数値データ>` で、行ける山のマスの雲の段階を数える(通信なし) |
 | `scripts/report_map.py` / `biyori_map/` / `tools/build_map_land.py`・`build_map_cities.py` | 探索モードのレポートの地図(`scripts/render_report.py --map`。`docs/report-map.md`)。`biyori_map/` はビヨリコンシェルの地図を描く部品の写しと、海岸線・都市のデータ(Natural Earth。出典は `biyori_map/data/README.md`)。`tools/` の 2 つは、そのデータを作り直す道具 |
+| `fuji_view.py` / `fuji_view.json` / `scripts/build_fuji_view.py` | 富士山が地形の上で見える山(探索モード `--fuji-view`)と、その表を作るスクリプト。スコアには使わない |
+| `scripts/report_photo.py` / `photos/` | レポートに足す山の代表写真(`scripts/render_report.py --photo`)と、写真・作者・ライセンス(`photos/CREDITS.md`。MIT の対象外) |
 | `scripts/candidate_check.py` | おすすめの候補の山を、診断モードの `--json-out` から対象日 1 日分まとめて読む(確信度・降水確率・雨と判定された時間・降水量。通信しない) |
 | `.claude-plugin/plugin.json`, `marketplace.json` | Claude Codeプラグインのマニフェストとプライベートマーケットプレイス定義 |
 | `CHANGELOG.md` | 仕様・スコア式の変更履歴(日付・内容・理由) |
