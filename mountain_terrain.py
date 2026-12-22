@@ -2,7 +2,7 @@
 山頂まわりの地形を「風上斜面の上昇流」「稜線の露出度」として数値化する。
 
 ホシビヨリ(星空観測アプリ、C:\\hoshibiyori/step2_terrain)の DemTileStore /
-vincenty_direct を移植したもの。地形は変わらないので、76座分は
+vincenty_direct を移植したもの。地形は変わらないので、登録の全山分は
 precompute_terrain.py で一度だけ計算して terrain_profiles.json に持ち、
 実行時は読むだけ(GPXルート診断の任意地点だけ実行時に計算する)。
 
@@ -366,7 +366,7 @@ def compass16(deg) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 事前計算した 76 座のプロファイル(precompute_terrain.py が書く)
+# 事前計算した登録の全山のプロファイル(precompute_terrain.py が書く)
 # ---------------------------------------------------------------------------
 _profiles_cache = None
 
