@@ -18,6 +18,7 @@
 できるもの(既定): out/make_report/<山の ID>/ の report.html・data.json・diagnosis.txt・synoptic.json・commentary.json・images/
 """
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -182,6 +183,18 @@ def panorama_args(data, dates):
     return args, None if args else "図のファイルがありません"
 
 
+def dropped_by_weight(page):
+    """render_report.py が、ページの重さの上限のために省いたもの(ページに書いてある文から拾う)。→ [(名前, 理由)]"""
+    out = []
+    m = re.search(r"<p>(ページの重さの上限\([^)]*\)のため)、次の画像を省きました: (.+?)。</p>", page)
+    if m:
+        out.append((html.unescape(m.group(2)), m.group(1)))
+    m = re.search(r"※ (ページの重さの上限\([^)]*\)のため)、山の写真を省きました", page)
+    if m:
+        out.append((PHOTO, m.group(1)))
+    return out
+
+
 def render(work, out_html, extras, run):
     """HTML を作る。extras({名前: 引数})のどれかのせいで作れないときは、それを外して作り直す。→ [(外した名前, 理由)]"""
     base = ["--data", work / "data.json", "--commentary", work / "commentary.json", "--out", out_html]
@@ -195,7 +208,8 @@ def render(work, out_html, extras, run):
             for line in err.splitlines():
                 if line.strip():
                     print(line)
-            return [(n, f"載せようとすると HTML を作れませんでした({first})") for n in dropped]
+            return ([(n, f"載せようとすると HTML を作れませんでした({first})") for n in dropped]
+                    + dropped_by_weight(Path(out_html).read_text(encoding="utf-8")))
         first = first or tail(err or out, 1) or f"終了コード {code}"
     raise ReportError(f"HTML を作れませんでした: {first}")
 

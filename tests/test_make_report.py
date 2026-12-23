@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 import mountain_weather_core as core
 
@@ -142,6 +143,15 @@ class TestMakeReport(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertRegex(out, "入らなかったもの: 天気入り360°パノラマ: .*図が壊れています")
         self.assert_page("代表写真です", "実況天気図の見本", without=["山頂からの展望"])
+
+    def test_images_dropped_by_page_weight_are_listed(self):
+        with mock.patch.object(render_report, "MAX_BYTES", 1000):
+            code, out, _ = self.go(Fake(self.work))
+        self.assertEqual(code, 0)
+        self.assertIn("入らなかったもの: 写真: ページの重さの上限", out)
+        with mock.patch.object(render_report, "MAX_BYTES", 1000), mock.patch.object(render_report, "DROP_ORDER", ("実況天気図",)):
+            code, out, _ = self.go(Fake(self.work), "--reuse")
+        self.assertIn("入らなかったもの: 実況天気図の見本: ページの重さの上限", out)
 
     def test_forecast_failure_is_an_error_with_the_reason(self):
         fake = Fake(self.work, forecast=False)
