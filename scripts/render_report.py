@@ -45,16 +45,17 @@ TAB_JS = """(function(){
 })();"""
 
 MODES = ("diagnosis", "plan", "explore")
-MAX_BYTES = 1_500_000      # 1 ファイルの上限(ページの共通の決まり。biyori-concierge docs/page-style.md。2026-12-20)
+MAX_BYTES = 2_500_000      # 1 ファイルの上限(ページの共通の決まり。biyori-concierge docs/page-style.md 7 章。2026-12-24 に 1_500_000 から上げた)
+MAX_LABEL = f"{MAX_BYTES / 1_000_000:g}MB"      # 文に出す上限(数を 2 か所に書かない)
 MAX_DATA_URIS = 150        # data: URI の画像の上限(同じ)
 FOOTER_SUMMARY = "出典・データについて"     # 出典は折りたたむ(共通の決まり 5)
 # 重さの上限を超えたときに外す画像の順(キャプションに含む語。先に書いたものから外す)。実況天気図は最後まで残す
 DROP_ORDER = ("+48h", "+24h", "ひまわり")   # 外しても解説の文は残し、外した所に注記する(2026-12-20 本人の決定)
-DROP_NOTE = "ページの重さの上限(1.5MB)のため、次の画像を省きました: {caps}。"
-DROP_PLACE_NOTE = "※ ページの重さの上限(1.5MB)のため、この画像を省きました: {caps}。この節の解説の文はそのまま残しています。"
+DROP_NOTE = f"ページの重さの上限({MAX_LABEL})のため、次の画像を省きました: {{caps}}。"
+DROP_PLACE_NOTE = f"※ ページの重さの上限({MAX_LABEL})のため、この画像を省きました: {{caps}}。この節の解説の文はそのまま残しています。"
 LEVELS = ("safe", "caution", "warning")
 # 山の代表写真(--photo。2026-12-23)。写真のために、ほかの画像を省くことはしない(fit_weight)
-DROP_PHOTO_NOTE = "※ ページの重さの上限(1.5MB)のため、山の写真を省きました。"
+DROP_PHOTO_NOTE = f"※ ページの重さの上限({MAX_LABEL})のため、山の写真を省きました。"
 PHOTO_CSS = (".mtphotos{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.mtphoto{margin:0;width:100%;max-width:360px}"
              ".mtphotos.row .mtphoto{flex:1 1 200px;max-width:260px}.mtphoto img{display:block;width:100%;height:auto;border-radius:10px}"
              ".mtphoto figcaption{font-size:12.5px;line-height:1.6;margin-top:6px;overflow-wrap:anywhere}.mtphoto small,.mtphotos-note{color:var(--muted);font-size:12px}"
@@ -673,7 +674,7 @@ def image_caps(spec):
 
 
 def fit_weight(r, page, spec, base_dir, embed, panorama):
-    """重さの上限(1,500,000 バイト・data: URI 150 個)を超えたら、DROP_ORDER の順に画像を外して作り直す(外したことはページの出典の欄に書く)。
+    """重さの上限(MAX_BYTES・MAX_DATA_URIS)を超えたら、DROP_ORDER の順に画像を外して作り直す(外したことはページの出典の欄に書く)。
     外せる画像が無くなっても超えるときは、そのまま返して警告を出す。埋め込まないときは何もしない。
     山の代表写真(--photo)があるときは、写真が無いときと同じ画像だけを外し、そのうえで写真も入るなら入れる
     (写真のために天気図を余分に外さない。2026-12-23)。"""
