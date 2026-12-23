@@ -1,7 +1,7 @@
 """ページの共通の決まり(biyori-concierge docs/page-style.md)に合わせた所のテスト(2026-12-20)。
 
 色(山 #3B6D4A)・バッジの色分け(注意は赤系・予報の確かさは黄色系)・カードの下の「時点 ・ 発信元」・並び(おすすめの表 → 注意)・
-出典の折りたたみ・1 ファイル(画像は既定で data: URI)・重さの上限(1,500,000 バイト・data: URI 150 個)・エスケープ。
+出典の折りたたみ・1 ファイル(画像は既定で data: URI)・重さの上限(2,500,000 バイト・data: URI 150 個)・エスケープ。
 """
 import contextlib
 import io
@@ -135,7 +135,7 @@ class TestOneFileAndWeight(unittest.TestCase):
 
     def test_heavy_page_drops_forecast_images_first(self):
         with tempfile.TemporaryDirectory() as d:
-            self._files(d, 3, 450_000)       # 3 枚で約 1.8MB(base64 で 4/3 倍)→ 上限を超える
+            self._files(d, 3, 750_000)       # 3 枚で約 3.0MB(base64 で 4/3 倍)→ 上限を超える。1 枚外せば入る
             page = self._main(d, [])
             size, uris = render_report.weight(page)
             self.assertLessEqual(size, render_report.MAX_BYTES)
@@ -143,6 +143,7 @@ class TestOneFileAndWeight(unittest.TestCase):
             self.assertIn("実況天気図", page)
             self.assertNotIn("<figcaption>+48h予想天気図</figcaption>", page)
             self.assertIn("次の画像を省きました: +48h予想天気図", page)
+            self.assertIn("ページの重さの上限(2.5MB)のため", page)          # 文の数は MAX_BYTES から作る
             self.assertIn("この画像を省きました: +48h予想天気図", page.split("<details>")[0])   # 省いた所にも見える注記
 
     def test_light_page_unchanged(self):
