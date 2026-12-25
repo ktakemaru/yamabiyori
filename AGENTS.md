@@ -27,7 +27,7 @@
 - 更新するときは、消える内容を1行で伝えてから行う(例: 「前の artifact の 11/27 の表は無くなります」)。リンクで公開中のページは、確認してから行う。
 
 ## 最初に読むもの
-- シリーズ共通の開発方針: 各ビヨリは単体で動き、Claude Code でも Codex でも同じ手順で同じ形の答えを出す。答えは「資料 → AI が書く → 照合」で作る。安全に関わることは、裏の取れた範囲で言う。
+- シリーズ共通の開発方針(抜き書き): ヤマビヨリ・ホシビヨリ・イキモノビヨリは単体で完結し、Codex(ChatGPT)に clone しても同じように動く。安全に関わることだけは、裏の取れた範囲で言う。
 - このファイルと README.md の「Codexで試す」「3つのモード」節で足りる。`skills/yamabiyori/SKILL.md`(長い)は**スコア式・閾値・較正に関わる変更をするときだけ**読む。 レポート(HTML)を出すときは `skills/yamabiyori/references/report_style.md`(手順・必須要素)と `skills/yamabiyori/references/weather_map_reading.md` を読む。
 - 山・山域をすすめるとき(「家族向け」「デート向け」「初心者向け」など)は `skills/yamabiyori/references/recommend_guide.md` に従う。
 - 点数は山頂が雲の中かを見た値で、頭の上の雲は数えない。行ける山の `--json-out` の `sky_above` が「曇りがち」(`overcast`)なら、すすめるときに「山頂はガスの外の見込みですが、空は曇りがちです」(`high_cloud` が true なら「…ですが、高い雲がかかりがちです」)と添え、「快晴」「青空」と言い切らない(2026-12-09。`recommend_guide.md` の 2)。
