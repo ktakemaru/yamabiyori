@@ -146,6 +146,7 @@ def forecast_maps_section(cm, fc_images):
 def footer(data, attributions, has_analysis, extra, kind, msm_only=False):
     p = ["データ出典: Open-Meteo(気象庁MSM+ECMWF IFS 0.25、山頂標高へジオポテンシャル高度で補間)。"
          "他社の登山天気予報サービスは参照していません。スコアは雲量・視程・降水(活動時間中の雨天割合)の重み付き幾何平均。"
+         "視程は1,000m以上なら減点しません(遠くの眺めの良さではなく、ガスで道が見えにくい危険を見る値です)。"
          "危険信号(雷/強風/低体温症)はスコアに含まれない別枠評価です。降水タイミングは直前の再確認を推奨します。"]
     if kind == "explore":
         p.append("MSM範囲外(約3日より先)の雨天割合・降水量はECMWF降水確率の期待値ベースの粗い見積もりです。"
@@ -153,7 +154,7 @@ def footer(data, attributions, has_analysis, extra, kind, msm_only=False):
     elif msm_only:
         p.append("このページの日は気象庁MSM(約3日先まで)の範囲内です。ECMWFアンサンブル確信度は参考値で、スコアには含まれません。")
     else:
-        p.append("9日目以降などMSM範囲外はECMWFのみの粗い見積もりです。ECMWFアンサンブル確信度は参考値で、スコアには含まれません。")
+        p.append("MSM範囲外(約3日より先)はECMWFのみの粗い見積もりです。ECMWFアンサンブル確信度は参考値で、スコアには含まれません。")
     if data.get("terrain_attribution"):
         p.append("地形(山頂風向に対する風上/風下の時間数と地形性上昇流)はスコアには未反映の参考情報です。" + data["terrain_attribution"])
     if attributions:
