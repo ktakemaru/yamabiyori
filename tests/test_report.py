@@ -114,6 +114,15 @@ class TestBaseline(unittest.TestCase):
                     page = f.read()
         return code, err, page
 
+    def test_footer_says_where_the_msm_range_ends(self):
+        """MSM範囲外の日があるページの脚注は「約3日より先」。視程の減点の境目も書く(2026-12-27)。"""
+        code, err, page = self.run_data("diagnosis")
+        self.assertEqual(code, 0, err)
+        self.assertIn("MSM範囲外(約3日より先)はECMWFのみの粗い見積もりです。", page)
+        self.assertNotIn("9日目以降", page)
+        for p in (page, self.run_data("explore")[2]):
+            self.assertIn("視程は1,000m以上なら減点しません(遠くの眺めの良さではなく、ガスで道が見えにくい危険を見る値です)。", p)
+
     def test_diagnosis_without_commentary_is_complete(self):
         code, err, page = self.run_data("diagnosis")
         self.assertEqual(code, 0, err)
@@ -508,7 +517,8 @@ class TestBaseline(unittest.TestCase):
         self.assertNotIn("1日間で最もスコアが高い", page)
         self.assertIn("のスコアは", page)
         self.assertIn("2日先以降の日だけ出します", page)                       # 確信度の表が無い理由
-        self.assertNotIn("9日目以降などMSM範囲外", page)
+        self.assertNotIn("9日目以降", page)
+        self.assertNotIn("MSM範囲外(約3日より先)は", page)                       # MSMの日だけのページには出さない
         self.assertIn("気象庁MSM(約3日先まで)の範囲内", page)
         self.assertNotIn("mm%", page)                                           # 「%」は数字の直後(末尾に付けない)
 
