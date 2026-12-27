@@ -2,7 +2,7 @@
 
 ![ヤマビヨリ](assets/yamabiyori_banner.png)
 
-[![version](https://img.shields.io/badge/version-1.13.0-2c7fb8)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.14.0-2c7fb8)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](requirements.txt)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-codeとの連携)
@@ -13,10 +13,10 @@ Open-Meteoの無料APIだけで動き、気象庁MSM(5km格子・3日先まで)�
 
 > 一般の天気予報が「甲府市は晴れ」と言う日でも、北岳の稜線は湿った南西風でガスに巻かれていることがある。ヤマビヨリはその差を、気圧面データと山岳気象の基本則(逆転層の蓋・強制上昇・地形の風上風下)で読む。
 
-> **v1.13.0 (2026-12-21) のお知らせ**
-> - **77座になりました**: 武甲山(`m077`)を足しました。今ある76座の ID(`m001`〜`m076`)と点数は変わりません。
-> - **山の簡単な説明**: 診断モードで山を名指しすると、答えの最初に稜線の向き・大きく落ち込む側などの説明が 2〜3 行付きます。
-> - **登山レーダー**(v1.12.0 から): 探索モードのレポートに、行ける山を日ごとに置いた地図を足せます([登山レーダー](#radar))。
+> **v1.14.0 (2026-12-28) のお知らせ**
+> - **レポートを 1 つのコマンドで**: 診断のレポート(HTML)を、数値・天気図・写真・天気入り360°パノラマまでまとめて作る `scripts/make_report.py` を足しました。
+> - **山の代表写真**: レポートに山の写真を載せられます(`--photo`。77 座)。今の様子や予報の天気ではありません。
+> - **77 座・登山レーダー**(v1.13.0・v1.12.0 から): 武甲山(`m077`)を含む 77 座が対象です。探索モードのレポートには、行ける山を日ごとに置いた地図を足せます([登山レーダー](#radar))。
 >
 > 詳細は [CHANGELOG](CHANGELOG.md)。
 
@@ -425,7 +425,13 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 # 診断モード: 77座に無い山(山名・緯度・経度・標高を4つ一緒に指定。地形データなしで診断する)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --name 栗駒山 --lat 38.9609 --lon 140.7884 --elevation 1626
 
-# HTMLレポート: 数値をJSONで保存 → 解説を足して変換(手順は skills/yamabiyori/references/report_style.md)
+# 診断モードのHTMLレポートを1つのコマンドで作る(数値・天気図・写真・天気入り360°パノラマ・HTMLを順に実行。77座だけ。v1.14.0 から)
+./venv/Scripts/python.exe -X utf8 scripts/make_report.py --mountain 大菩薩嶺 --dates 2026-12-26,2026-12-27
+# 早く見たいときはパノラマなしで先に作る(あとで付けずにもう一度実行すると足される)。取れなかったものは、終わりに「入らなかったもの」として理由つきで出る
+./venv/Scripts/python.exe -X utf8 scripts/make_report.py --mountain 大菩薩嶺 --dates 2026-12-26,2026-12-27 --no-panorama
+# できるもの: out/make_report/<山の ID>/report.html ほか。探索モードと77座に無い山(--name)は、下の手順で作る
+
+# HTMLレポート(手順を分けて作るとき): 数値をJSONで保存 → 解説を足して変換(手順は skills/yamabiyori/references/report_style.md)
 # 診断のレポートには天気入り360°パノラマを付けるのが基本(2026-12-10。先に --panorama-estimate で時間を見積もる。展望地の図があれば --panorama-viewpoint-html out/panorama/m058v.html も渡す)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_detail.py --mountain 大菩薩嶺 --json-out out/daibosatsu.json --panorama
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/daibosatsu.json --panorama-html out/panorama/m058.html --out out/daibosatsu.html
@@ -438,7 +444,7 @@ Windows PowerShell 5.1 で `>` を使うと文字化けするので、出力を�
 ./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --json-out out/explore.json --cloud-grid
 # 富士山が地形の上で見える山だけで探索する(樹林・その日の雲と視程は見ていない)
 ./venv/Scripts/python.exe -X utf8 mountain_weather_mvp.py --fuji-view
-# レポートに山の代表写真を足す(既定は足さない。診断は1枚、探索は上位3座。今の様子の写真ではない。v1.13.0 のあとに main に入った機能)
+# レポートに山の代表写真を足す(既定は足さない。診断は1枚、探索は上位3座。今の様子の写真ではない。v1.14.0 から)
 ./venv/Scripts/python.exe -X utf8 scripts/render_report.py --data out/fuji.json --out out/fuji.html --photo
 # 頭の上の雲(山頂は雲の外だが、空は曇りがちの日)は、引数なしで --json-out の sky_above に入り、レポートのランキングの行の下と、地図のマークを押した文に 1 行出る(点数・順位は変えない)
 # 探索モードのレポートのランキングは、既定で1つの表(「行ける山」と「見送る山」(危険信号が警戒以上)の2つの表に分けるには --ranking-layout split)
@@ -490,6 +496,7 @@ claude --plugin-dir .
 | `skills/yamabiyori/SKILL.md` | 設計ドキュメント本体。スコア式の根拠、各機能の設計判断、既知の落とし穴、検証記録 |
 | `skills/yamabiyori/references/weather_map_reading.md` | 天気図読解の手引き(概況説明用) |
 | `skills/yamabiyori/references/report_style.md` / `recommend_guide.md` | HTMLレポートの作り方(手順・必須要素)と、山・山域をすすめるときの指針 |
+| `scripts/make_report.py` | 診断のレポート(HTML)を 1 つのコマンドで作る。下のプログラムを順に呼ぶだけで、計算はしない |
 | `scripts/render_report.py` / `report_baseline.py` / `fetch_synoptic.py` | HTMLレポートの生成(数値JSON+解説 → 自己完結HTML)と、気象庁の天気図・ひまわり画像の取得。`--json-out` は診断・探索モード共通 |
 | `sky_above.py` | 頭の上の雲(山頂より上の雲。6〜15 時の時間の数と段階)。探索の `--json-out` の `sky_above`。見せるためだけで、スコア・順位には使わない(`docs/report-map.md`) |
 | `cloud_grid.py` | 地図の全面の雲(下層の雲と、見る高さごとの雲の段階の格子。探索モード `--cloud-grid`)。スコアには使わない。`--check <数値データ>` で、行ける山のマスの雲の段階を数える(通信なし) |
@@ -507,6 +514,7 @@ claude --plugin-dir .
 
 詳細は [CHANGELOG.md](CHANGELOG.md)。
 
+- **v1.14.0 (2026-12-28)** — 診断のレポート(HTML)を 1 つのコマンドで作る `scripts/make_report.py` を足した(今あるプログラムを順に呼ぶだけ)。レポートに山の代表写真を載せられるようにした(`scripts/render_report.py --photo`。77 座。既定は載せない)。レポート 1 ファイルの重さの上限を 2.5MB に上げ、末尾の文(「MSM範囲外(約3日より先)」)と視程の説明を直した。スコア・順位・危険信号の判定・`--json-out` は変更なし。
 - **v1.13.0 (2026-12-21)** — 武甲山(m077)を足して 77 座にした。診断モードの `--json-out` に山の簡単な説明の材料 `mountain_intro` を足し、山を名指しした答えの最初に 2〜3 行の説明を書くようにした。診断モードのスコア表の注記を、表に出す日のモデル(MSM・混在・ECMWF だけ)に合わせて書き分ける。レポートをビヨリシリーズ共通のページの決まりに合わせ、画像は既定で 1 ファイルに埋め込む(`--link-images` で相対パス)。スコア・順位・危険信号の判定は変更なし。
 - **v1.12.0 (2026-12-12)** — 探索モードのレポートに「登山レーダー」(行ける山の地図。`scripts/render_report.py --map`)を足した。`--cloud-grid` で地図の全面の雲を取り、見る高さ(500〜3000 m)ごとに「雲の中・頭の上・足もと(雲海)・雲なし」を塗り分ける。点数とは別に頭の上の雲(`sky_above`)を見せ、富士山が地形の上で見える山だけで探す `--fuji-view` を足した。展望図の呼び名を「天気入り360°パノラマ」にし、答えに予報の取得の時刻を書く決まりにした。1日の上限で止まったときは、日本時間の9時ごろを過ぎてから試すよう案内する。`--json-out` には `mountains`・`cloud_grid`・`sky_above`・`oldest_fetched_at`・山ごとの `fuji_view` を足した(今ある項目は変更なし)。スコア・順位・危険信号の判定は変更なし。
 - **v1.11.2 (2026-12-02)** — v1.11.1 のタグが版の文字列を上げる前の commit に付いたため、同じ中身を 1.11.2 として出し直した。強風の危険信号のもとになる風のピークの表示を「行動時間帯のピーク」の語にそろえ、稜線帯の古い説明を今の定数に合わせた。README のスコアの節に、風は総合スコアに入らないが同点のときの並びには稜線風速を使う、と書いた。76 座から富士山が地形の上で見えるかを手元の標高タイルで調べた実験を足した(本体には入れていない)。スコア・危険信号の判定・予報の数字・`--json-out` の項目は変更なし。
